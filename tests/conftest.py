@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -13,11 +14,12 @@ sys.path.insert(0, str(ROOT))
 def env(tmp_path, monkeypatch):
     """Isolated local configuration: temp SQLite DB, temp object store, hashing embeddings."""
     monkeypatch.setenv("APP_ENV", "test")
-    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'test.db'}")
+    # FORGE_TEST_DATABASE_URL lets the suite run against PostgreSQL (e.g. with pgvector).
+    monkeypatch.setenv("DATABASE_URL", os.getenv("FORGE_TEST_DATABASE_URL") or f"sqlite:///{tmp_path / 'test.db'}")
     monkeypatch.setenv("LOCAL_STORAGE_DIR", str(tmp_path / "files"))
     monkeypatch.setenv("STORAGE_BACKEND", "local")
     monkeypatch.setenv("EMBEDDING_PROVIDER", "hashing")
-    monkeypatch.setenv("VECTOR_BACKEND", "memory")
+    monkeypatch.setenv("VECTOR_BACKEND", os.getenv("FORGE_TEST_VECTOR_BACKEND", "memory"))
     monkeypatch.setenv("LLM_PROVIDER", "ollama")
     monkeypatch.setenv("EVAL_CONCURRENCY", "2")
     monkeypatch.setenv("TARGET_EVAL_CASES", "24")

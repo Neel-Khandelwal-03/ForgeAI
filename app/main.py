@@ -33,6 +33,17 @@ def create_app(services: Services | None = None) -> FastAPI:
         svc = services or Services()
         app.state.services = svc
         svc.repo.ensure_public_workspace()
+        if settings.AUTO_IMPORT_DEMOS and settings.APP_ENV != "test":
+            try:
+                from pathlib import Path
+
+                from scripts.import_demos import import_all
+
+                imported = import_all(Path(__file__).resolve().parents[1] / "demos", skip_existing=True)
+                if imported:
+                    log.info("imported demo runs: %s", imported)
+            except Exception:
+                log.exception("demo import failed (continuing without demos)")
         n = svc.repo.mark_interrupted_runs()
         if n:
             log.warning("marked %d run(s) interrupted by the previous shutdown", n)

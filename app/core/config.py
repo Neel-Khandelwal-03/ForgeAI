@@ -64,6 +64,7 @@ class Settings(BaseSettings):
     PORT: int = 8000
     REQUEST_TIMEOUT_S: float = 60.0
     ADMIN_API_KEY: str = ""
+    AUTO_IMPORT_DEMOS: bool = True  # load committed demo artifacts into the public workspace at startup
 
     # ---- limits (free-tier friendly) ---------------------------------------
     MAX_UPLOAD_MB: float = 10.0

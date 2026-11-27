@@ -85,6 +85,15 @@ class ArtifactRow(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+def normalize_db_url(url: str) -> str:
+    """Pin the PostgreSQL driver: Supabase gives ``postgres(ql)://`` URLs, and SQLAlchemy's default
+    driver for those differs between versions (psycopg2 in 2.0, psycopg 3 in 2.1). We ship psycopg2."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
+    return url
+
+
 _engine = None
 _Session = None
 _lock = threading.Lock()
@@ -95,8 +104,7 @@ def init_db(settings: Settings | None = None, url: str | None = None):
     with _lock:
         s = settings or get_settings()
         db_url = url or s.DATABASE_URL
-        if db_url.startswith("postgres://"):
-            db_url = "postgresql://" + db_url[len("postgres://") :]
+        db_url = normalize_db_url(db_url)
         kwargs: dict = {"pool_pre_ping": True}
         if db_url.startswith("sqlite"):
             path = db_url.replace("sqlite:///", "", 1)

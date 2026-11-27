@@ -1,0 +1,6 @@
+# Local development extras: neural embeddings with sentence-transformers and optional ChromaDB.
+-r requirements.txt
+sentence-transformers>=3.0
+chromadb>=0.5
+streamlit>=1.40
+plotly>=5.22

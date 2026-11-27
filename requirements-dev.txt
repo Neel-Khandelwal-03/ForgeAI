@@ -1,0 +1,6 @@
+# Tests and demo-document rendering.
+-r requirements.txt
+streamlit>=1.40
+plotly>=5.22
+pytest>=8.0
+reportlab>=4.0

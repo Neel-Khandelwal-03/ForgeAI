@@ -1,6 +1,6 @@
 """Frontend smoke test: starts the API (with the test-double model) on a free port,
 seeds one completed run, and renders every Streamlit page with AppTest, failing on
-any exception. Run with: python -m pytest tests/frontend_smoke.py"""
+any exception. Run with: python -m pytest tests/integration/test_frontend_smoke.py"""
 
 from __future__ import annotations
 

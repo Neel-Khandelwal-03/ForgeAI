@@ -1,0 +1,51 @@
+# Render Blueprint for the ForgeAI backend. Secrets use `sync: false`, so Render asks for
+# them when the Blueprint is created; nothing secret is stored in this file.
+services:
+  - type: web
+    name: forgeai-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LLM_PROVIDER
+        value: openai_compat
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: llama-3.1-8b-instant
+      - key: JUDGE_MODEL
+        value: llama-3.3-70b-versatile
+      - key: LLM_API_KEY
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        value: fastembed
+      - key: EMBEDDING_MODEL
+        value: BAAI/bge-small-en-v1.5
+      - key: VECTOR_BACKEND
+        value: memory
+      - key: DATABASE_URL
+        sync: false
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: forgeai
+      - key: ALLOWED_ORIGINS
+        sync: false          # e.g. https://your-app.streamlit.app
+      - key: FRONTEND_URL
+        sync: false
+      - key: EVAL_CONCURRENCY
+        value: "2"
+      - key: LLM_MAX_CONCURRENCY
+        value: "2"
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: AUTO_IMPORT_DEMOS
+        value: "true"

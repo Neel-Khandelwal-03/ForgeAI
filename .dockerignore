@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+storage
+runs
+tests
+frontend
+docs
+**/__pycache__
+**/*.pyc
+.pytest_cache
+demos/*/sources

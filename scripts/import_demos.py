@@ -12,10 +12,10 @@ from pathlib import Path
 
 from app.ingestion.extract import detect_file_type, extract, profile
 from app.storage.db import DocumentRow, RunRow, session_scope
-from app.storage.repository import PUBLIC_WORKSPACE_ID, Repository
+from app.storage.repository import Repository
 
 
-def import_demo(repo: Repository, demo_dir: Path) -> str | None:
+def import_demo(repo: Repository, demo_dir: Path, skip_existing: bool = False) -> str | None:
     art = demo_dir / "artifacts"
     if not (art / "agent_final.json").exists() or not (art / "report.json").exists():
         print(f"  {demo_dir.name}: no completed artifacts yet (run scripts/run_demos.py first)")
@@ -24,6 +24,10 @@ def import_demo(repo: Repository, demo_dir: Path) -> str | None:
     final = json.loads((art / "agent_final.json").read_text())
     run_id = meta.get("run_id") or final.get("factory_run_id")
     ws = repo.ensure_public_workspace()
+    if skip_existing:
+        with session_scope() as s:
+            if s.get(RunRow, run_id) is not None:
+                return None
     docs_dir = demo_dir / "documents"
     doc_ids = []
     for ref in final["knowledge_base"]["documents"]:
@@ -60,13 +64,15 @@ def import_demo(repo: Repository, demo_dir: Path) -> str | None:
     return run_id
 
 
-def import_all(root: Path) -> list[str]:
+def import_all(root: Path, skip_existing: bool = False) -> list[str]:
     repo = Repository()
     out = []
+    if not root.exists():
+        return out
     for d in sorted(p for p in root.iterdir() if p.is_dir()):
-        rid = import_demo(repo, d)
+        rid = import_demo(repo, d, skip_existing)
         if rid:
             out.append(rid)
-    if PUBLIC_WORKSPACE_ID and not out:
+    if not out and not skip_existing:
         print("Nothing imported.")
     return out

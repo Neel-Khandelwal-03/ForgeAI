@@ -188,6 +188,11 @@ def cmd_import_demos(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # Windows consoles: never crash on symbols like ✓
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     p = argparse.ArgumentParser(prog="forgeai", description="ForgeAI - the agent that builds agents")
     sub = p.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("factory", help="build, evaluate and optimise an agent from a brief + documents")
