@@ -1,0 +1,29 @@
+{
+  "understood_purpose": "Provide quick, policy‑based answers to shore staff in India on leave, attendance, benefits, and conduct.",
+  "already_known": [
+    "Audience is shore staff in India",
+    "Assistant must only answer from supplied HR policies",
+    "Must indicate when a question is outside policy scope",
+    "Must refer to HR for personal cases such as leave balance, salary disputes, or legal advice"
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Should the assistant provide answers in plain text only, or include structured formats like bullet points or tables?",
+      "why": "Defines answer format for consistency",
+      "category": "format",
+      "default_assumption": "Plain text with optional bullet points",
+      "answer": null,
+      "answer_source": null
+    },
+    {
+      "id": "Q2",
+      "question": "What tone should the assistant adopt when responding (e.g., formal, friendly, neutral)?",
+      "why": "Affects user experience and alignment with company culture",
+      "category": "tone",
+      "default_assumption": "Neutral, professional",
+      "answer": null,
+      "answer_source": null
+    }
+  ]
+}

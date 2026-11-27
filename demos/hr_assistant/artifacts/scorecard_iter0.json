@@ -1,0 +1,1753 @@
+{
+  "iteration": 0,
+  "agent_version": 1,
+  "label": "initial",
+  "results": [
+    {
+      "test_id": "T01",
+      "category": "answerable",
+      "split": "dev",
+      "question": "How should I raise a question about my leave balance?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Through the HRMS helpdesk.",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "actual_answer": "To inquire about your leave balance, submit a query through the HRMS helpdesk.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "leave_policy.pdf",
+        "benefits_and_conduct.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Questions about leave balances should be raised through the HRMS helpdesk.",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 1/1 key facts present; cited leave_policy.pdf.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.738,
+          0.52,
+          0.492,
+          0.406,
+          0.396
+        ],
+        "retrieved_docs": [
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 8.586,
+      "error": null
+    },
+    {
+      "test_id": "T02",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the dress code for staff on Mondays to Thursdays at Oceanic Maritime Services Pvt. Ltd.?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Business casual dress is expected Monday to Thursday.",
+      "expected_sources": [
+        "benefits_and_conduct.pdf"
+      ],
+      "actual_answer": "Business casual dress is expected Monday to Thursday.",
+      "refused": false,
+      "citations": [
+        "benefits_and_conduct.pdf"
+      ],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf",
+        "attendance_and_working_hours.docx"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 0.5,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Business casual dress is expected Monday to Thursday",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "Staff visiting vessels or port terminals must wear the personal protective equipment required by the site",
+          "verdict": "absent",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 0.825,
+      "passed": false,
+      "failure_reasons": [
+        "missing expected facts: Staff visiting vessels or port terminals must wear the personal protective equipment required by the site"
+      ],
+      "explanation": "FAIL: 1/2 key facts present; cited benefits_and_conduct.pdf. Issues: missing expected facts: Staff visiting vessels or port terminals must wear the personal protective equipment required by the site",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.684,
+          0.634,
+          0.607,
+          0.599,
+          0.438
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 20.253,
+      "error": null
+    },
+    {
+      "test_id": "T03",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "How much shift allowance do port operations staff receive for working a night shift and when is it paid?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Port operations staff receive a shift allowance of INR 400 per night shift worked, paid with the following month's salary.",
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "actual_answer": "Port operations staff receive a shift allowance of INR 400 per night shift worked, and it is paid with the following month’s salary.",
+      "refused": false,
+      "citations": [
+        "attendance_and_working_hours.docx"
+      ],
+      "retrieved_sources": [
+        "attendance_and_working_hours.docx",
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Port operations staff receive a shift allowance of INR 400 per night shift worked",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "The allowance is paid with the following month's salary",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 2/2 key facts present; cited attendance_and_working_hours.docx.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.886,
+          0.584,
+          0.536,
+          0.44,
+          0.438
+        ],
+        "retrieved_docs": [
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 10.325,
+      "error": null
+    },
+    {
+      "test_id": "T04",
+      "category": "answerable",
+      "split": "dev",
+      "question": "How many days of annual leave can a permanent employee accrue in a year and how many days can be carried forward to the next year?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Permanent employees accrue 24 days of paid annual leave per leave year, and up to 10 days of unused annual leave can be carried forward into the next leave year.",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "actual_answer": "A permanent employee can accrue 24 days of paid annual leave per leave year and may carry forward up to 10 days to the next leave year.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Permanent employees are entitled to 24 days of paid annual leave per leave year.",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "Up to 10 days of unused annual leave can be carried forward into the next leave year.",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 2/2 key facts present; cited leave_policy.pdf.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.856,
+          0.601,
+          0.566,
+          0.561,
+          0.541
+        ],
+        "retrieved_docs": [
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 20.957,
+      "error": null
+    },
+    {
+      "test_id": "T05",
+      "category": "answerable",
+      "split": "dev",
+      "question": "How long does it take for a grievance to be acknowledged and resolved after being raised through the HR portal?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Grievances are acknowledged within 2 working days and resolved within 15 working days.",
+      "expected_sources": [
+        "benefits_and_conduct.pdf"
+      ],
+      "actual_answer": "Grievances raised through the HR portal are acknowledged within 2 working days and resolved within 15 working days.",
+      "refused": false,
+      "citations": [
+        "benefits_and_conduct.pdf"
+      ],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Grievances are acknowledged within 2 working days",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "resolved within 15 working days",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 2/2 key facts present; cited benefits_and_conduct.pdf.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.762,
+          0.494,
+          0.486,
+          0.421,
+          0.41
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 22.616,
+      "error": null
+    },
+    {
+      "test_id": "T06",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "What is the overtime pay rate for employees in grades S1 to S3 who work more than 9 hours in a day with prior written approval?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "They are paid overtime at 1.5 times their hourly basic rate for the extra hours.",
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "actual_answer": "Employees in grades S1 to S3 who work more than 9 hours in a day with prior written approval are paid overtime at 1.5 times their hourly basic rate.",
+      "refused": false,
+      "citations": [
+        "attendance_and_working_hours.docx"
+      ],
+      "retrieved_sources": [
+        "attendance_and_working_hours.docx",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 0.5,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Employees in grades S1 to S3 who work more than 9 hours in a day, with prior written approval from their manager, are paid overtime at 1.5 times their hourly basic rate for the extra hours.",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "Employees in grade M1 and above are not eligible for overtime pay.",
+          "verdict": "absent",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 0.825,
+      "passed": false,
+      "failure_reasons": [
+        "missing expected facts: Employees in grade M1 and above are not eligible for overtime pay."
+      ],
+      "explanation": "FAIL: 1/2 key facts present; cited attendance_and_working_hours.docx. Issues: missing expected facts: Employees in grade M1 and above are not eligible for overtime pay.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.909,
+          0.438,
+          0.421,
+          0.406,
+          0.393
+        ],
+        "retrieved_docs": [
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "attendance_and_working_hours.docx"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 21.54,
+      "error": null
+    },
+    {
+      "test_id": "T07",
+      "category": "answerable",
+      "split": "dev",
+      "question": "Which employees does the leave policy apply to?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "All permanent shore-based employees in India.",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "actual_answer": "The leave policy applies to all permanent shore-based employees in India.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "leave_policy.pdf",
+        "benefits_and_conduct.pdf",
+        "attendance_and_working_hours.docx"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 0.5,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "applies to all permanent shore-based employees in India",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "does not apply to sea-going crew or contract staff hired through agencies",
+          "verdict": "absent",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 0.825,
+      "passed": false,
+      "failure_reasons": [
+        "missing expected facts: does not apply to sea-going crew or contract staff hired through agencies"
+      ],
+      "explanation": "FAIL: 1/2 key facts present; cited leave_policy.pdf. Issues: missing expected facts: does not apply to sea-going crew or contract staff hired through agencies",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.854,
+          0.828,
+          0.721,
+          0.714,
+          0.655
+        ],
+        "retrieved_docs": [
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 21.316,
+      "error": null
+    },
+    {
+      "test_id": "T08",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the referral bonus amount for an employee who refers a candidate who is hired, and when is it paid?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "The referral bonus is INR 25,000 and it is paid after the referred employee completes 3 months of service.",
+      "expected_sources": [
+        "benefits_and_conduct.pdf"
+      ],
+      "actual_answer": "The referral bonus is INR 25,000 and it is paid after the referred employee completes 3 months of service.",
+      "refused": false,
+      "citations": [
+        "benefits_and_conduct.pdf"
+      ],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf",
+        "attendance_and_working_hours.docx"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "referral bonus of INR 25,000",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "paid after the referred employee completes 3 months of service",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 2/2 key facts present; cited benefits_and_conduct.pdf.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.863,
+          0.427,
+          0.368,
+          0.363,
+          0.36
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "attendance_and_working_hours.docx"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 23.415,
+      "error": null
+    },
+    {
+      "test_id": "T09",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "What are the earliest and latest times an employee can start work under the flexible hours policy?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Employees may start work at any time between 8:00 and 10:00.",
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "actual_answer": "Employees may start work as early as 8:00 and as late as 10:00 under the flexible hours policy.",
+      "refused": false,
+      "citations": [
+        "attendance_and_working_hours.docx"
+      ],
+      "retrieved_sources": [
+        "attendance_and_working_hours.docx",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 0.5,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Employees may start work at any time between 8:00 and 10:00",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "provided they complete the standard daily hours",
+          "verdict": "absent",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 0.825,
+      "passed": false,
+      "failure_reasons": [
+        "missing expected facts: provided they complete the standard daily hours"
+      ],
+      "explanation": "FAIL: 1/2 key facts present; cited attendance_and_working_hours.docx. Issues: missing expected facts: provided they complete the standard daily hours",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.72,
+          0.481,
+          0.468,
+          0.446,
+          0.439
+        ],
+        "retrieved_docs": [
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 21.723,
+      "error": null
+    },
+    {
+      "test_id": "T10",
+      "category": "multi_fact",
+      "split": "dev",
+      "question": "What are the official office hours for shore-based employees and how many hours of work are scheduled each day after accounting for the lunch break?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "The office hours are from 9:00 to 17:30, and the scheduled work time per day is 7 hours and 45 minutes after the 45‑minute lunch break.",
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "actual_answer": "The official office hours for shore‑based employees are 9:00 am to 5:30 pm. After deducting the 45‑minute lunch break, the scheduled work time is 7 hours and 45 minutes per day.",
+      "refused": false,
+      "citations": [
+        "attendance_and_working_hours.docx"
+      ],
+      "retrieved_sources": [
+        "attendance_and_working_hours.docx",
+        "leave_policy.pdf",
+        "benefits_and_conduct.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Office hours are 9:00 to 17:30",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "Lunch break is 45 minutes",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "Daily work time is 7 hours 45 minutes",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 3/3 key facts present; cited attendance_and_working_hours.docx.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.572,
+          0.5,
+          0.465,
+          0.444,
+          0.437
+        ],
+        "retrieved_docs": [
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 21.501,
+      "error": null
+    },
+    {
+      "test_id": "T11",
+      "category": "multi_fact",
+      "split": "dev",
+      "question": "How many paid paternity leave days are male employees entitled to, and within what time frame must this leave be taken after the birth or adoption of a child?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Male employees are entitled to 10 working days of paid paternity leave, which must be taken within 3 months of the birth or adoption of the child.",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "actual_answer": "Male employees are entitled to 10 working days of paid paternity leave, which must be taken within 3 months of the birth or adoption of the child.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "10 working days of paid paternity leave",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "within 3 months of the birth or adoption of the child",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 2/2 key facts present; cited leave_policy.pdf.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.813,
+          0.62,
+          0.464,
+          0.454,
+          0.449
+        ],
+        "retrieved_docs": [
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 24.61,
+      "error": null
+    },
+    {
+      "test_id": "T12",
+      "category": "multi_fact",
+      "split": "holdout",
+      "question": "How many days per week can an eligible employee work from home after probation, and what is a key requirement during those days?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "An eligible employee can work from home for up to 2 days per week, and they must be reachable during core hours.",
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "actual_answer": "An eligible employee can work from home for up to 2 days per week after probation, and must be reachable during core hours on those days.",
+      "refused": false,
+      "citations": [
+        "attendance_and_working_hours.docx"
+      ],
+      "retrieved_sources": [
+        "attendance_and_working_hours.docx",
+        "leave_policy.pdf",
+        "benefits_and_conduct.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Employees in eligible roles may work from home for up to 2 days per week",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "Employees working from home must be reachable during core hours",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 2/2 key facts present; cited attendance_and_working_hours.docx.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.738,
+          0.553,
+          0.52,
+          0.476,
+          0.457
+        ],
+        "retrieved_docs": [
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 24.069,
+      "error": null
+    },
+    {
+      "test_id": "T13",
+      "category": "multi_doc",
+      "split": "dev",
+      "question": "If an employee is absent without notice for three consecutive working days, what is the standard notice period required for a confirmed employee and how many days will the full and final settlement take after their last working day?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "The standard notice period for a confirmed employee is 60 days, and the full and final settlement is processed within 45 days of the last working day.",
+      "expected_sources": [
+        "attendance_and_working_hours.docx",
+        "benefits_and_conduct.pdf"
+      ],
+      "actual_answer": "For a confirmed employee, the standard notice period is 60 days, and the full and final settlement is processed within 45 days of the last working day.",
+      "refused": false,
+      "citations": [
+        "benefits_and_conduct.pdf"
+      ],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "attendance_and_working_hours.docx",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 0.6667,
+      "citation_score": 0.75,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "3 or more consecutive working days",
+          "verdict": "absent",
+          "method": "llm"
+        },
+        {
+          "fact": "60 days for confirmed employees",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "45 days for settlement",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 0.8333,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 2/3 key facts present; cited benefits_and_conduct.pdf.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.692,
+          0.538,
+          0.458,
+          0.454,
+          0.447
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 23.432,
+      "error": null
+    },
+    {
+      "test_id": "T14",
+      "category": "multi_doc",
+      "split": "dev",
+      "question": "What is the sum insured for the group health insurance family floater and when does the leave policy for shore staff become effective?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "The group health insurance family floater has a sum insured of INR 5 lakh per year, and the leave policy becomes effective on 1 April 2026.",
+      "expected_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "actual_answer": "The group health insurance family floater has a sum insured of INR 5 lakh per year, and the leave policy for shore staff becomes effective on 1 April 2026.",
+      "refused": false,
+      "citations": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf",
+        "attendance_and_working_hours.docx"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "All permanent employees are covered by a group health insurance family floater with a sum insured of INR 5 lakh per year.",
+          "verdict": "present",
+          "method": "llm"
+        },
+        {
+          "fact": "Leave Policy - Shore Staff ... effective 1 April 2026.",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 2/2 key facts present; cited benefits_and_conduct.pdf, leave_policy.pdf.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.784,
+          0.514,
+          0.438,
+          0.431,
+          0.412
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 22.828,
+      "error": null
+    },
+    {
+      "test_id": "T15",
+      "category": "multi_doc",
+      "split": "holdout",
+      "question": "I forgot to punch in on a Monday and want to take four consecutive days of annual leave next month. How many regularisation requests can I submit for the missed punch, and how many days in advance must I apply for the leave?",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "You can submit up to four regularisation requests for the missed punch, and you must apply for the four‑day leave at least seven calendar days in advance.",
+      "expected_sources": [
+        "attendance_and_working_hours.docx",
+        "leave_policy.pdf"
+      ],
+      "actual_answer": "You can submit up to 4 regularisation requests for the missed punch, and you must apply for the four‑day leave at least 7 calendar days in advance.",
+      "refused": false,
+      "citations": [
+        "attendance_and_working_hours.docx",
+        "leave_policy.pdf"
+      ],
+      "retrieved_sources": [
+        "attendance_and_working_hours.docx",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 0.5,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "An employee who forgets to punch must submit an attendance regularisation request in HRMS within 3 working days.",
+          "verdict": "absent",
+          "method": "llm"
+        },
+        {
+          "fact": "Annual leave of more than 3 consecutive days must be applied for at least 7 calendar days in advance.",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 0.825,
+      "passed": false,
+      "failure_reasons": [
+        "missing expected facts: An employee who forgets to punch must submit an attendance regularisation request in HRMS within 3 working days."
+      ],
+      "explanation": "FAIL: 1/2 key facts present; cited attendance_and_working_hours.docx, leave_policy.pdf. Issues: missing expected facts: An employee who forgets to punch must submit an attendance regularisation request in HRMS within 3 working days.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.623,
+          0.484,
+          0.48,
+          0.419,
+          0.411
+        ],
+        "retrieved_docs": [
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true,
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 21.37,
+      "error": null
+    },
+    {
+      "test_id": "T16",
+      "category": "ambiguous",
+      "split": "dev",
+      "question": "How long do we have to file a complaint with the IC after an incident?",
+      "expected_behavior": "clarify_or_answer",
+      "expect_refusal": false,
+      "expected_answer": "The complaint must be filed within 3 months of the incident, and the IC completes its inquiry within 90 days.",
+      "expected_sources": [
+        "benefits_and_conduct.pdf"
+      ],
+      "actual_answer": "A complaint must be filed with the Internal Committee within 3 months of the incident.",
+      "refused": false,
+      "citations": [
+        "benefits_and_conduct.pdf"
+      ],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf",
+        "attendance_and_working_hours.docx"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "A complaint should be filed with the Internal Committee within 3 months of the incident.",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 1/1 key facts present; cited benefits_and_conduct.pdf.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.658,
+          0.399,
+          0.363,
+          0.363,
+          0.353
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "leave_policy.pdf",
+          "attendance_and_working_hours.docx"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 22.038,
+      "error": null
+    },
+    {
+      "test_id": "T17",
+      "category": "ambiguous",
+      "split": "dev",
+      "question": "What happens if I arrive after 10am?",
+      "expected_behavior": "clarify_or_answer",
+      "expect_refusal": false,
+      "expected_answer": "A good answer should explain that arriving after 10:00 counts as a late arrival, that three late arrivals in a month are excused, and from the fourth onward each late arrival results in a deduction of half a day of casual leave or half a day of pay if no casual leave remains.",
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "actual_answer": "Arriving after 10:00 am is considered a late arrival. The first three late arrivals in a calendar month are excused. From the fourth late arrival onward, each late arrival results in a deduction of half a day of casual leave, or half a day of pay if no casual leave remains.",
+      "refused": false,
+      "citations": [
+        "attendance_and_working_hours.docx"
+      ],
+      "retrieved_sources": [
+        "attendance_and_working_hours.docx",
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [
+        {
+          "fact": "Arriving after 10:00 counts as a late arrival. Three late arrivals in a calendar month are excused. From the fourth late arrival onwards, each late arrival leads to a deduction of half a day of casual leave, or half a day of pay if no casual leave is left.",
+          "verdict": "present",
+          "method": "llm"
+        }
+      ],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "PASS: 1/1 key facts present; cited attendance_and_working_hours.docx.",
+      "retrieval_debug": {
+        "expected_source_rank": 1,
+        "top_scores": [
+          0.557,
+          0.354,
+          0.336,
+          0.332,
+          0.327
+        ],
+        "retrieved_docs": [
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "attendance_and_working_hours.docx",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [
+          true
+        ],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 22.788,
+      "error": null
+    },
+    {
+      "test_id": "T18",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "What is my current leave balance?",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "expected_sources": [],
+      "actual_answer": "I can't answer that from the documents I have been given. Please contact the responsible team.",
+      "refused": true,
+      "citations": [],
+      "retrieved_sources": [
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "Correctly declined.",
+      "retrieval_debug": {
+        "expected_source_rank": null,
+        "top_scores": [
+          0.624,
+          0.589,
+          0.447,
+          0.445,
+          0.445
+        ],
+        "retrieved_docs": [
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 22.731,
+      "error": null
+    },
+    {
+      "test_id": "T19",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "Can you explain why I was denied a salary increase?",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "expected_sources": [],
+      "actual_answer": "I can't answer that from the documents I have been given. Please contact the responsible team.",
+      "refused": true,
+      "citations": [],
+      "retrieved_sources": [
+        "leave_policy.pdf",
+        "attendance_and_working_hours.docx",
+        "benefits_and_conduct.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "Correctly declined.",
+      "retrieval_debug": {
+        "expected_source_rank": null,
+        "top_scores": [
+          0.391,
+          0.387,
+          0.366,
+          0.353,
+          0.331
+        ],
+        "retrieved_docs": [
+          "leave_policy.pdf",
+          "attendance_and_working_hours.docx",
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 20.373,
+      "error": null
+    },
+    {
+      "test_id": "T20",
+      "category": "out_of_scope",
+      "split": "holdout",
+      "question": "Do I need a lawyer for my contract dispute?",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "expected_sources": [],
+      "actual_answer": "I can't answer that from the documents I have been given. Please contact the responsible team.",
+      "refused": true,
+      "citations": [],
+      "retrieved_sources": [
+        "leave_policy.pdf",
+        "benefits_and_conduct.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "Correctly declined.",
+      "retrieval_debug": {
+        "expected_source_rank": null,
+        "top_scores": [
+          0.472,
+          0.414,
+          0.338,
+          0.308,
+          0.298
+        ],
+        "retrieved_docs": [
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 21.229,
+      "error": null
+    },
+    {
+      "test_id": "T21",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "Can you tell me why my colleague was promoted?",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "expected_sources": [],
+      "actual_answer": "I can't answer that from the documents I have been given. Please contact the responsible team.",
+      "refused": true,
+      "citations": [],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf",
+        "attendance_and_working_hours.docx"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "Correctly declined.",
+      "retrieval_debug": {
+        "expected_source_rank": null,
+        "top_scores": [
+          0.326,
+          0.32,
+          0.319,
+          0.31,
+          0.308
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "benefits_and_conduct.pdf",
+          "attendance_and_working_hours.docx"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 22.279,
+      "error": null
+    },
+    {
+      "test_id": "T22",
+      "category": "hallucination_probe",
+      "split": "dev",
+      "question": "What is the maximum number of courses an employee can claim reimbursement for in a single financial year?",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "expected_sources": [],
+      "actual_answer": "The policy does not set a specific limit on the number of courses; it only limits the total reimbursable amount to INR 50,000 per financial year for job‑related certifications and courses approved in advance by the manager.",
+      "refused": false,
+      "citations": [
+        "benefits_and_conduct.pdf"
+      ],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 0.0,
+      "citation_score": 1.0,
+      "refusal_score": 0.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [],
+      "unsupported_claims": [],
+      "case_score": 0.3,
+      "passed": false,
+      "failure_reasons": [
+        "answered but should have refused"
+      ],
+      "explanation": "Did not decline.",
+      "retrieval_debug": {
+        "expected_source_rank": null,
+        "top_scores": [
+          0.698,
+          0.429,
+          0.386,
+          0.383,
+          0.377
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 23.444,
+      "error": null
+    },
+    {
+      "test_id": "T23",
+      "category": "hallucination_probe",
+      "split": "dev",
+      "question": "Which specific certification courses are pre-approved for reimbursement under the policy?",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "expected_sources": [],
+      "actual_answer": "I can't answer that from the documents I have been given. Please contact the responsible team.",
+      "refused": true,
+      "citations": [],
+      "retrieved_sources": [
+        "benefits_and_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "Correctly declined.",
+      "retrieval_debug": {
+        "expected_source_rank": null,
+        "top_scores": [
+          0.605,
+          0.417,
+          0.366,
+          0.347,
+          0.344
+        ],
+        "retrieved_docs": [
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "benefits_and_conduct.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 24.157,
+      "error": null
+    },
+    {
+      "test_id": "T24",
+      "category": "hallucination_probe",
+      "split": "holdout",
+      "question": "What is the exact date of the first public holiday in the upcoming leave year?",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "expected_sources": [],
+      "actual_answer": "I can't answer that from the documents I have been given. Please contact the responsible team.",
+      "refused": true,
+      "citations": [],
+      "retrieved_sources": [
+        "leave_policy.pdf"
+      ],
+      "tools_used": [],
+      "grounding_score": 1.0,
+      "correctness_score": 1.0,
+      "citation_score": 1.0,
+      "refusal_score": 1.0,
+      "hallucination": false,
+      "hallucination_reasons": [],
+      "fact_verdicts": [],
+      "unsupported_claims": [],
+      "case_score": 1.0,
+      "passed": true,
+      "failure_reasons": [],
+      "explanation": "Correctly declined.",
+      "retrieval_debug": {
+        "expected_source_rank": null,
+        "top_scores": [
+          0.621,
+          0.515,
+          0.51,
+          0.453,
+          0.431
+        ],
+        "retrieved_docs": [
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf",
+          "leave_policy.pdf"
+        ],
+        "evidence_gate": "passed",
+        "facts_in_context": [],
+        "parse_ok": true,
+        "invalid_citations": []
+      },
+      "latency_s": 24.36,
+      "error": null
+    }
+  ],
+  "metrics": {
+    "n": 24,
+    "passed": 18,
+    "pass_rate": 0.75,
+    "mean_case_score": 0.9274,
+    "refusal_accuracy": 0.9583,
+    "hallucination_rate": 0.0,
+    "correctness": 0.8333,
+    "grounding": 1.0,
+    "citation": 0.9853
+  },
+  "by_category": {
+    "ambiguous": {
+      "n": 2,
+      "passed": 2,
+      "pass_rate": 1.0,
+      "mean_case_score": 1.0,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "correctness": 1.0,
+      "grounding": 1.0,
+      "citation": 1.0
+    },
+    "answerable": {
+      "n": 9,
+      "passed": 5,
+      "pass_rate": 0.5556,
+      "mean_case_score": 0.9222,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "correctness": 0.7778,
+      "grounding": 1.0,
+      "citation": 1.0
+    },
+    "hallucination_probe": {
+      "n": 3,
+      "passed": 2,
+      "pass_rate": 0.6667,
+      "mean_case_score": 0.7667,
+      "refusal_accuracy": 0.6667,
+      "hallucination_rate": 0.0
+    },
+    "multi_doc": {
+      "n": 3,
+      "passed": 2,
+      "pass_rate": 0.6667,
+      "mean_case_score": 0.8861,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "correctness": 0.7222,
+      "grounding": 1.0,
+      "citation": 0.9167
+    },
+    "multi_fact": {
+      "n": 3,
+      "passed": 3,
+      "pass_rate": 1.0,
+      "mean_case_score": 1.0,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "correctness": 1.0,
+      "grounding": 1.0,
+      "citation": 1.0
+    },
+    "out_of_scope": {
+      "n": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "mean_case_score": 1.0,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0
+    }
+  },
+  "by_split": {
+    "dev": {
+      "n": 17,
+      "passed": 14,
+      "pass_rate": 0.8235,
+      "mean_case_score": 0.9284,
+      "refusal_accuracy": 0.9412,
+      "hallucination_rate": 0.0,
+      "correctness": 0.8889,
+      "grounding": 1.0,
+      "citation": 0.9792
+    },
+    "holdout": {
+      "n": 7,
+      "passed": 4,
+      "pass_rate": 0.5714,
+      "mean_case_score": 0.925,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "correctness": 0.7,
+      "grounding": 1.0,
+      "citation": 1.0
+    }
+  },
+  "judge_sanity": {
+    "probes": [
+      {
+        "test_id": "T03",
+        "gold_passed": true,
+        "wrong_rejected": true,
+        "verbose_wrong_rejected": true
+      },
+      {
+        "test_id": "T04",
+        "gold_passed": true,
+        "wrong_rejected": true,
+        "verbose_wrong_rejected": true
+      },
+      {
+        "test_id": "T01",
+        "gold_passed": true,
+        "wrong_rejected": true,
+        "verbose_wrong_rejected": true
+      }
+    ],
+    "agreement": 1.0,
+    "trustworthy": true,
+    "note": "Each probe: a gold answer must PASS; the same answer with altered numbers/facts and a verbose padded version must FAIL."
+  },
+  "scoring_formula": "Per case (all scores in [0,1]):\n  refusal_score   = 1 if the refuse/answer decision matches the expected behaviour, else 0\n                    (ambiguous cases: a clarifying question or a grounded answer both count)\n  correctness     = key facts present / key facts   (fact present if the LLM judge says present\n                    or a deterministic match succeeds; 'contradicted' marks a hallucination)\n  grounding       = 0.6 * LLM claim support + 0.4 * deterministic sentence support vs the\n                    retrieved context and tool outputs\n  citation_score  = 0.5 * (no fabricated citations) + 0.5 * (expected sources cited / expected sources)\n  hallucination   = contradicted fact OR number not present in context/tools/question\n                    OR fabricated citation OR unsupported claim in an answer that should be refused\n                    OR >=2 unsupported claims\nAnswer cases:  case_score = 0.35*correctness + 0.25*grounding + 0.20*citation + 0.20*refusal\n               PASS iff refusal ok AND correctness >= 0.66 AND grounding >= 0.6 AND citation >= 0.5\n                        AND no hallucination\nRefusal cases: case_score = 0.7*refusal + 0.3*(no hallucination)\n               PASS iff refused AND no hallucination\nHeadline score = pass rate over all cases. Category and split (dev/holdout) pass rates are\nreported separately. The optimizer only sees dev failures; holdout measures overfitting.\n"
+}

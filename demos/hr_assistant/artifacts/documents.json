@@ -1,0 +1,81 @@
+[
+  {
+    "doc_id": "doc_e2c447ce159048f9",
+    "filename": "attendance_and_working_hours.docx",
+    "file_type": "docx",
+    "size_bytes": 37648,
+    "sha256": "9e5563c58d9adf1cc7e2a8df0b26f33624bbf81bc6da1400bbca590f59bcbf40",
+    "n_chars": 2667,
+    "n_pages": null,
+    "headings": [
+      "Attendance and Working Hours Policy",
+      "1. Standard working hours",
+      "2. Flexible hours",
+      "3. Recording attendance",
+      "4. Late arrival",
+      "5. Hybrid work",
+      "6. Overtime",
+      "7. Shift allowance",
+      "8. Absence without notice"
+    ],
+    "preview": "## Attendance and Working Hours Policy\n\nOceanic Maritime Services Pvt. Ltd. - HR Policy HR-07, version 2.1, effective 1 April 2026. Applies to all shore-based employees, including probationers.\n\n## 1. Standard working hours\n\nThe standard working week is Monday to Friday. Standard office hours are 9:00 to 17:30 with a 45-minute lunch break, which makes 7 hours 45 minutes of work per day. Port operations staff on shift rosters follow the hours set in their published roster.\n\n## 2. Flexible hours\n\nEmployees may start work at any time between 8:00 and 10:00 (the flexi window), provided they complete the standard daily hours. Core hours, when all office staff must be available, are 10:00 to 16:00. Flexible hours do not apply to front-desk, port operations or shift roles.\n\n## 3. Recording attendance\n\nAttendance is recorded by biometric punch at office entry and exit. An employee who forgets to punch must submit an attendance regularisation request in HRMS within 3 working days. A maximum of 4 regularisation requests is allowed per month; further missed punches are treated as leave without pay unless the manager confirms attendance in writing.\n\n## 4. Late arrival\n\nArriving after the end o",
+    "csv_columns": null,
+    "csv_rows": null,
+    "csv_sample": null,
+    "warnings": []
+  },
+  {
+    "doc_id": "doc_b7c0f124def7455b",
+    "filename": "benefits_and_conduct.pdf",
+    "file_type": "pdf",
+    "size_bytes": 4628,
+    "sha256": "3588afc62f9041f51536b0bfad5da0a2a0b6c069b5ae82aaed3fe265bd09ebfa",
+    "n_chars": 3223,
+    "n_pages": 2,
+    "headings": [
+      "Employee Benefits and Code of Conduct",
+      "1. Health insurance",
+      "2. Life and accident cover",
+      "3. Learning and development",
+      "4. Employee referral bonus",
+      "5. Allowances",
+      "6. Notice period and separation",
+      "7. Gifts and hospitality",
+      "8. Prevention of sexual harassment",
+      "9. Grievances",
+      "10. Dress code"
+    ],
+    "preview": "Employee Benefits and Code of Conduct\nOceanic Maritime Services Pvt. Ltd. - HR Policy HR-02, version 5.0, effective 1 April 2026. Applies to\npermanent shore-based employees.\n1. Health insurance\nAll permanent employees are covered by a group health insurance family floater with a sum insured of INR\n5 lakh per year. The policy covers the employee, spouse and up to two children. Dependent parents or\nparents-in-law can be added as an option; the employee pays 50 percent of the additional premium for\nparents. Coverage starts from the date of joining. Pre-existing conditions are covered from day one under\nthe group policy.\n2. Life and accident cover\nGroup term life insurance provides cover of 3 times the employee's annual cost to company (CTC). Group\npersonal accident insurance provides cover of 5 times annual CTC for accidental death or permanent total\ndisability.\n3. Learning and development\nEmployees who have completed 1 year of service may claim reimbursement of course fees of up to INR\n50,000 per financial year for job-related certifications and courses approved in advance by their manager.\nEmployees who receive reimbursement must stay with the company for 12 months after course\ncomp",
+    "csv_columns": null,
+    "csv_rows": null,
+    "csv_sample": null,
+    "warnings": []
+  },
+  {
+    "doc_id": "doc_71140b0776314cf0",
+    "filename": "leave_policy.pdf",
+    "file_type": "pdf",
+    "size_bytes": 4707,
+    "sha256": "9b9bd255b2e1a1421df20c9343588a8ae014bee29eeebddbada15999450db95e",
+    "n_chars": 3608,
+    "n_pages": 2,
+    "headings": [
+      "Leave Policy - Shore Staff",
+      "1. Leave year and applications",
+      "2. Annual leave",
+      "3. Sick leave",
+      "4. Casual leave",
+      "5. Maternity leave",
+      "6. Paternity leave",
+      "7. Bereavement leave",
+      "8. Leave without pay",
+      "9. Public holidays",
+      "10. Contacts"
+    ],
+    "preview": "Leave Policy - Shore Staff\nOceanic Maritime Services Pvt. Ltd. - HR Policy HR-04, version 3.2, effective 1 April 2026. This policy\napplies to all permanent shore-based employees in India. It does not apply to sea-going crew, whose\nleave is governed by their Collective Bargaining Agreement, or to contract staff hired through agencies.\n1. Leave year and applications\nThe leave year runs from 1 April to 31 March. All leave must be applied for through the HRMS portal.\nAnnual leave of more than 3 consecutive days must be applied for at least 7 calendar days in advance.\nLeave is approved by the reporting manager; leave longer than 15 consecutive days also needs approval\nfrom the department head.\n2. Annual leave\nPermanent employees are entitled to 24 days of paid annual leave per leave year. Annual leave accrues at\n2 days per completed month of service. Employees on probation may take up to 6 days of accrued annual\nleave during the probation period of 6 months.\nUp to 10 days of unused annual leave can be carried forward into the next leave year. Any balance above\n10 days lapses on 31 March and is not paid out. On resignation or retirement, accrued unused annual\nleave of up to 30 days is en",
+    "csv_columns": null,
+    "csv_rows": null,
+    "csv_sample": null,
+    "warnings": []
+  }
+]

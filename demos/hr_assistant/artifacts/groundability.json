@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "requirement": "leave entitlements",
+      "kind": "topic",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "doc_name": "leave_policy.pdf",
+          "chunk_id": "leave_policy_pdf#2",
+          "quote": "Permanent employees are entitled to 24 days of paid annual leave per leave year.",
+          "score": 0.8411,
+          "quote_verified": true
+        }
+      ],
+      "supported_by_tool": null,
+      "max_retrieval_score": 0.841,
+      "rationale": "The excerpts provide specific entitlement details for annual, paternity, maternity, and public holidays, covering the requirement.",
+      "action": "answer",
+      "downgraded": false
+    },
+    {
+      "requirement": "attendance and working hours",
+      "kind": "topic",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "doc_name": "attendance_and_working_hours.docx",
+          "chunk_id": "attendance_and_working_hours_docx#2",
+          "quote": "Attendance is recorded by biometric punch at office entry and exit. An employee who forgets to punch must submit an attendance regularisation request in HRMS within 3 working days.",
+          "score": 0.8819,
+          "quote_verified": true
+        }
+      ],
+      "supported_by_tool": null,
+      "max_retrieval_score": 0.882,
+      "rationale": "The excerpts provide details on how attendance is recorded and managed, covering the core aspects of attendance and working hours.",
+      "action": "answer",
+      "downgraded": false
+    },
+    {
+      "requirement": "benefits",
+      "kind": "topic",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "doc_name": "benefits_and_conduct.pdf",
+          "chunk_id": "benefits_and_conduct_pdf#0",
+          "quote": "Health insurance All permanent employees are covered by a group health insurance family floater with a sum insured of INR 5 lakh per year",
+          "score": 0.8411,
+          "quote_verified": true
+        }
+      ],
+      "supported_by_tool": null,
+      "max_retrieval_score": 0.841,
+      "rationale": "The excerpts list specific employee benefits such as health insurance, allowances, and life/accident cover.",
+      "action": "answer",
+      "downgraded": false
+    },
+    {
+      "requirement": "workplace conduct rules",
+      "kind": "topic",
+      "status": "partially_supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "doc_name": "attendance_and_working_hours.docx",
+          "chunk_id": "attendance_and_working_hours_docx#7",
+          "quote": "An employee who is absent for 3 or more consecutive working days without informing the manager is considered absent without authorisation... may lead to disciplinary action under the Code of Conduct.",
+          "score": 0.3851,
+          "quote_verified": true
+        }
+      ],
+      "supported_by_tool": null,
+      "max_retrieval_score": 0.611,
+      "rationale": "The excerpts contain specific workplace conduct rules such as grievance handling, harassment policy, and absence discipline. [Downgraded: key term(s) rule do not occur in any document.]",
+      "action": "answer_with_caveat",
+      "downgraded": true
+    },
+    {
+      "requirement": "The assistant must answer only from the provided HR policies.",
+      "kind": "functional",
+      "status": "supported",
+      "llm_status": "supported",
+      "evidence": [
+        {
+          "doc_name": "leave_policy.pdf",
+          "chunk_id": "leave_policy_pdf#0",
+          "quote": "Leave Policy - Shore Staff ... applies to all permanent shore-based employees",
+          "score": 0.347,
+          "quote_verified": true
+        }
+      ],
+      "supported_by_tool": null,
+      "max_retrieval_score": 0.391,
+      "rationale": "The excerpts are HR policy documents, providing the source material the assistant must use for answers",
+      "action": "answer",
+      "downgraded": false
+    },
+    {
+      "requirement": "The assistant must clearly state when a question is not covered by the policies.",
+      "kind": "functional",
+      "status": "unsupported",
+      "llm_status": "unsupported",
+      "evidence": [
+        {
+          "doc_name": "leave_policy.pdf",
+          "chunk_id": "leave_policy_pdf#9",
+          "quote": "10. Contacts\nQuestions about leave balances should be raised through the HRMS helpdesk. Disputes about leave\napproval are escalated to the HR Business Partner o",
+          "score": 0.4068,
+          "quote_verified": false
+        },
+        {
+          "doc_name": "benefits_and_conduct.pdf",
+          "chunk_id": "benefits_and_conduct_pdf#0",
+          "quote": "Employee Benefits and Code of Conduct\nOceanic Maritime Services Pvt. Ltd. - HR Policy HR-02, version 5.0, effective 1 April 2026. Applies to\npermanent shore-bas",
+          "score": 0.3587,
+          "quote_verified": false
+        }
+      ],
+      "supported_by_tool": null,
+      "max_retrieval_score": 0.407,
+      "rationale": "The excerpts contain no information about the assistant stating when a question is not covered by the policies.",
+      "action": "refuse",
+      "downgraded": false
+    },
+    {
+      "requirement": "The assistant must direct users to HR for personal or legal matters.",
+      "kind": "functional",
+      "status": "unsupported",
+      "llm_status": "unsupported",
+      "evidence": [
+        {
+          "doc_name": "leave_policy.pdf",
+          "chunk_id": "leave_policy_pdf#9",
+          "quote": "10. Contacts\nQuestions about leave balances should be raised through the HRMS helpdesk. Disputes about leave\napproval are escalated to the HR Business Partner o",
+          "score": 0.3357,
+          "quote_verified": false
+        },
+        {
+          "doc_name": "benefits_and_conduct.pdf",
+          "chunk_id": "benefits_and_conduct_pdf#3",
+          "quote": "4. Employee referral bonus\nAn employee who refers a candidate who is hired receives a referral bonus of INR 25,000. The bonus is\npaid after the referred employe",
+          "score": 0.3296,
+          "quote_verified": false
+        }
+      ],
+      "supported_by_tool": null,
+      "max_retrieval_score": 0.336,
+      "rationale": "The excerpts only cover leave contacts and grievance procedures, not directing users to HR for personal or legal matters.",
+      "action": "refuse",
+      "downgraded": false
+    }
+  ],
+  "supported": [
+    "leave entitlements",
+    "attendance and working hours",
+    "benefits",
+    "The assistant must answer only from the provided HR policies."
+  ],
+  "partially_supported": [
+    "workplace conduct rules"
+  ],
+  "unsupported": [
+    "The assistant must clearly state when a question is not covered by the policies.",
+    "The assistant must direct users to HR for personal or legal matters."
+  ],
+  "warnings": [
+    "PARTIAL: 'workplace conduct rules' - answers will be limited to what the documents state.",
+    "Model verdict for 'workplace conduct rules' was overridden by a deterministic check.",
+    "UNSUPPORTED: 'The assistant must clearly state when a question is not covered by the policies.' - the agent will refuse this instead of guessing. The excerpts contain no information about the assistant stating when a question is not covered by the policies.",
+    "UNSUPPORTED: 'The assistant must direct users to HR for personal or legal matters.' - the agent will refuse this instead of guessing. The excerpts only cover leave contacts and grievance procedures, not directing users to HR for personal or legal matters."
+  ],
+  "blocking": false,
+  "coverage": 0.643
+}
