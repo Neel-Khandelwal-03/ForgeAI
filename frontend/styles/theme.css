@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"], .stMarkdown, .stTextInput, .stTextArea, button { font-family: 'Inter', system-ui, sans-serif; }
+.block-container { padding-top: 1.6rem; max-width: 1240px; }
+section[data-testid="stSidebar"] { background: #0f1b2d; }
+section[data-testid="stSidebar"] * { color: #dbe4f0; }
+section[data-testid="stSidebar"] code { color: #0f1b2d !important; }
+section[data-testid="stSidebar"] input { color: #191919 !important; }
+section[data-testid="stSidebar"] [data-testid="stExpander"] details { background: #16263d; border-color: #2b3f5c; }
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary { background: #16263d; }
+section[data-testid="stSidebar"] button { background: #1b64be; border-color: #1b64be; }
+section[data-testid="stSidebar"] button p { color: #fff !important; }
+
+.fg-hero { padding: 1.1rem 1.4rem; border-radius: 14px; margin-bottom: 1.2rem;
+  background: linear-gradient(120deg, #0f1b2d 0%, #16365e 60%, #1b64be 100%); color: #fff; }
+.fg-hero h1 { font-size: 1.55rem; font-weight: 700; margin: 0; color: #fff; letter-spacing: -0.01em; }
+.fg-hero p { margin: .25rem 0 0; color: #c8d8ee; font-size: .95rem; }
+
+.fg-kpi { background: #fff; border: 1px solid #e6e9ef; border-radius: 12px; padding: .9rem 1rem; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.fg-kpi-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: #666; font-weight: 600; }
+.fg-kpi-value { font-size: 1.7rem; font-weight: 700; color: #191919; line-height: 1.2; margin-top: .2rem; }
+.fg-kpi-note { font-size: .8rem; color: #666; min-height: 1em; }
+
+.fg-card { background: #fff; border: 1px solid #e6e9ef; border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: .8rem; }
+.fg-card h4 { margin: 0 0 .3rem; font-size: 1rem; }
+.fg-muted { color: #666; font-size: .88rem; }
+
+.fg-badge { display: inline-block; padding: .12rem .55rem; border-radius: 999px; font-size: .76rem; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+.fg-good { background: #e7f7ea; color: #006c10; border-color: #b7e4c0; }
+.fg-bad { background: #fdecec; color: #a32020; border-color: #f5c2c2; }
+.fg-warn { background: #fff6e0; color: #7a5200; border-color: #f7dc9a; }
+.fg-info { background: #e8f1fd; color: #1757ac; border-color: #bcd6f7; }
+.fg-neutral { background: #f2f3f5; color: #444; border-color: #e0e2e6; }
+.fg-chip { display: inline-block; padding: .1rem .5rem; margin: 0 .3rem .3rem 0; border-radius: 6px; background: #eef3fb; color: #1757ac; font-size: .78rem; font-weight: 500; }
+
+.fg-stage { display: flex; align-items: center; gap: .7rem; padding: .55rem .8rem; border: 1px solid #e6e9ef; border-radius: 10px; margin-bottom: .45rem; background: #fff; }
+.fg-stage .dot { width: 1.6rem; height: 1.6rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; flex: none; }
+.fg-stage .s-completed { background: #e7f7ea; color: #006c10; }
+.fg-stage .s-running { background: #e8f1fd; color: #1757ac; animation: fgpulse 1.2s infinite; }
+.fg-stage .s-failed { background: #fdecec; color: #a32020; }
+.fg-stage .s-pending { background: #f2f3f5; color: #999; }
+.fg-stage .name { font-weight: 600; }
+.fg-stage .detail { color: #666; font-size: .84rem; }
+@keyframes fgpulse { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+
+.fg-empty { text-align: center; padding: 2.2rem 1rem; border: 1px dashed #cdd5e0; border-radius: 12px; background: #fafbfd; }
+.fg-empty h4 { margin: 0 0 .3rem; }
+.fg-empty p { color: #666; margin: 0; }
+
+.fg-side-ok { color: #7ee08f !important; font-size: .85rem; font-weight: 600; margin-bottom: .5rem; }
+.fg-side-bad { color: #ff9a9a !important; font-size: .85rem; font-weight: 600; margin-bottom: .2rem; }
+.fg-log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; background: #0f1b2d; color: #dbe4f0; border-radius: 10px; padding: .7rem .9rem; max-height: 320px; overflow-y: auto; }
+.fg-log div { white-space: pre-wrap; }
