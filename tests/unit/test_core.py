@@ -165,3 +165,35 @@ def test_ollama_provider_payload(monkeypatch):
     p._client = httpx.Client(transport=httpx.MockTransport(handler))
     r = p.complete([Message("user", "x")], json_mode=True)
     assert r.total_tokens == 7
+
+
+def test_reasoning_params_floor_and_fallback(monkeypatch):
+    import json
+
+    from app.core.llm.providers import OpenAICompatProvider
+
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    seen = []
+
+    def handler(req: httpx.Request):
+        body = json.loads(req.read())
+        seen.append(body)
+        if "reasoning_effort" in body:
+            return httpx.Response(400, json={"error": {"message": "reasoning_effort is not supported for this model"}})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+    p = OpenAICompatProvider("m", "https://api.example/v1", "k", reasoning_effort="low", min_completion_tokens=1024)
+    p._client = httpx.Client(transport=httpx.MockTransport(handler))
+    p.complete([Message("user", "x")], max_tokens=200)
+    assert seen[0]["reasoning_effort"] == "low" and seen[0]["max_tokens"] == 1024
+    assert "reasoning_effort" not in seen[1]
+    p.complete([Message("user", "x")], max_tokens=4000)
+    assert seen[-1]["max_tokens"] == 4000 and "reasoning_effort" not in seen[-1]
+
+
+def test_provider_error_includes_reason(monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    p = _openai_with(lambda req: httpx.Response(404, json={"error": {"message": "The model `llama-3.1-8b-instant` has been decommissioned"}}))
+    with pytest.raises(LLMProviderError) as e:
+        p.complete([Message("user", "x")])
+    assert "decommissioned" in e.value.message and "404" in e.value.message

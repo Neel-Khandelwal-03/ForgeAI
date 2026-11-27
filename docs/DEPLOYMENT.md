@@ -11,11 +11,16 @@ name below differs, look for the equivalent setting.
 ## 1. Hosted LLM (Groq)
 
 1. Create an account at console.groq.com and create an API key.
-2. Defaults in `render.yaml`: agent `llama-3.1-8b-instant`, judge `llama-3.3-70b-versatile`
-   (a different, larger judge reduces self-preference bias, and free-tier limits are per model).
-3. Free-tier limits are per model and change over time; the client retries 429s with backoff and
-   honours `Retry-After`. A full factory run makes a few hundred calls, so it takes minutes, not
-   seconds. Check the current limits in the Groq console.
+2. Defaults in `render.yaml`: agent `openai/gpt-oss-20b`, judge `openai/gpt-oss-120b` (a different,
+   larger judge reduces self-preference bias, and free-tier limits are per model). Groq retired the
+   Llama 3.1 8B / 3.3 70B ids in August 2026; model ids change, so check console.groq.com/docs/models.
+3. gpt-oss models are reasoning models: keep `LLM_REASONING_EFFORT=low` and
+   `LLM_MIN_COMPLETION_TOKENS=1024` so hidden reasoning cannot truncate the JSON answer.
+4. Free-tier limits are per model (late 2026: ~30 requests and 8K tokens per minute, 200K tokens per
+   day). A full factory run makes a few hundred calls, so with `LLM_MAX_CONCURRENCY=1` it takes tens
+   of minutes, and two full demo runs can exceed one day's token quota - run them on separate days,
+   use the paid Developer tier, or run the demos locally with Ollama. The client retries 429s with
+   backoff and honours `Retry-After`; a run stopped by a quota can be resumed stage by stage.
 
 Any OpenAI-compatible endpoint works (OpenRouter, Together, Hugging Face router, vLLM): set
 `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`.

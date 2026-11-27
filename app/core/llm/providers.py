@@ -64,8 +64,11 @@ class OpenAICompatProvider(LLMProvider):
 
     name = "openai_compat"
 
-    def __init__(self, model: str, base_url: str, api_key: str, *, timeout_s: float = 120.0, max_retries: int = 4):
+    def __init__(self, model: str, base_url: str, api_key: str, *, timeout_s: float = 120.0, max_retries: int = 4,
+                 reasoning_effort: str = "", min_completion_tokens: int = 0):
         super().__init__(model)
+        self.reasoning_effort = reasoning_effort.strip().lower()
+        self.min_completion_tokens = max(0, min_completion_tokens)
         self.base_url = base_url.rstrip("/")
         self.max_retries = max_retries
         self._headers = {"Content-Type": "application/json"}
@@ -73,6 +76,7 @@ class OpenAICompatProvider(LLMProvider):
             self._headers["Authorization"] = f"Bearer {api_key}"
         self._client = httpx.Client(timeout=httpx.Timeout(timeout_s, connect=10.0))
         self._json_mode_supported = True
+        self._reasoning_supported = True
 
     def complete(self, messages, *, temperature=0.0, max_tokens=None, json_mode=False, model=None) -> LLMResult:
         payload: dict = {
@@ -80,31 +84,31 @@ class OpenAICompatProvider(LLMProvider):
             "messages": [m.as_dict() for m in messages],
             "temperature": temperature,
         }
-        if max_tokens:
-            payload["max_tokens"] = max_tokens
+        if max_tokens or self.min_completion_tokens:
+            payload["max_tokens"] = max(max_tokens or 0, self.min_completion_tokens)
         if json_mode and self._json_mode_supported:
             payload["response_format"] = {"type": "json_object"}
+        if self.reasoning_effort and self._reasoning_supported:
+            payload["reasoning_effort"] = self.reasoning_effort
         started = time.perf_counter()
-        try:
-            resp = post_with_retries(
-                self._client,
-                f"{self.base_url}/chat/completions",
-                json=payload,
-                headers=self._headers,
-                max_retries=self.max_retries,
-                provider="LLM API",
-            )
-        except LLMProviderError as exc:
-            # Some servers reject response_format; retry once without it.
-            if "response_format" in payload and exc.details.get("status") == 400:
-                self._json_mode_supported = False
-                payload.pop("response_format")
-                resp = post_with_retries(
-                    self._client, f"{self.base_url}/chat/completions", json=payload, headers=self._headers,
-                    max_retries=self.max_retries, provider="LLM API",
-                )
-            else:
-                raise
+        url = f"{self.base_url}/chat/completions"
+        for _ in range(3):
+            try:
+                resp = post_with_retries(self._client, url, json=payload, headers=self._headers, max_retries=self.max_retries, provider="LLM API")
+                break
+            except LLMProviderError as exc:
+                # Some servers/models reject optional parameters: drop them once and retry.
+                body = str(exc.details.get("body", "")).lower() + exc.message.lower()
+                if exc.details.get("status") == 400 and "response_format" in payload and ("response_format" in body or "json" in body):
+                    self._json_mode_supported = False
+                    payload.pop("response_format")
+                elif exc.details.get("status") == 400 and "reasoning_effort" in payload and "reasoning" in body:
+                    self._reasoning_supported = False
+                    payload.pop("reasoning_effort")
+                else:
+                    raise
+        else:  # pragma: no cover - defensive
+            raise LLMProviderError("LLM API rejected the request")
         data = resp.json()
         try:
             text = data["choices"][0]["message"]["content"] or ""
@@ -127,7 +131,8 @@ def build_provider(settings: Settings | None = None) -> LLMProvider:
             s.LLM_MODEL, s.OLLAMA_BASE_URL, timeout_s=s.LLM_TIMEOUT_S, max_retries=s.LLM_MAX_RETRIES, num_ctx=s.LLM_NUM_CTX
         )
     return OpenAICompatProvider(
-        s.LLM_MODEL, s.LLM_BASE_URL, s.LLM_API_KEY, timeout_s=s.LLM_TIMEOUT_S, max_retries=s.LLM_MAX_RETRIES
+        s.LLM_MODEL, s.LLM_BASE_URL, s.LLM_API_KEY, timeout_s=s.LLM_TIMEOUT_S, max_retries=s.LLM_MAX_RETRIES,
+        reasoning_effort=s.LLM_REASONING_EFFORT, min_completion_tokens=s.LLM_MIN_COMPLETION_TOKENS,
     )
 
 

@@ -79,7 +79,9 @@ BACKEND_URL=http://localhost:8000 streamlit run frontend/streamlit_app.py
 ```
 
 Hosted LLM instead of Ollama: set `LLM_PROVIDER=openai_compat`, `LLM_BASE_URL`, `LLM_MODEL`,
-`LLM_API_KEY` (and optionally a different `JUDGE_MODEL`). No code changes.
+`LLM_API_KEY` (and optionally a different `JUDGE_MODEL`). No code changes. For Groq's reasoning models
+(`openai/gpt-oss-20b` / `-120b`) also set `LLM_REASONING_EFFORT=low` and `LLM_MIN_COMPLETION_TOKENS=1024`;
+see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for free-tier quota notes.
 
 ## Demonstrations
 

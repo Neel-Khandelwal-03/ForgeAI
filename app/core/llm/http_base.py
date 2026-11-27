@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import re
 import time
 
 import httpx
@@ -39,8 +40,9 @@ def post_with_retries(
                 return resp
             if resp.status_code not in RETRYABLE_STATUS:
                 # Non-retryable (bad request, auth). Surface a sanitized message.
+                reason = _provider_message(resp)
                 raise LLMProviderError(
-                    f"{provider} rejected the request (HTTP {resp.status_code})",
+                    f"{provider} rejected the request (HTTP {resp.status_code})" + (f": {reason}" if reason else ""),
                     details={"status": resp.status_code, "body": _safe_body(resp)},
                 )
             last_error = f"HTTP {resp.status_code}"
@@ -63,6 +65,22 @@ def _retry_after(resp: httpx.Response) -> float | None:
         return max(0.0, float(value))
     except ValueError:
         return None
+
+
+def _provider_message(resp: httpx.Response) -> str:
+    """The provider's own error message (e.g. 'model ... does not exist'), never key material."""
+    if resp.status_code in (401, 403):
+        return "authentication failed - check LLM_API_KEY"
+    try:
+        data = resp.json()
+    except Exception:
+        return ""
+    err = data.get("error") if isinstance(data, dict) else None
+    msg = err.get("message") if isinstance(err, dict) else (err if isinstance(err, str) else "")
+    msg = str(msg or "")
+    # redact anything that looks like a credential
+    msg = re.sub(r"\b(?=[A-Za-z0-9_\-]*\d)(?=[A-Za-z0-9_\-]*[A-Za-z])[A-Za-z0-9_\-]{16,}\b", "[redacted]", msg)
+    return msg[:240]
 
 
 def _safe_body(resp: httpx.Response) -> str:

@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     LLM_MAX_RETRIES: int = 4
     LLM_MAX_CONCURRENCY: int = 2
     LLM_NUM_CTX: int = 8192  # Ollama context window
+    # Reasoning models (e.g. openai/gpt-oss-*) spend output tokens on hidden reasoning:
+    LLM_REASONING_EFFORT: str = ""  # "low" | "medium" | "high"; empty = do not send
+    LLM_MIN_COMPLETION_TOKENS: int = 0  # floor for max_tokens on every call (e.g. 1024 for reasoning models)
 
     # ---- embeddings / retrieval -------------------------------------------
     EMBEDDING_PROVIDER: Literal["sentence_transformers", "fastembed", "ollama", "openai_compat", "hashing"] = (
