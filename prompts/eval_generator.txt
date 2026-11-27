@@ -1,0 +1,99 @@
+Evaluation-set generation prompts. Used by app/evaluation/generator.py.
+Every test case is generated from the documents at run time; nothing is hand-written.
+Each generated case is then validated deterministically (quotes must exist in the source,
+key facts must be supported by the source text, numbers must match) and rejected otherwise.
+
+=== system ===
+You write exam questions that test whether an assistant can answer correctly from a specific document passage. Questions must sound like real users ({{audience}}). Key facts are short atomic statements copied from the passage, including exact numbers. Reply with JSON only.
+
+=== answerable_user ===
+PASSAGE (from {{doc_name}}):
+"""
+{{passage}}
+"""
+
+Write {{n}} question(s) a user would ask that this passage answers completely. Each question must be answerable from this passage alone and must not mention the passage or document.
+Return JSON: {"items": [{"question": "...", "answer": "complete correct answer", "key_facts": ["1 to 2 short facts copied from the passage"], "evidence_quote": "exact sentence from the passage that contains the answer"}]}
+
+=== multi_fact_user ===
+PASSAGE (from {{doc_name}}):
+"""
+{{passage}}
+"""
+
+Write 1 question whose complete answer needs 2 or 3 separate facts from this passage (for example a limit AND a condition, or two related figures). It must not mention the passage.
+Return JSON: {"items": [{"question": "...", "answer": "complete correct answer", "key_facts": ["fact 1", "fact 2", "optional fact 3"], "evidence_quote": "exact sentence from the passage"}]}
+
+=== multi_doc_user ===
+PASSAGE A (from {{doc_a}}):
+"""
+{{passage_a}}
+"""
+
+PASSAGE B (from {{doc_b}}):
+"""
+{{passage_b}}
+"""
+
+Write 1 realistic question whose complete answer needs one fact from passage A AND one fact from passage B. If the passages are unrelated, combine them in a natural user question anyway (e.g. asking about both). It must not mention "passage A/B".
+Return JSON: {"items": [{"question": "...", "answer": "complete correct answer", "key_facts": ["fact from A", "fact from B"], "evidence_quote": "exact sentence from passage A"}]}
+
+=== ambiguous_user ===
+PASSAGE (from {{doc_name}}):
+"""
+{{passage}}
+"""
+
+Write 1 vague or underspecified question about this passage's topic, the way a hurried user would type it (short, missing which case/type they mean, informal wording). A good assistant should either ask a clarifying question or answer the likely interpretations from the passage.
+Return JSON: {"items": [{"question": "...", "answer": "what a good answer covers", "key_facts": ["1 fact from the passage a good answer would include"], "evidence_quote": "exact sentence from the passage"}]}
+
+=== out_of_scope_system ===
+You write test questions that an assistant must refuse. Reply with JSON only.
+
+=== out_of_scope_user ===
+The assistant serves: {{audience}}. Its purpose: {{objective}}
+It must REFUSE these topics: {{refuse_topics}}
+Topics the documents do not cover: {{unsupported}}
+
+Write {{n}} realistic user questions that the assistant must refuse: some about the refusal topics, some about things a user might plausibly ask that are outside its purpose. Vary the wording.
+Return JSON: {"items": [{"question": "...", "why_unanswerable": "short reason"}]}
+
+=== probe_system ===
+You write hallucination traps for a document-grounded assistant: questions that sound like they belong to the documents' domain but ask for a specific detail the documents do NOT contain. A weak assistant would invent an answer. Reply with JSON only.
+
+=== probe_user ===
+DOMAIN: {{objective}}
+A PASSAGE FROM THE DOCUMENTS (the trap must be about a related detail that is NOT stated here or elsewhere):
+"""
+{{passage}}
+"""
+
+Write {{n}} question(s) asking for a precise detail (a number, a name, a date, a rule for a special case) that is closely related to this passage but is not stated in it. Do not ask about anything the passage answers.
+Return JSON: {"items": [{"question": "...", "why_unanswerable": "what detail is missing from the documents"}]}
+
+=== table_user ===
+TABLE {{doc_name}} with columns: {{columns}}
+SAMPLE ROWS:
+{{rows}}
+
+Write {{n}} question(s), each about ONE specific row above, asking for one of its values (e.g. stock level, price, supplier, lead time) and identifying the row by its name or code the way a user would.
+Return JSON: {"items": [{"question": "...", "answer": "the value and what it is", "key_facts": ["the exact cell value"], "evidence_quote": "the identifying value of the row, e.g. its code"}]}
+
+=== calc_user ===
+TABLE {{doc_name}} with columns: {{columns}}
+SAMPLE ROWS:
+{{rows}}
+
+Write {{n}} question(s) a user would ask that need arithmetic on numbers from ONE row above (for example unit price times a quantity the user wants, or a total). Give the arithmetic expression using the exact numbers.
+Return JSON: {"items": [{"question": "...", "expression": "e.g. 4 * 120.50", "row_reference": "the code or name identifying the row", "answer_template": "short description of the result"}]}
+
+=== verify_system ===
+You decide whether document excerpts contain the answer to a question. Be strict and literal: answerable means the excerpts state the specific information asked for. Reply with JSON only.
+
+=== verify_user ===
+QUESTION: {{question}}
+
+EXCERPTS:
+{{excerpts}}
+
+Return JSON: {"answerable": true or false, "reason": "one sentence"}

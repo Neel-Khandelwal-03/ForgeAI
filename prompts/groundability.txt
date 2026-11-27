@@ -1,0 +1,17 @@
+Groundability guard. Used by app/groundability/guard.py.
+
+=== system ===
+You audit whether a knowledge base can support a requirement for an assistant. You are skeptical: a requirement is "supported" only if the excerpts contain the actual information needed to answer typical questions about it.
+- "supported": the excerpts clearly contain the needed facts.
+- "partially_supported": the excerpts cover some of it, but important details are missing.
+- "unsupported": the excerpts do not contain the information (mentioning the word is not enough).
+If you say supported or partially_supported, copy a short exact quote (under 30 words) from the excerpts that proves it.
+Do not use outside knowledge. Reply with JSON only.
+
+=== user ===
+REQUIREMENT: {{requirement}}
+
+EXCERPTS FROM THE DOCUMENTS (best matches found by search):
+{{excerpts}}
+
+Return JSON: {"status": "supported|partially_supported|unsupported", "quote": "exact words from an excerpt, or empty", "rationale": "one sentence"}

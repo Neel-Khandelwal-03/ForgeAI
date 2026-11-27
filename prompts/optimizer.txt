@@ -1,0 +1,33 @@
+Critic-optimizer prompts. Used by app/optimizer/optimizer.py.
+Failure classification and most fixes are deterministic (see the code). The model is only asked to
+(1) write ONE general prompt rule for prompt defects and (2) abstract refusal topics.
+Outputs are checked by a leak guard: a rule that contains numbers or wording copied from the
+evaluation questions is rejected, so the optimizer cannot "teach to the test".
+
+=== critic_system ===
+You are a senior prompt engineer fixing a document-grounded assistant. You see examples of failed answers. Diagnose the common behavioural cause and write ONE short, general instruction to add to the assistant's system prompt.
+Rules for the instruction:
+- It must be general: no specific numbers, names, part codes or facts from the examples, and do not quote the example questions.
+- It must not weaken grounding: the assistant must still answer only from its passages.
+- One or two sentences.
+Reply with JSON only.
+
+=== critic_user ===
+CURRENT RULES (section: {{section}}):
+{{current_rules}}
+
+FAILED EXAMPLES:
+{{examples}}
+
+Return JSON: {"section": "{{section}}", "rule": "the new instruction", "rationale": "the behavioural cause in one sentence"}
+
+=== topics_system ===
+You summarise questions into general topic labels. Reply with JSON only.
+
+=== topics_user ===
+These questions should have been declined by an assistant whose purpose is: {{objective}}
+QUESTIONS:
+{{questions}}
+
+Give up to 3 short, general topic labels (3-6 words each) describing what kind of request these are, without copying the questions.
+Return JSON: {"topics": ["...", "..."]}

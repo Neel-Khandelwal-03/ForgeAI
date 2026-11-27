@@ -1,0 +1,41 @@
+part_no,description,category,compatible_equipment,supplier_id,oem,unit_price_usd,stock_qty,warehouse,lead_time_days,min_order_qty
+ME-1001,Fuel injection valve nozzle,Main Engine,MAN B&W 6S50MC-C,S-01,Yes,1450.00,12,Singapore,21,2
+ME-1002,Exhaust valve spindle,Main Engine,MAN B&W 6S50MC-C,S-01,Yes,6820.00,2,Singapore,45,1
+ME-1003,Piston ring set (one cylinder),Main Engine,MAN B&W 6S50MC-C,S-01,Yes,2390.00,6,Singapore,30,1
+ME-1004,Cylinder liner O-ring kit,Main Engine,MAN B&W 6S50MC-C,S-01,Yes,315.50,40,Singapore,14,5
+ME-1005,Fuel pump plunger and barrel,Main Engine,MAN B&W 6S50MC-C,S-01,Yes,3975.00,1,Singapore,60,1
+ME-1006,Starting air valve overhaul kit,Main Engine,MAN B&W 6S50MC-C,S-01,Yes,880.00,0,Singapore,35,1
+ME-2001,Turbocharger nozzle ring,Main Engine,MAN TCA55,S-01,Yes,11250.00,1,Singapore,70,1
+ME-2002,Turbocharger bearing set,Main Engine,MAN TCA55,S-01,Yes,4120.00,3,Singapore,40,1
+AE-3001,Fuel injector complete,Auxiliary Engine,Wartsila 6L20,S-01,Yes,1210.00,9,Singapore,28,2
+AE-3002,Cylinder head gasket,Auxiliary Engine,Wartsila 6L20,S-01,Yes,96.00,60,Singapore,10,10
+AE-3003,Connecting rod bearing shell pair,Auxiliary Engine,Wartsila 6L20,S-01,Yes,540.00,14,Singapore,21,2
+AE-3004,Lube oil filter cartridge,Auxiliary Engine,Wartsila 6L20,S-01,Yes,38.75,220,Singapore,7,20
+AE-3005,Thermostat element,Auxiliary Engine,Wartsila 6L20,S-01,Yes,210.00,18,Singapore,14,2
+AE-3006,Lube oil filter cartridge (non-OEM),Auxiliary Engine,Wartsila 6L20,S-03,No,24.10,350,Mumbai,5,20
+PU-4001,Purifier bowl disc stack,Purifiers,Alfa Laval MOPX 207,S-02,Yes,2780.00,4,Rotterdam,30,1
+PU-4002,Purifier major service kit,Purifiers,Alfa Laval MOPX 207,S-02,Yes,1640.00,7,Rotterdam,21,1
+PU-4003,Purifier minor service kit,Purifiers,Alfa Laval MOPX 207,S-02,Yes,465.00,15,Rotterdam,14,1
+PU-4004,Bowl O-ring set,Purifiers,Alfa Laval MOPX 207,S-02,Yes,129.00,30,Rotterdam,10,2
+PU-4005,Gravity disc set,Purifiers,Alfa Laval MOPX 207,S-02,Yes,355.00,0,Rotterdam,25,1
+PU-4006,Plate heat exchanger gasket set,Purifiers,Alfa Laval M10,S-02,Yes,690.00,5,Rotterdam,18,1
+PM-5001,Mechanical seal 45 mm,Pumps,Shinko SVS200,S-03,No,385.00,22,Mumbai,7,2
+PM-5002,Impeller bronze 250 mm,Pumps,Shinko SVS200,S-03,No,1120.00,3,Mumbai,20,1
+PM-5003,Pump shaft sleeve,Pumps,Shinko SVS200,S-03,No,240.00,10,Mumbai,12,2
+PM-5004,Fire pump mechanical seal (OEM),Pumps,Naniwa FC-150 fire pump,S-01,Yes,690.00,6,Singapore,25,1
+PM-5005,Ball bearing 6309 C3,Pumps,General pumps and motors,S-03,No,32.50,180,Mumbai,5,10
+PM-5006,Globe valve DN50 cast steel,Pumps,Ballast and bilge lines,S-03,No,410.00,16,Mumbai,10,2
+DK-6001,Windlass brake lining set,Deck Machinery,Kawasaki windlass KW-38,S-04,Yes,1890.00,2,Singapore,35,1
+DK-6002,Mooring winch hydraulic motor seal kit,Deck Machinery,Kawasaki mooring winch MW-30,S-04,Yes,760.00,8,Singapore,21,1
+DK-6003,Deck crane slewing bearing seal,Deck Machinery,IHI deck crane 30t,S-04,Yes,1340.00,1,Singapore,40,1
+DK-6004,Hydraulic hose assembly 1 inch 2 m,Deck Machinery,Deck crane and winch hydraulics,S-04,No,145.00,25,Singapore,7,4
+EL-7001,Air circuit breaker 1600 A,Electrical,Main switchboard,S-05,Yes,5340.00,1,Rotterdam,45,1
+EL-7002,Contactor 3-pole 95 A,Electrical,Motor starters,S-05,Yes,265.00,24,Rotterdam,10,4
+EL-7003,Thermal overload relay 40-57 A,Electrical,Motor starters,S-05,Yes,118.00,30,Rotterdam,10,4
+EL-7004,Navigation light LED fitting,Electrical,Navigation light panel,S-05,Yes,430.00,9,Rotterdam,14,2
+EL-7005,Engine room alarm panel card,Electrical,Engine alarm and monitoring system,S-05,Yes,2150.00,2,Rotterdam,30,1
+SF-8001,SOLAS lifejacket adult,Safety,Life-saving appliances,S-06,Yes,74.00,120,Singapore,7,10
+SF-8002,Immersion suit universal size,Safety,Life-saving appliances,S-06,Yes,395.00,18,Singapore,14,2
+SF-8003,Fire hose 15 m with couplings,Safety,Fire-fighting system,S-06,Yes,165.00,40,Singapore,7,5
+SF-8004,EEBD 15-minute unit,Safety,Emergency escape breathing devices,S-06,Yes,520.00,11,Singapore,10,2
+SF-8005,SCBA air cylinder 6.8 L,Safety,Breathing apparatus,S-06,Yes,610.00,0,Singapore,21,2

@@ -1,0 +1,144 @@
+"""Concrete LLM providers and the configuration-driven factory."""
+
+from __future__ import annotations
+
+import time
+
+import httpx
+
+from app.core.config import Settings, get_settings
+from app.core.errors import LLMProviderError
+from app.core.llm.base import LLMClient, LLMProvider, LLMResult, Message
+from app.core.llm.http_base import post_with_retries
+
+
+class OllamaProvider(LLMProvider):
+    """Local development provider using Ollama's native ``/api/chat`` endpoint."""
+
+    name = "ollama"
+
+    def __init__(self, model: str, base_url: str, *, timeout_s: float = 120.0, max_retries: int = 3, num_ctx: int = 8192):
+        super().__init__(model)
+        self.base_url = base_url.rstrip("/")
+        self.max_retries = max_retries
+        self.num_ctx = num_ctx
+        self._client = httpx.Client(timeout=httpx.Timeout(timeout_s, connect=10.0))
+
+    def complete(self, messages, *, temperature=0.0, max_tokens=None, json_mode=False, model=None) -> LLMResult:
+        payload: dict = {
+            "model": model or self.model,
+            "messages": [m.as_dict() for m in messages],
+            "stream": False,
+            "options": {"temperature": temperature, "num_ctx": self.num_ctx},
+        }
+        if max_tokens:
+            payload["options"]["num_predict"] = max_tokens
+        if json_mode:
+            payload["format"] = "json"
+        started = time.perf_counter()
+        resp = post_with_retries(
+            self._client, f"{self.base_url}/api/chat", json=payload, max_retries=self.max_retries, provider="Ollama"
+        )
+        data = resp.json()
+        text = (data.get("message") or {}).get("content", "")
+        return LLMResult(
+            text=text,
+            model=payload["model"],
+            prompt_tokens=int(data.get("prompt_eval_count") or 0),
+            completion_tokens=int(data.get("eval_count") or 0),
+            latency_s=time.perf_counter() - started,
+        )
+
+    def healthcheck(self) -> dict:
+        try:
+            r = self._client.get(f"{self.base_url}/api/tags", timeout=5)
+            models = [m.get("name") for m in r.json().get("models", [])]
+            return {"provider": self.name, "model": self.model, "reachable": True, "model_available": self.model in models}
+        except Exception:
+            return {"provider": self.name, "model": self.model, "reachable": False}
+
+
+class OpenAICompatProvider(LLMProvider):
+    """Hosted inference through any OpenAI-compatible ``/chat/completions`` API
+    (Groq, OpenRouter, Together, Hugging Face router, vLLM, LM Studio...)."""
+
+    name = "openai_compat"
+
+    def __init__(self, model: str, base_url: str, api_key: str, *, timeout_s: float = 120.0, max_retries: int = 4):
+        super().__init__(model)
+        self.base_url = base_url.rstrip("/")
+        self.max_retries = max_retries
+        self._headers = {"Content-Type": "application/json"}
+        if api_key:
+            self._headers["Authorization"] = f"Bearer {api_key}"
+        self._client = httpx.Client(timeout=httpx.Timeout(timeout_s, connect=10.0))
+        self._json_mode_supported = True
+
+    def complete(self, messages, *, temperature=0.0, max_tokens=None, json_mode=False, model=None) -> LLMResult:
+        payload: dict = {
+            "model": model or self.model,
+            "messages": [m.as_dict() for m in messages],
+            "temperature": temperature,
+        }
+        if max_tokens:
+            payload["max_tokens"] = max_tokens
+        if json_mode and self._json_mode_supported:
+            payload["response_format"] = {"type": "json_object"}
+        started = time.perf_counter()
+        try:
+            resp = post_with_retries(
+                self._client,
+                f"{self.base_url}/chat/completions",
+                json=payload,
+                headers=self._headers,
+                max_retries=self.max_retries,
+                provider="LLM API",
+            )
+        except LLMProviderError as exc:
+            # Some servers reject response_format; retry once without it.
+            if "response_format" in payload and exc.details.get("status") == 400:
+                self._json_mode_supported = False
+                payload.pop("response_format")
+                resp = post_with_retries(
+                    self._client, f"{self.base_url}/chat/completions", json=payload, headers=self._headers,
+                    max_retries=self.max_retries, provider="LLM API",
+                )
+            else:
+                raise
+        data = resp.json()
+        try:
+            text = data["choices"][0]["message"]["content"] or ""
+        except (KeyError, IndexError, TypeError) as exc:
+            raise LLMProviderError("LLM API returned an unexpected response shape") from exc
+        usage = data.get("usage") or {}
+        return LLMResult(
+            text=text,
+            model=payload["model"],
+            prompt_tokens=int(usage.get("prompt_tokens") or 0),
+            completion_tokens=int(usage.get("completion_tokens") or 0),
+            latency_s=time.perf_counter() - started,
+        )
+
+
+def build_provider(settings: Settings | None = None) -> LLMProvider:
+    s = settings or get_settings()
+    if s.LLM_PROVIDER == "ollama":
+        return OllamaProvider(
+            s.LLM_MODEL, s.OLLAMA_BASE_URL, timeout_s=s.LLM_TIMEOUT_S, max_retries=s.LLM_MAX_RETRIES, num_ctx=s.LLM_NUM_CTX
+        )
+    return OpenAICompatProvider(
+        s.LLM_MODEL, s.LLM_BASE_URL, s.LLM_API_KEY, timeout_s=s.LLM_TIMEOUT_S, max_retries=s.LLM_MAX_RETRIES
+    )
+
+
+def build_client(settings: Settings | None = None, *, provider: LLMProvider | None = None) -> LLMClient:
+    s = settings or get_settings()
+    return LLMClient(
+        provider or build_provider(s),
+        judge_model=s.judge_model,
+        token_budget=s.RUN_TOKEN_BUDGET,
+        max_concurrency=s.LLM_MAX_CONCURRENCY,
+    )
+
+
+__all__ = ["OllamaProvider", "OpenAICompatProvider", "build_provider", "build_client", "Message"]

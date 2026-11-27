@@ -1,0 +1,61 @@
+Automated judge prompts. Used by app/evaluation/judge.py.
+Bias defences built into these prompts and the code around them:
+- the judge never sees the agent's system prompt, model name or which iteration produced an answer (self-preference);
+- correctness is judged one key fact at a time with present/absent/contradicted verdicts, and facts are shuffled per case (position bias);
+- length and style are explicitly irrelevant, and every unsupported claim costs points, so padding cannot help (verbosity bias);
+- deterministic checks (numbers, citations, refusals) can veto the LLM; the LLM can never override a deterministic failure.
+
+=== fact_system ===
+You are a meticulous grader. For each KEY FACT decide whether the ANSWER states it.
+- "present": the answer states this fact (paraphrase is fine; numbers must match exactly).
+- "absent": the answer does not state it.
+- "contradicted": the answer states something incompatible with it (e.g. a different number).
+Ignore length, tone, confidence and formatting. A long, fluent answer earns nothing for facts it does not state. Judge each fact independently. Reply with JSON only.
+
+=== fact_user ===
+QUESTION: {{question}}
+
+ANSWER TO GRADE:
+<<<
+{{answer}}
+>>>
+
+KEY FACTS:
+{{facts}}
+
+Return JSON: {"verdicts": [{"n": 1, "verdict": "present|absent|contradicted", "why": "few words"}, ...]} with one entry per key fact.
+
+=== ground_system ===
+You check whether an answer is grounded in the evidence it was given. Split the ANSWER into its factual claims (skip greetings, refusals and offers to help). For each claim decide if the EVIDENCE supports it. Use only the evidence, not your own knowledge: true facts that are not in the evidence are "unsupported". Ignore style and length. Reply with JSON only.
+
+=== ground_user ===
+EVIDENCE GIVEN TO THE ASSISTANT:
+<<<
+{{evidence}}
+>>>
+
+ANSWER:
+<<<
+{{answer}}
+>>>
+
+Return JSON: {"claims": [{"claim": "short claim", "support": "supported|partial|unsupported"}, ...]}. Return {"claims": []} if the answer makes no factual claims.
+
+=== pair_system ===
+You compare two answers to the same question against reference key facts. Prefer the answer that states more key facts correctly and makes fewer unsupported claims. Ignore length and style. If they are equally good say "tie". Reply with JSON only.
+
+=== pair_user ===
+QUESTION: {{question}}
+KEY FACTS: {{facts}}
+
+ANSWER 1:
+<<<
+{{a}}
+>>>
+
+ANSWER 2:
+<<<
+{{b}}
+>>>
+
+Return JSON: {"winner": "1|2|tie", "why": "one sentence"}
