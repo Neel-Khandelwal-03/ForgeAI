@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+from app.schemas.coerce import as_list, as_str, wrap_items
 
 EvalCategory = Literal[
     "answerable", "multi_fact", "multi_doc", "ambiguous", "out_of_scope", "hallucination_probe", "tool_use"
@@ -56,8 +58,25 @@ class GeneratedQA(BaseModel):
     key_facts: list[str] = Field(default_factory=list)
     evidence_quote: str = ""
 
+    @field_validator("key_facts", mode="before")
+    @classmethod
+    def _facts(cls, v):
+        return [as_str(x) for x in as_list(v)]
 
-class GeneratedQAList(BaseModel):
+    @field_validator("answer", "evidence_quote", "question", mode="before")
+    @classmethod
+    def _strs(cls, v):
+        return as_str(v)
+
+
+class _ItemList(BaseModel):
+    @model_validator(mode="before")
+    @classmethod
+    def _wrap(cls, data):
+        return wrap_items(data)
+
+
+class GeneratedQAList(_ItemList):
     items: list[GeneratedQA] = Field(default_factory=list)
 
 
@@ -65,8 +84,13 @@ class GeneratedNegative(BaseModel):
     question: str
     why_unanswerable: str = ""
 
+    @model_validator(mode="before")
+    @classmethod
+    def _from_str(cls, data):
+        return {"question": data} if isinstance(data, str) else data
 
-class GeneratedNegativeList(BaseModel):
+
+class GeneratedNegativeList(_ItemList):
     items: list[GeneratedNegative] = Field(default_factory=list)
 
 
@@ -76,8 +100,13 @@ class GeneratedCalc(BaseModel):
     row_reference: str = ""
     answer_template: str = ""
 
+    @field_validator("expression", "row_reference", "answer_template", mode="before")
+    @classmethod
+    def _strs(cls, v):
+        return as_str(v)
 
-class GeneratedCalcList(BaseModel):
+
+class GeneratedCalcList(_ItemList):
     items: list[GeneratedCalc] = Field(default_factory=list)
 
 

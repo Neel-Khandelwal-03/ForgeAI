@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.schemas.coerce import as_str, enum_token
 
 FailureCategory = Literal["retrieval_miss", "prompt_defect", "hallucination", "wrong_refusal", "citation_failure"]
 FAILURE_CATEGORIES: tuple[str, ...] = (
@@ -60,3 +62,13 @@ class CriticPatch(BaseModel):
     section: Literal["grounding_rules", "refusal_rules", "citation_rules", "format_rules", "tool_rules", "extra_rules"]
     rule: str
     rationale: str = ""
+
+    @field_validator("section", mode="before")
+    @classmethod
+    def _section(cls, v):
+        return enum_token(v, ("grounding_rules", "refusal_rules", "citation_rules", "format_rules", "tool_rules", "extra_rules"), "extra_rules")
+
+    @field_validator("rule", "rationale", mode="before")
+    @classmethod
+    def _strs(cls, v):
+        return as_str(v)

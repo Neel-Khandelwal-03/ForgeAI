@@ -16,7 +16,7 @@ It is built for briefs and documents it has never seen: nothing in the pipeline 
 the two demos. Every stage runs on a small open model, so the factory is designed to distrust
 its own outputs (see [How ForgeAI checks itself](#how-forgeai-checks-itself)).
 
-> **Status (be precise):** all nine modules, the API, the UI and 102 automated tests are complete
+> **Status (be precise):** all nine modules, the API, the UI and 107 automated tests are complete
 > and passing. The committed demo *documents* and *briefs* are ready; the demo *run artifacts* in
 > `demos/*/artifacts/` are produced by running `python scripts/run_demos.py` with a real model
 > (see [Demonstrations](#demonstrations)). Hosting configuration is complete; public URLs are listed
@@ -207,7 +207,7 @@ results, startup validation that rejects unsafe production configuration.
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 102 tests
+pytest                 # 107 tests
 ```
 
 * **Unit** - config validation, JSON repair, LLM retries / rate limits / outages / unsupported JSON
@@ -216,7 +216,8 @@ pytest                 # 102 tests
   persistence across a simulated restart, Supabase Storage REST calls, judge scoring and bias
   defences, judge calibration, failure classification, optimizer fixes / leak guard / iteration cap /
   reverts, runner (fabricated citations, evidence gate, tool loop, malformed output, invalid config,
-  missing documents, prompt-injection framing), groundability overrides, tool vetoes, eval validation.
+  missing documents, prompt-injection framing), groundability overrides, tool vetoes, eval validation,
+  and tolerance of typical small-model JSON drift (capitalised enums, wrong container shapes).
 * **Integration** - the full factory on both demo document sets, the CLI (factory, export, chat,
   demo import), and every Streamlit page rendered against a live backend.
 * **API** - health, uploads (invalid, empty, traversal), validation errors, an unattended run end to

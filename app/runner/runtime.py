@@ -13,7 +13,9 @@ import json
 import re
 import time
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.schemas.coerce import as_list, as_str
 
 from app.core.errors import AgentConfigError, ForgeError
 from app.core.llm.base import LLMClient, Message
@@ -68,6 +70,11 @@ class AgentResponse(BaseModel):
 
 class _Expansions(BaseModel):
     queries: list[str] = Field(default_factory=list)
+
+    @field_validator("queries", mode="before")
+    @classmethod
+    def _coerce(cls, v):
+        return [as_str(x) for x in as_list(v)]
 
 
 def detect_refusal(text: str) -> bool:

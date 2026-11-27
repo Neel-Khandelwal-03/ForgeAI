@@ -19,6 +19,7 @@ from app.core.llm.structured import generate_structured
 from app.core.prompts import render
 from app.evaluation import scoring
 from app.retrieval.text import numbers_in, term_coverage
+from app.schemas.coerce import enum_token
 from app.runner.runtime import AgentResponse
 from app.schemas.evaluation import CaseResult, EvalCase, FactVerdict
 
@@ -91,7 +92,13 @@ class Judge:
                 user=render("judge", "fact_user", question=case.question, answer=answer[:3000], facts=listed),
                 schema=_FactOut, role="judge", stage="judge", max_tokens=600,
             )
-            by_n = {int(v.get("n", 0)): str(v.get("verdict", "absent")).lower() for v in out.verdicts}
+            by_n = {}
+            for pos, v in enumerate(out.verdicts, start=1):
+                try:
+                    n = int(v.get("n", pos))
+                except (TypeError, ValueError):
+                    n = pos
+                by_n[n] = enum_token(str(v.get("verdict", "absent")), ("present", "absent", "contradicted"), "absent")
         except (ForgeError, ValueError, TypeError):
             by_n = {}
         res = ["absent"] * len(facts)

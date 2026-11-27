@@ -14,7 +14,9 @@ import re
 from collections import Counter, defaultdict
 from typing import Callable
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.schemas.coerce import as_list, as_str
 
 from app.core.config import MAX_OPTIMIZATION_ITERATIONS
 from app.core.errors import BudgetExceeded, ForgeError
@@ -44,6 +46,11 @@ FIX_RULES = {
 
 class _Topics(BaseModel):
     topics: list[str] = Field(default_factory=list)
+
+    @field_validator("topics", mode="before")
+    @classmethod
+    def _coerce(cls, v):
+        return [as_str(x) for x in as_list(v)]
 
 
 def _score(card: Scorecard, split: str | None = None) -> float:

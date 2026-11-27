@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.schemas.coerce import as_str, enum_token
 
 SupportStatus = Literal["supported", "partially_supported", "unsupported"]
 
@@ -44,3 +46,14 @@ class LLMGroundVerdict(BaseModel):
     status: SupportStatus
     quote: str = ""
     rationale: str = ""
+
+    @field_validator("status", mode="before")
+    @classmethod
+    def _status(cls, v):
+        t = enum_token(v, ("supported", "partially_supported", "unsupported", "partial", "not_supported"))
+        return {"partial": "partially_supported", "not_supported": "unsupported"}.get(t, t)
+
+    @field_validator("quote", "rationale", mode="before")
+    @classmethod
+    def _strs(cls, v):
+        return as_str(v)

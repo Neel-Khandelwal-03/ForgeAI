@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+from app.schemas.coerce import as_str
 
 MAX_QUESTIONS = 5
 
@@ -24,9 +26,35 @@ class InterviewDraft(BaseModel):
     already_known: list[str] = Field(default_factory=list)
     questions: list[ClarifyingQuestion] = Field(default_factory=list)
 
+    @field_validator("questions", mode="before")
+    @classmethod
+    def _questions(cls, v):
+        if isinstance(v, dict):
+            v = [v]
+        return [{"question": q} if isinstance(q, str) else q for q in (v or [])]
+
+    @field_validator("already_known", mode="before")
+    @classmethod
+    def _known(cls, v):
+        return [as_str(x) for x in (v if isinstance(v, list) else [v] if v else [])]
+
+    @field_validator("understood_purpose", mode="before")
+    @classmethod
+    def _purpose(cls, v):
+        return as_str(v)
+
 
 class RequirementsDraft(BaseModel):
     """LLM output for the requirements document (validated, then enriched)."""
+
+    @model_validator(mode="before")
+    @classmethod
+    def _stringify(cls, data):
+        if isinstance(data, dict):
+            for k in ("agent_name", "objective", "scope", "target_audience", "tone", "response_format"):
+                if k in data and not isinstance(data[k], str):
+                    data[k] = as_str(data[k])
+        return data
 
     agent_name: str
     objective: str

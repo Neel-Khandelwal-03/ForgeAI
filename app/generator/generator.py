@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import statistics
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.schemas.coerce import as_list, as_str
 
 from app.core.errors import ForgeError
 from app.core.llm.structured import generate_structured
@@ -42,6 +44,23 @@ class GeneratedSpec(BaseModel):
     domain_rules: list[str] = Field(default_factory=list)
     format_rules: list[str] = Field(default_factory=list)
     tools: list[dict] = Field(default_factory=list)
+
+    @field_validator("name", "description", "role", "audience_and_tone", "scope", mode="before")
+    @classmethod
+    def _strs(cls, v):
+        return as_str(v)
+
+    @field_validator("domain_rules", "format_rules", mode="before")
+    @classmethod
+    def _rules(cls, v):
+        return [as_str(x) for x in as_list(v)]
+
+    @field_validator("tools", mode="before")
+    @classmethod
+    def _tools(cls, v):
+        if isinstance(v, dict):  # {"csv_lookup": "reason", ...}
+            v = [{"name": k, "reason": as_str(r)} for k, r in v.items()]
+        return [{"name": t, "reason": ""} if isinstance(t, str) else t for t in as_list(v)]
 
 
 class ToolVerdict(BaseModel):
