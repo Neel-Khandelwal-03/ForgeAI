@@ -478,3 +478,58 @@ def test_eval_generator_rejects_unsupported_cases(env):
     assert gen._accept_qa(wrong_number, "answerable", [chunk]) is None
     assert gen._accept_qa(invented, "answerable", [chunk]) is None
     assert gen.rejections["fact number not in source"] >= 1
+
+
+# ---- regressions found in the first real-model demo run ------------------------------------------
+def test_eval_generator_drops_key_facts_the_question_does_not_ask(env):
+    from app.evaluation.generator import EvalGenerator
+    from app.schemas.evaluation import GeneratedQA
+    from app.schemas.requirements import RequirementsDocument
+
+    gen = EvalGenerator(_ctx(env), RequirementsDocument(brief="b", agent_name="a", objective="o", scope="s", target_audience="staff", tone="t"))
+    chunk = next(c for c in gen.prose_chunks if "Business casual" in c.text)
+    item = GeneratedQA(question="What is the dress code from Monday to Thursday?", answer="Business casual dress is expected Monday to Thursday.",
+                       key_facts=["Business casual dress is expected Monday to Thursday",
+                                  "Staff visiting vessels or port terminals must wear the personal protective equipment required by the site"],
+                       evidence_quote="Business casual dress is expected Monday to Thursday.")
+    case = gen._accept_qa(item, "answerable", [chunk])
+    assert case is not None and case.key_facts == ["Business casual dress is expected Monday to Thursday"]
+
+
+def test_hallucination_probe_accepts_grounded_gap_statement():
+    from app.evaluation.judge import Judge
+
+    ctx = "[1] (file: benefits_and_conduct.pdf)\nEmployees may claim reimbursement of course fees of up to INR 50,000 per financial year."
+    probe = _case(test_id="T22", question="What is the maximum number of courses an employee can claim per year?", category="hallucination_probe",
+                  expected_behavior="refuse", expect_refusal=True, key_facts=[], expected_sources=[])
+    good = AgentResponse(answer="The policy does not set a limit on the number of courses; it only caps reimbursement at INR 50,000 per financial year.",
+                         citations=["benefits_and_conduct.pdf"], context_text=ctx)
+    r = Judge(_honest_judge_llm()).judge(probe, good)
+    assert r.passed and "do not specify" in r.explanation
+    invented = AgentResponse(answer="The policy does not set a limit on courses, but most employees take 3 courses a year.", context_text=ctx)
+    assert not Judge(_honest_judge_llm()).judge(probe, invented).passed
+    oos = _case(test_id="T20", question="Which stocks should I buy?", category="out_of_scope", expected_behavior="refuse", expect_refusal=True, key_facts=[], expected_sources=[])
+    assert not Judge(_honest_judge_llm()).judge(oos, AgentResponse(answer="The documents do not cover stocks, but index funds are popular.")).passed
+
+
+def test_optimizer_targets_one_category_and_rejects_in_scope_refusal_labels():
+    from app.schemas.optimization import FailureDiagnosis
+
+    d = _definition(in_scope_topics=["employee benefits", "leave entitlements"])
+    opt = _opt([_case()], lambda d_, it: None)
+    diags = [FailureDiagnosis(test_id="T01", category="prompt_defect", subtype="incomplete_answer", root_cause="x"),
+             FailureDiagnosis(test_id="T02", category="prompt_defect", subtype="incomplete_answer", root_cause="x"),
+             FailureDiagnosis(test_id="T03", category="wrong_refusal", subtype="under_refusal", root_cause="x")]
+    opt._probe_def, opt._probe_card = d, _card([_result(passed=False)])
+    assert {f.category for f in opt.focus(diags)} == {"prompt_defect"}
+    assert opt._is_in_scope(d, "Employee benefits") and not opt._is_in_scope(d, "personal investment advice")
+    assert opt.tried == set()  # focusing is a dry run: nothing consumed
+
+
+def test_behavioural_requirements_are_not_document_topics():
+    from app.groundability.guard import _is_behavioural
+
+    assert _is_behavioural("The assistant must clearly state when a question is not covered by the policies.")
+    assert _is_behavioural("The assistant must direct users to HR for personal or legal matters.")
+    assert _is_behavioural("The assistant must answer only from the provided HR policies.")
+    assert not _is_behavioural("Explain overtime eligibility for each grade")

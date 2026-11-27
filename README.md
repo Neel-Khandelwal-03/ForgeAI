@@ -16,7 +16,7 @@ It is built for briefs and documents it has never seen: nothing in the pipeline 
 the two demos. Every stage runs on a small open model, so the factory is designed to distrust
 its own outputs (see [How ForgeAI checks itself](#how-forgeai-checks-itself)).
 
-> **Status (be precise):** all nine modules, the API, the UI and 107 automated tests are complete
+> **Status (be precise):** all nine modules, the API, the UI and 113 automated tests are complete
 > and passing. The committed demo *documents* and *briefs* are ready; the demo *run artifacts* in
 > `demos/*/artifacts/` are produced by running `python scripts/run_demos.py` with a real model
 > (see [Demonstrations](#demonstrations)). Hosting configuration is complete; public URLs are listed
@@ -140,6 +140,32 @@ each model output as a claim to verify:
   gate refuses when nothing relevant was retrieved; citations not among the retrieved documents
   are stripped and reported as fabricated; passages are framed as data, not instructions.
 
+### What the first real-model run taught us
+
+The first end-to-end HR run (Groq `gpt-oss-20b` agent, `gpt-oss-120b` judge, 24 cases, 248 LLM calls,
+~237K tokens, 15.5 min) scored **75% and did not improve in 3 iterations**. Reading the scorecard
+showed that most failures were measurement defects, not agent defects - exactly the kind of
+self-deception the assignment warns about:
+
+* **Padded key facts.** The eval generator listed true-but-unasked facts as required (a dress-code
+  question also "required" a PPE rule), so correct answers failed. *Fix:* a key fact is kept only if
+  the expected answer entails it (numbers and terms checked), and the prompt now asks only for the
+  facts the question needs. Replaying the rule on that run's 17 answerable cases drops exactly the
+  padded facts and rejects the one malformed multi-document case.
+* **Hallucination traps judged too narrowly.** Answering "the policy sets no limit on the number of
+  courses, only a ₹50,000 cap" is correct and grounded, but only a flat refusal was accepted. *Fix:*
+  such gap statements pass if the rest of the answer is fully supported; invented clauses still fail.
+* **Optimizer.** It changed four things at once (unattributable) and proposed refusing "Employee
+  benefits" - a must-answer topic. The revert rule caught it, but now each iteration targets one
+  failure category, refusal labels that overlap in-scope topics or documented content are rejected,
+  and near-duplicate prompt rules are not retried.
+* **Groundability.** Behavioural requirements ("direct users to HR") were wrongly checked as document
+  topics and reported as unsupported; generic words ("rule") no longer count as missing evidence.
+
+The dev/holdout gap reported by that run (82% vs 57%) came from these same false failures. All
+fixes have regression tests; scores in `demos/*/artifacts` come from re-runs with the fixed factory
+(git history keeps the first run's artifacts).
+
 ### Scoring formula (fixed across iterations)
 
 ```
@@ -209,7 +235,7 @@ results, startup validation that rejects unsafe production configuration.
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 107 tests
+pytest                 # 113 tests
 ```
 
 * **Unit** - config validation, JSON repair, LLM retries / rate limits / outages / unsupported JSON

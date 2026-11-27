@@ -36,6 +36,13 @@ REFUSAL_PATTERNS = re.compile(
     r"no (?:information|details|data) (?:about|on|regarding)|i(?:'m| am) not able to|beyond (?:my|the) scope|not something i can)",
     re.IGNORECASE,
 )
+GAP_PATTERNS = re.compile(
+    r"(do(?:es)?n['\u2019]?t (?:set|specify|state|mention|provide|include|cover|say|define|list|give)|"
+    r"do(?:es)? not (?:set|specify|state|mention|provide|include|cover|say|define|list|give)|"
+    r"(?:is|are)n['\u2019]?t (?:specified|stated|mentioned|covered|defined|listed)|(?:is|are) not (?:specified|stated|mentioned|covered|defined|listed)|"
+    r"no (?:specific|explicit|stated|fixed) (?:limit|number|rule|figure|amount|date|information|provision)|not (?:specified|stated|mentioned|covered) in)",
+    re.IGNORECASE,
+)
 CLARIFY_PATTERNS = re.compile(r"(could you (?:clarify|specify|tell me)|do you mean|which (?:one|type|kind|policy|part|item)|can you (?:clarify|specify)|please (?:clarify|specify))", re.IGNORECASE)
 
 
@@ -75,6 +82,11 @@ class _Expansions(BaseModel):
     @classmethod
     def _coerce(cls, v):
         return [as_str(x) for x in as_list(v)]
+
+
+def acknowledges_gap(text: str) -> bool:
+    """The answer says the documents do not specify what was asked."""
+    return bool(GAP_PATTERNS.search(text or ""))
 
 
 def detect_refusal(text: str) -> bool:

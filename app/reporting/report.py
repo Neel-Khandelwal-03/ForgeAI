@@ -34,8 +34,12 @@ def derive_limitations(final: Scorecard, final_failures: list[FailureDiagnosis],
             out.append(f"{cat}: typical cause - {items[0].root_cause} (subtypes: {', '.join(f'{s} x{n}' for s, n in subs)}).")
     else:
         out.append("All generated evaluation cases pass. This is evidence on a ~{} case generated set, not proof of correctness on all user questions.".format(len(final.results)))
-    if ground.unsupported:
-        out.append(f"{len(ground.unsupported)} requested topic(s) are not covered by the documents and will be refused: " + "; ".join(ground.unsupported[:6]) + ".")
+    unsupported_topics = [c.requirement for c in ground.checks if c.status == "unsupported" and c.kind == "topic"]
+    unsupported_other = [c.requirement for c in ground.checks if c.status == "unsupported" and c.kind != "topic"]
+    if unsupported_topics:
+        out.append(f"{len(unsupported_topics)} requested topic(s) are not covered by the documents and will be refused: " + "; ".join(unsupported_topics[:6]) + ".")
+    if unsupported_other:
+        out.append("Requirements the documents and tools cannot fulfil: " + "; ".join(unsupported_other[:6]) + ".")
     if ground.partially_supported:
         out.append("Partially supported topics may get incomplete answers: " + "; ".join(ground.partially_supported[:6]) + ".")
     dev, hold = final.by_split.get("dev", {}).get("pass_rate"), final.by_split.get("holdout", {}).get("pass_rate")

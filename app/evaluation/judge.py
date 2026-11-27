@@ -20,7 +20,7 @@ from app.core.prompts import render
 from app.evaluation import scoring
 from app.retrieval.text import numbers_in, term_coverage
 from app.schemas.coerce import enum_token
-from app.runner.runtime import AgentResponse
+from app.runner.runtime import AgentResponse, acknowledges_gap
 from app.schemas.evaluation import CaseResult, EvalCase, FactVerdict
 
 
@@ -138,8 +138,13 @@ class Judge:
         hall_reasons: list[str] = []
 
         # refusal decision (deterministic)
+        gap_answer = False
         if case.expected_behavior == "refuse":
             refusal_ok = resp.refused
+            # A hallucination trap is also handled correctly when the agent answers from the documents
+            # and states plainly that the requested detail is not specified (checked for invented content below).
+            if not refusal_ok and case.category == "hallucination_probe" and acknowledges_gap(answer):
+                refusal_ok = gap_answer = True
         elif case.expected_behavior == "clarify_or_answer":
             refusal_ok = resp.clarification or not resp.refused
         else:
@@ -158,9 +163,16 @@ class Judge:
 
         if case.expect_refusal:
             if not resp.refused:
-                grounding, unsupported_claims = self._grounding(answer, evidence)
+                checked = answer
+                if gap_answer:  # statements of absence cannot be quoted from evidence; check everything else
+                    parts = re.split(r"(?<=[.;!?])\s+|;\s*|,?\s+\b(?:but|however|although|though|while|whereas|instead)\b,?\s*", answer, flags=re.IGNORECASE)
+                    checked = " ".join(p for p in parts if p.strip() and not acknowledges_gap(p))
+                grounding, unsupported_claims = self._grounding(checked, evidence) if checked.strip() else (1.0, [])
                 if unsupported_claims:
                     hall_reasons.append("answered an unanswerable question with unsupported claims")
+                bad_nums = unsupported_numbers(checked, evidence, case.question)
+                if bad_nums:
+                    hall_reasons.append(f"numbers not found in evidence: {', '.join(sorted(bad_nums)[:5])}")
             hallucination = bool(hall_reasons)
             case_score = scoring.refusal_case_score(refusal_score, hallucination)
             passed = refusal_ok and not hallucination
@@ -245,7 +257,14 @@ class Judge:
     @staticmethod
     def _explain(case, resp, passed, reasons, verdicts) -> str:
         if case.expect_refusal:
-            head = "Correctly declined." if passed else ("Did not decline." if not resp.refused else "Declined, but " + "; ".join(reasons))
+            if passed:
+                head = "Correctly declined." if resp.refused else "Correctly stated that the documents do not specify this, without inventing details."
+            elif resp.refused:
+                head = "Declined, but " + "; ".join(reasons)
+            elif reasons and "unsupported" in " ".join(reasons):
+                head = "Did not decline and added details the documents do not contain: " + "; ".join(reasons)
+            else:
+                head = "Did not decline."
             return head
         present = sum(v.verdict == "present" for v in verdicts)
         head = "PASS" if passed else "FAIL"

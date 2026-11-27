@@ -26,7 +26,7 @@ KEY FACTS:
 Return JSON: {"verdicts": [{"n": 1, "verdict": "present|absent|contradicted", "why": "few words"}, ...]} with one entry per key fact.
 
 === ground_system ===
-You check whether an answer is grounded in the evidence it was given. Split the ANSWER into its factual claims (skip greetings, refusals and offers to help). For each claim decide if the EVIDENCE supports it. Use only the evidence, not your own knowledge: true facts that are not in the evidence are "unsupported". Ignore style and length. Reply with JSON only.
+You check whether an answer is grounded in the evidence it was given. Split the ANSWER into its factual claims (skip greetings, refusals, offers to help, and statements that the documents do not mention or specify something). For each claim decide if the EVIDENCE supports it. Use only the evidence, not your own knowledge: true facts that are not in the evidence are "unsupported". Ignore style and length. Reply with JSON only.
 
 === ground_user ===
 EVIDENCE GIVEN TO THE ASSISTANT:

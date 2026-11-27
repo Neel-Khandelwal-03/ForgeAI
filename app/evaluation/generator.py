@@ -43,6 +43,16 @@ from app.tools.registry import CalculatorTool, format_number, safe_eval
 FACT_COVERAGE_MIN = 0.6
 
 
+_NUMBER_WORDS = {w: str(i) for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+_NUMBER_WORDS.update({"thirty": "30", "forty": "40", "fifty": "50", "sixty": "60", "ninety": "90", "hundred": "100"})
+
+
+def _number_words_to_digits(text: str) -> str:
+    """'seven calendar days' -> '7 calendar days' (used only to compare facts with expected answers)."""
+    return re.sub(r"\b(" + "|".join(_NUMBER_WORDS) + r")\b", lambda m: _NUMBER_WORDS[m.group(1).lower()], text, flags=re.IGNORECASE)
+
+
 class _Verify(BaseModel):
     answerable: bool
     reason: str = ""
@@ -134,6 +144,25 @@ class EvalGenerator:
             good.append(f)
         return good
 
+    def _facts_in_answer(self, facts: list[str], answer: str, question: str) -> list[str]:
+        """A key fact is only required if the expected answer contains it: models pad key facts with
+        true-but-unasked statements from the passage, which would fail correct answers."""
+        if not answer.strip():
+            return facts
+        answer_n = _number_words_to_digits(answer)
+        target = answer_n + " " + _number_words_to_digits(question)
+        kept = []
+        for f in facts:
+            fn = numbers_in(f)
+            # numbers must be stated somewhere in question+answer, and at least one must be in the answer itself
+            nums_ok = (fn <= numbers_in(target) and bool(fn & numbers_in(answer_n))) if fn else True
+            numbers_answered = bool(fn) and fn <= numbers_in(answer_n)  # terse answers like "12" still entail "12 days of ..."
+            if nums_ok and (numbers_answered or (term_coverage(f, target) >= 0.5 and term_coverage(f, answer_n) >= 0.3)):
+                kept.append(f)
+            else:
+                self.rejections["key fact not part of the expected answer (dropped)"] += 1
+        return kept
+
     def _accept_qa(self, item, category: str, chunks: list[Chunk], *, min_facts: int = 1, behavior="answer") -> EvalCase | None:
         self.generated += 1
         q = " ".join(item.question.split()).rstrip(" .")
@@ -146,6 +175,7 @@ class EvalGenerator:
         source = "\n".join(c.text for c in chunks)
         quote_ok = bool(item.evidence_quote) and any(fuzzy_contains(item.evidence_quote, c.text, 0.75) for c in chunks)
         facts = self._validate_facts(item.key_facts or ([item.answer] if item.answer else []), source)
+        facts = self._facts_in_answer(facts, item.answer, q)
         if category == "multi_doc":
             a_facts = {f for f in facts if term_coverage(f, chunks[0].text) >= FACT_COVERAGE_MIN}
             b_facts = {f for f in facts if any(term_coverage(f, c.text) >= FACT_COVERAGE_MIN for c in chunks[1:])}

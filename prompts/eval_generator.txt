@@ -13,7 +13,8 @@ PASSAGE (from {{doc_name}}):
 """
 
 Write {{n}} question(s) a user would ask that this passage answers completely. Each question must be answerable from this passage alone and must not mention the passage or document.
-Return JSON: {"items": [{"question": "...", "answer": "complete correct answer", "key_facts": ["1 to 2 short facts copied from the passage"], "evidence_quote": "exact sentence from the passage that contains the answer"}]}
+Key facts are ONLY the facts that a correct answer to this exact question must contain (usually exactly 1). Do not add other true statements from the passage that the question does not ask about.
+Return JSON: {"items": [{"question": "...", "answer": "complete correct answer", "key_facts": ["the fact(s) the answer must state, copied from the passage"], "evidence_quote": "exact sentence from the passage that contains the answer"}]}
 
 === multi_fact_user ===
 PASSAGE (from {{doc_name}}):
@@ -21,7 +22,7 @@ PASSAGE (from {{doc_name}}):
 {{passage}}
 """
 
-Write 1 question whose complete answer needs 2 or 3 separate facts from this passage (for example a limit AND a condition, or two related figures). It must not mention the passage.
+Write 1 question whose complete answer needs 2 or 3 separate facts from this passage (for example a limit AND a condition, or two related figures). The question must explicitly ask for each of those facts. It must not mention the passage.
 Return JSON: {"items": [{"question": "...", "answer": "complete correct answer", "key_facts": ["fact 1", "fact 2", "optional fact 3"], "evidence_quote": "exact sentence from the passage"}]}
 
 === multi_doc_user ===
@@ -35,7 +36,7 @@ PASSAGE B (from {{doc_b}}):
 {{passage_b}}
 """
 
-Write 1 realistic question whose complete answer needs one fact from passage A AND one fact from passage B. If the passages are unrelated, combine them in a natural user question anyway (e.g. asking about both). It must not mention "passage A/B".
+Write 1 realistic question whose complete answer needs one fact from passage A AND one fact from passage B. If the passages are unrelated, combine them in a natural user question anyway (e.g. asking about both). It must not mention "passage A/B". Each key fact must be the exact fact that answers its part of the question, and the answer must state both.
 Return JSON: {"items": [{"question": "...", "answer": "complete correct answer", "key_facts": ["fact from A", "fact from B"], "evidence_quote": "exact sentence from passage A"}]}
 
 === ambiguous_user ===

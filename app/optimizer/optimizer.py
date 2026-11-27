@@ -79,6 +79,11 @@ class Optimizer:
         self.progress = progress
         self.on_iteration = on_iteration
         self.tried: set[str] = set()
+        self.tried_rules: list[str] = []
+        self._llm_enabled = True
+        self._probe_def: AgentDefinition | None = None
+        self._probe_card: Scorecard | None = None
+        self.index = None  # the current agent's knowledge index (set per iteration)
         self._eval_questions = [c.question for c in dataset.cases]
         self._eval_numbers = set().union(*[numbers_in(" ".join(c.key_facts)) for c in dataset.cases]) if dataset.cases else set()
 
@@ -98,11 +103,20 @@ class Optimizer:
     def _add_rule(self, d: AgentDefinition, section: str, rule: str, reason: str, cats: list[str], tests: list[str], changes: list[AppliedChange]) -> None:
         key = f"rule:{section}:{rule[:60]}"
         current = list(getattr(d.prompt_sections, section))
-        if key in self.tried or any(rule[:50].lower() in r.lower() for r in current):
+        if key in self.tried or any(rule[:50].lower() in r.lower() for r in current) or self._similar_rule_tried(rule):
             return
         self.tried.add(key)
+        self.tried_rules.append(rule)
         setattr(d.prompt_sections, section, current + [rule])
         changes.append(AppliedChange(target=f"prompt_sections.{section}", before=f"{len(current)} rules", after=f"+ {rule}", reason=reason, addresses_categories=cats, addresses_tests=tests))
+
+    def _similar_rule_tried(self, rule: str, threshold: float = 0.5) -> bool:
+        a = set(tokenize(rule))
+        for r in self.tried_rules:
+            b = set(tokenize(r))
+            if a and b and len(a & b) / len(a | b) >= threshold:
+                return True
+        return False
 
     def _set(self, d: AgentDefinition, path: str, value, reason: str, cats: list[str], tests: list[str], changes: list[AppliedChange]) -> bool:
         obj_path, attr = path.rsplit(".", 1)
@@ -149,6 +163,10 @@ class Optimizer:
                 self._set(d, "retrieval.hybrid_alpha", round(max(0.2, r.hybrid_alpha - 0.15), 2), "weight lexical matching more for exact terms and codes", ["retrieval_miss"], [f.test_id for f in absent], changes)
 
     def _critic_rule(self, d: AgentDefinition, fails: list[FailureDiagnosis], card: Scorecard, changes: list[AppliedChange]) -> None:
+        if not self._llm_enabled:
+            if len(self.tried_rules) < 6:
+                changes.append(AppliedChange(target="prompt_sections.extra_rules", reason="(dry run) critic rule", addresses_categories=["prompt_defect"]))
+            return
         results = {r.test_id: r for r in card.results}
         examples = []
         for f in fails[:4]:
@@ -169,7 +187,22 @@ class Optimizer:
         except ForgeError:
             return
 
+    def _is_in_scope(self, d: AgentDefinition, label: str) -> bool:
+        """Reject a refusal label that names something the agent must answer or that its documents cover."""
+        lt = set(tokenize(label))
+        for topic in d.in_scope_topics:
+            tt = set(tokenize(topic))
+            if lt and tt and len(lt & tt) / min(len(lt), len(tt)) >= 0.5:
+                return True
+        if self.index is not None:
+            hits = self.index.search(label, d.retrieval.model_copy(update={"similarity_threshold": 0.0}), top_k=1)
+            if hits and (hits[0].lexical_score or 0) >= 0.67:
+                return True
+        return False
+
     def _refusal_topics(self, d: AgentDefinition, fails: list[FailureDiagnosis], card: Scorecard, changes: list[AppliedChange]) -> None:
+        if not self._llm_enabled:
+            return
         qs = [r.question for r in card.results if r.test_id in {f.test_id for f in fails}]
         try:
             out = generate_structured(self.llm, system=render("optimizer", "topics_system"),
@@ -178,7 +211,7 @@ class Optimizer:
         except ForgeError:
             return
         new = [t.strip() for t in out.topics[:3] if t.strip() and not self.leaks_eval_content(t)]
-        new = [t for t in new if t not in d.refusal_policy.refuse_topics]
+        new = [t for t in new if t not in d.refusal_policy.refuse_topics and not self._is_in_scope(d, t)]
         if new and f"topics:{'|'.join(new)}" not in self.tried:
             self.tried.add(f"topics:{'|'.join(new)}")
             before = list(d.refusal_policy.refuse_topics)
@@ -186,7 +219,30 @@ class Optimizer:
             changes.append(AppliedChange(target="refusal_policy.refuse_topics", before=before, after=d.refusal_policy.refuse_topics,
                                          reason="answered requests that should be declined; added abstracted topic labels (leak-guarded)", addresses_categories=["wrong_refusal"], addresses_tests=[f.test_id for f in fails]))
 
-    def apply_fixes(self, current: AgentDefinition, diagnoses: list[FailureDiagnosis], card: Scorecard) -> tuple[AgentDefinition, list[AppliedChange]]:
+    PRIORITY = ("retrieval_miss", "hallucination", "wrong_refusal", "citation_failure", "prompt_defect")
+
+    def focus(self, diagnoses: list[FailureDiagnosis]) -> list[FailureDiagnosis]:
+        """Pick the failures of ONE category to fix this iteration: the most frequent category whose
+        fixes have not all been tried (ties broken by PRIORITY). One category per iteration keeps
+        before/after scores attributable to a single kind of change."""
+        counts = Counter(f.category for f in diagnoses)
+        order = sorted(counts, key=lambda c: (-counts[c], self.PRIORITY.index(c)))
+        for cat in order:
+            subset = [f for f in diagnoses if f.category == cat]
+            probe = self.apply_fixes(self._probe_def, subset, self._probe_card, dry_run=True)[1]
+            if probe:
+                return subset
+        return diagnoses
+
+    def apply_fixes(self, current: AgentDefinition, diagnoses: list[FailureDiagnosis], card: Scorecard, dry_run: bool = False) -> tuple[AgentDefinition, list[AppliedChange]]:
+        if dry_run:  # evaluate which changes WOULD apply without consuming "tried" state or LLM calls
+            saved_tried, saved_rules = set(self.tried), list(self.tried_rules)
+            saved_llm = self._llm_enabled
+            self._llm_enabled = False
+            try:
+                return self.apply_fixes(current, diagnoses, card)
+            finally:
+                self.tried, self.tried_rules, self._llm_enabled = saved_tried, saved_rules, saved_llm
         d = current.model_copy(deep=True)
         changes: list[AppliedChange] = []
         by: dict[str, list[FailureDiagnosis]] = defaultdict(list)
@@ -265,15 +321,18 @@ class Optimizer:
                 index = build_or_load_index(self.store, current.knowledge_base)
             except Exception:
                 index = None
+            self.index = index
             diagnoses = [classify_failure(r, self.cases[r.test_id], current, index) for r in dev_failed]
             counts = Counter(f.category for f in diagnoses)
-            self.progress(f"Optimizer iteration {it}: {len(dev_failed)} dev failures {dict(counts)}")
-            candidate, changes = self.apply_fixes(current, diagnoses, card)
+            self._probe_def, self._probe_card = current, card
+            targeted = self.focus(diagnoses)
+            self.progress(f"Optimizer iteration {it}: {len(dev_failed)} dev failures {dict(counts)}; fixing {targeted[0].category if targeted else '-'}")
+            candidate, changes = self.apply_fixes(current, targeted, card)
             summary = "; ".join(f"{cat}: {n} ({Counter(f.subtype for f in diagnoses if f.category == cat).most_common(1)[0][0]})" for cat, n in counts.most_common())
             log = IterationLog(
                 iteration=it, agent_version_before=current.version, agent_version_after=candidate.version,
                 failed_test_ids=[r.test_id for r in card.results if not r.passed], failures=diagnoses, category_counts=dict(counts),
-                root_cause_summary=summary, changes=changes, score_before=_score(card), dev_before=_score(card, "dev"), holdout_before=_score(card, "holdout"),
+                root_cause_summary=summary + (f" | this iteration targets: {targeted[0].category}" if targeted else ""), changes=changes, score_before=_score(card), dev_before=_score(card, "dev"), holdout_before=_score(card, "holdout"),
             )
             if not changes:
                 log.kept = False

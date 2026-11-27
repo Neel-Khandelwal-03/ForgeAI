@@ -27,13 +27,23 @@ from app.schemas.requirements import RequirementsDocument
 from app.tools.registry import REGISTRY
 
 MIN_RETRIEVAL_SCORE = 0.08  # below this nothing relevant was found
-_NON_INFO_FR = ("refuse", "decline", "cite", "citation", "tone", "polite", "concise", "format", "language", "respond", "escalat", "should not", "must not", "never")
+_BEHAVIOUR_MARKERS = (
+    "refuse", "decline", "cite", "citation", "source", "tone", "polite", "concise", "format", "language", "respond",
+    "escalat", "should not", "must not", "never", "only answer", "answer only", "only from", "only use", "state when",
+    "clearly state", "say when", "not covered", "direct user", "direct employee", "direct them", "refer", "redirect",
+    "point user", "point them", "contact hr", "inform user", "acknowledge", "admit", "clarif", "ask for", "follow-up",
+    "friendly", "professional", "brief", "short", "bullet", "summar", "grounded", "hallucinat", "make up", "invent",
+)
+# generic words that requirements use but documents rarely contain (not evidence of a gap)
+GENERIC_TERMS = {"rule", "polic", "policy", "detail", "information", "inform", "question", "process", "procedur", "guidelin",
+                 "requirement", "topic", "matter", "issue", "general", "related", "overview", "basic", "common", "specific", "relevant"}
 
 
 def _is_behavioural(fr: str) -> bool:
-    """Functional requirements about behaviour ("must cite sources") need no document support."""
+    """Functional requirements about how the assistant behaves ("must cite sources", "direct users to HR")
+    need no document support; they are enforced by the agent's prompt and refusal policy instead."""
     low = fr.lower()
-    return any(k in low for k in _NON_INFO_FR)
+    return any(k in low for k in _BEHAVIOUR_MARKERS)
 
 
 def check_requirement(ctx: FactoryContext, requirement: str, kind: str = "topic") -> RequirementCheck:
@@ -62,7 +72,8 @@ def check_requirement(ctx: FactoryContext, requirement: str, kind: str = "topic"
     # Deterministic distrust of the model's verdict:
     best_cov = max((term_coverage(requirement, h.chunk.text) for h in hits), default=0.0)
     vocab = ctx.probe_index().bm25.idf
-    missing = [t for t in dict.fromkeys(tokenize(requirement)) if len(t) >= 3 and not t.isdigit() and t not in vocab] if kind == "topic" else []
+    missing = [t for t in dict.fromkeys(tokenize(requirement))
+               if len(t) >= 3 and not t.isdigit() and t not in vocab and t not in GENERIC_TERMS] if kind == "topic" else []
     if status != "unsupported" and max_score < MIN_RETRIEVAL_SCORE:
         status, downgraded = "unsupported", True
         rationale += " [Downgraded: retrieval found no relevant text.]"

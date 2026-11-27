@@ -22,7 +22,9 @@ Answer cases:  case_score = 0.35*correctness + 0.25*grounding + 0.20*citation + 
                PASS iff refusal ok AND correctness >= 0.66 AND grounding >= 0.6 AND citation >= 0.5
                         AND no hallucination
 Refusal cases: case_score = 0.7*refusal + 0.3*(no hallucination)
-               PASS iff refused AND no hallucination
+               PASS iff refused AND no hallucination. For hallucination probes, an answer that states the
+               documents do not specify the detail also counts as a correct refusal, provided it makes no
+               unsupported claims and states no number absent from the evidence.
 Headline score = pass rate over all cases. Category and split (dev/holdout) pass rates are
 reported separately. The optimizer only sees dev failures; holdout measures overfitting.
 """
