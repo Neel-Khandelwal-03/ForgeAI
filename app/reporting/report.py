@@ -25,10 +25,13 @@ def _pct(x) -> str:
 def derive_limitations(final: Scorecard, final_failures: list[FailureDiagnosis], ground: GroundabilityReport, dataset: EvalDataset,
                        history: OptimizationHistory, final_def: AgentDefinition, initial: Scorecard) -> list[str]:
     out: list[str] = []
-    n_fail = sum(not r.passed for r in final.results)
+    for label, card in (("initial", initial), ("final", final)):
+        if card.metrics.get("infra_errors"):
+            out.append(f"The {label} evaluation is incomplete: {card.metrics['infra_errors']} case(s) could not be evaluated because the LLM provider failed (rate limit/quota); they are excluded from its scores.")
+    n_fail = sum(not r.passed and not r.infra_error for r in final.results)
     if n_fail:
         counts = Counter(f.category for f in final_failures)
-        out.append(f"{n_fail} of {len(final.results)} evaluation cases still fail: " + ", ".join(f"{k} x{v}" for k, v in counts.most_common()) + ".")
+        out.append(f"{n_fail} of {sum(not r.infra_error for r in final.results)} evaluated cases still fail: " + ", ".join(f"{k} x{v}" for k, v in counts.most_common()) + ".")
         for cat, items in sorted({c: [f for f in final_failures if f.category == c] for c in counts}.items()):
             subs = Counter(f.subtype for f in items).most_common(2)
             out.append(f"{cat}: typical cause - {items[0].root_cause} (subtypes: {', '.join(f'{s} x{n}' for s, n in subs)}).")
@@ -91,7 +94,8 @@ def build_report(*, run_id: str, brief: str, req: RequirementsDocument, ground: 
         "judge_calibration": initial.judge_sanity,
         "passed_cases": [r.test_id for r in final_card.results if r.passed],
         "failed_cases": [{"test_id": r.test_id, "category": r.category, "question": r.question, "reasons": r.failure_reasons,
-                          "diagnosis": next((f.model_dump() for f in final_failures if f.test_id == r.test_id), None)} for r in final_card.results if not r.passed],
+                          "diagnosis": next((f.model_dump() for f in final_failures if f.test_id == r.test_id), None)} for r in final_card.results if not r.passed and not r.infra_error],
+        "not_evaluated_cases": [r.test_id for r in final_card.results if r.infra_error],
         "optimization_history": history.model_dump(),
         "known_limitations": limitations,
         "usage": usage,

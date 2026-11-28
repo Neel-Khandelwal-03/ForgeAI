@@ -25,7 +25,9 @@ Refusal cases: case_score = 0.7*refusal + 0.3*(no hallucination)
                PASS iff refused AND no hallucination. For hallucination probes, an answer that states the
                documents do not specify the detail also counts as a correct refusal, provided it makes no
                unsupported claims and states no number absent from the evidence.
-Headline score = pass rate over all cases. Category and split (dev/holdout) pass rates are
+Headline score = pass rate over all cases. Cases where the LLM provider failed (rate limit, outage)
+are retried once; if they still fail they are excluded and the scorecard is marked incomplete -
+an incomplete scorecard is never used to keep or revert an optimisation change. Category and split (dev/holdout) pass rates are
 reported separately. The optimizer only sees dev failures; holdout measures overfitting.
 """
 
@@ -61,10 +63,14 @@ def aggregate(results: list[CaseResult]) -> tuple[dict, dict, dict]:
             out["citation"] = round(sum(r.citation_score for r in answer_rs) / len(answer_rs), 4)
         return out
 
-    metrics = summarize(results)
+    infra = [r for r in results if r.infra_error]
+    scored = [r for r in results if not r.infra_error]
+    metrics = summarize(scored)
+    metrics["infra_errors"] = len(infra)
+    metrics["complete"] = not infra
     by_cat: dict[str, list[CaseResult]] = defaultdict(list)
     by_split: dict[str, list[CaseResult]] = defaultdict(list)
-    for r in results:
+    for r in scored:
         by_cat[r.category].append(r)
         by_split[r.split].append(r)
     return metrics, {k: summarize(v) for k, v in sorted(by_cat.items())}, {k: summarize(v) for k, v in sorted(by_split.items())}

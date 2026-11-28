@@ -217,3 +217,29 @@ def test_slow_calls_emit_heartbeat(monkeypatch, caplog):
     with caplog.at_level(logging.WARNING, logger="app.llm"):
         LLMClient(Slow("m")).chat([Message("user", "x")], stage="eval_generation")
     assert any("still waiting for slow" in r.message for r in caplog.records)
+
+
+@pytest.mark.parametrize("gen,expected", [
+    ('{"name": "csv_lookup", "arguments": {"query": "PU-4002"}}', {"tool": "csv_lookup", "args": {"query": "PU-4002"}}),
+    ('<function=calculator>{"expression": "3 * 1640"}</function>', {"tool": "calculator", "args": {"expression": "3 * 1640"}}),
+    ('csv_lookup{"filters": {"part_no": "ME-1001"}}', {"tool": "csv_lookup", "args": {"filters": {"part_no": "ME-1001"}}}),
+    ('{"name": "functions.csv_lookup", "arguments": "{\\"query\\": \\"x\\"}"}', {"tool": "csv_lookup", "args": {"query": "x"}}),
+])
+def test_recover_groq_failed_generation(gen, expected):
+    import json
+
+    from app.core.llm.providers import recover_failed_generation
+
+    body = json.dumps({"error": {"message": "Tool choice is none, but model called a tool", "code": "tool_use_failed", "failed_generation": gen}})
+    assert json.loads(recover_failed_generation(body)) == expected
+
+
+def test_provider_turns_tool_use_failed_into_tool_json(monkeypatch):
+    import json
+
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    body = {"error": {"message": "Tool choice is none, but model called a tool", "type": "invalid_request_error", "code": "tool_use_failed",
+                      "failed_generation": '{"name": "csv_lookup", "arguments": {"query": "SF-8002"}}'}}
+    p = _openai_with(lambda req: httpx.Response(400, json=body))
+    r = p.complete([Message("user", "x")], json_mode=True)
+    assert json.loads(r.text) == {"tool": "csv_lookup", "args": {"query": "SF-8002"}}

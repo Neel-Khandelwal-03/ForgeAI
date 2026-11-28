@@ -533,3 +533,51 @@ def test_behavioural_requirements_are_not_document_topics():
     assert _is_behavioural("The assistant must direct users to HR for personal or legal matters.")
     assert _is_behavioural("The assistant must answer only from the provided HR policies.")
     assert not _is_behavioural("Explain overtime eligibility for each grade")
+
+
+def test_provider_errors_are_not_scored_and_are_retried(hr_repo):
+    from app.core.errors import LLMProviderError
+    from app.evaluation.evaluator import run_evaluation
+    from app.schemas.evaluation import EvalDataset
+
+    repo, ws, ids = hr_repo
+    calls = {"n": 0}
+
+    def flaky(system, user, msgs):
+        calls["n"] += 1
+        if "meticulous grader" in system or "grounded in the evidence" in system:
+            from tests.fakes import HeuristicLLM
+
+            return HeuristicLLM()._route(system, user, msgs)
+        if "Q-DOWN" in user:
+            raise LLMProviderError("LLM API unavailable after 9 attempts (HTTP 429)")
+        return {"answer": "Employees receive 12 days of paid sick leave per leave year [leave_policy.pdf].", "citations": ["leave_policy.pdf"], "refused": False}
+
+    ds = EvalDataset(dataset_id="d", created_at="now", cases=[_case(test_id="T01"), _case(test_id="T02", question="Q-DOWN how many sick leave days do employees get?")])
+    card = run_evaluation(_hr_definition(repo, ws, ids), ds, LLMClient(FnLLM(flaky)), repo.store, iteration=0, retry_pause_s=0)
+    r2 = next(r for r in card.results if r.test_id == "T02")
+    assert r2.infra_error and not card.metrics["complete"] and card.metrics["infra_errors"] == 1
+    assert card.metrics["n"] == 1 and card.metrics["pass_rate"] == 1.0  # excluded, not counted as a failure
+
+
+def test_optimizer_does_not_judge_changes_on_incomplete_evaluations():
+    from app.schemas.evaluation import CaseResult
+
+    failing = [_result(test_id="T01", passed=False, correctness_score=0.0, grounding_score=1.0, citation_score=1.0)]
+
+    def evaluate(defn, it):
+        results = [_result(test_id="T01", passed=False), CaseResult(**{**_result(test_id="T02").model_dump(), "infra_error": True, "passed": False})]
+        return _card(results, it, defn.version)
+
+    final, card, hist = _opt([_case(test_id="T01"), _case(test_id="T02")], evaluate).run(_definition(), _card(failing))
+    assert len(hist.iterations) == 1 and not hist.iterations[0].kept
+    assert "inconclusive" in hist.iterations[0].decision and "provider errors" in hist.stopped_reason
+    assert final.version == 1
+
+
+def test_groundability_checks_every_document(env):
+    from app.groundability.guard import _diverse_hits
+
+    ctx = _ctx(env, "procurement_assistant")
+    docs = {h.chunk.doc_name for h in _diverse_hits(ctx, "supplier details")}
+    assert "supplier_directory.pdf" in docs

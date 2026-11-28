@@ -313,7 +313,7 @@ class Optimizer:
             if _score(card) >= self.acceptance:
                 history.stopped_reason = f"acceptance criterion met (pass rate {_score(card):.0%} >= {self.acceptance:.0%})"
                 break
-            dev_failed = [r for r in card.results if not r.passed and r.split == "dev"]
+            dev_failed = [r for r in card.results if not r.passed and not r.infra_error and r.split == "dev"]
             if not dev_failed:
                 history.stopped_reason = "no dev-split failures left to learn from (remaining failures are holdout only)"
                 break
@@ -331,7 +331,7 @@ class Optimizer:
             summary = "; ".join(f"{cat}: {n} ({Counter(f.subtype for f in diagnoses if f.category == cat).most_common(1)[0][0]})" for cat, n in counts.most_common())
             log = IterationLog(
                 iteration=it, agent_version_before=current.version, agent_version_after=candidate.version,
-                failed_test_ids=[r.test_id for r in card.results if not r.passed], failures=diagnoses, category_counts=dict(counts),
+                failed_test_ids=[r.test_id for r in card.results if not r.passed and not r.infra_error], failures=diagnoses, category_counts=dict(counts),
                 root_cause_summary=summary + (f" | this iteration targets: {targeted[0].category}" if targeted else ""), changes=changes, score_before=_score(card), dev_before=_score(card, "dev"), holdout_before=_score(card, "holdout"),
             )
             if not changes:
@@ -351,6 +351,17 @@ class Optimizer:
                 break
             log.tokens_used = self.llm.meter.total_tokens - tokens_before
             log.score_after = _score(new_card)
+            if not new_card.metrics.get("complete", True):
+                log.dev_after = _score(new_card, "dev")
+                log.holdout_after = _score(new_card, "holdout")
+                log.kept = False
+                n = new_card.metrics.get("infra_errors")
+                log.decision = f"inconclusive: {n} case(s) could not be evaluated (LLM provider errors); change not judged, previous version kept"
+                history.iterations.append(log)
+                if self.on_iteration:
+                    self.on_iteration(log, new_card, candidate)
+                history.stopped_reason = "stopped: LLM provider errors (rate limit / quota) made the re-evaluation incomplete"
+                break
             log.dev_after = _score(new_card, "dev")
             log.holdout_after = _score(new_card, "holdout")
             improved = (log.dev_after > log.dev_before) or (log.dev_after == log.dev_before and _mean(new_card, "dev") > _mean(card, "dev"))

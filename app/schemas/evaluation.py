@@ -148,6 +148,7 @@ class CaseResult(BaseModel):
     retrieval_debug: dict = Field(default_factory=dict)
     latency_s: float = 0.0
     error: str | None = None
+    infra_error: bool = False  # provider failure (rate limit/outage): excluded from scores
 
 
 class Scorecard(BaseModel):

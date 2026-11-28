@@ -254,7 +254,7 @@ class Factory:
             except Exception:
                 index = None
             cases = {c.test_id: c for c in ds.cases}
-            final_failures = [classify_failure(r, cases[r.test_id], final_def, index) for r in final_card.results if not r.passed]
+            final_failures = [classify_failure(r, cases[r.test_id], final_def, index) for r in final_card.results if not r.passed and not r.infra_error]
             usage = self._llm(run_id).meter.snapshot()
             rep = build_report(run_id=run_id, brief=run["brief"], req=req, ground=ground, initial_def=d1, final_def=final_def, dataset=ds,
                                scorecards=cards, final_card=final_card, history=history, final_failures=final_failures,

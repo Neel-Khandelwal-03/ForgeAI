@@ -36,7 +36,10 @@ _BEHAVIOUR_MARKERS = (
 )
 # generic words that requirements use but documents rarely contain (not evidence of a gap)
 GENERIC_TERMS = {"rule", "polic", "policy", "detail", "information", "inform", "question", "process", "procedur", "guidelin",
-                 "requirement", "topic", "matter", "issue", "general", "related", "overview", "basic", "common", "specific", "relevant"}
+                 "requirement", "topic", "matter", "issue", "general", "related", "overview", "basic", "common", "specific", "relevant",
+                 # action words describing what users do, not what documents contain
+                 "lookup", "look", "search", "find", "check", "list", "calcul", "calculat", "calculation", "comput", "estimat", "explain",
+                 "describ", "answer", "help", "support", "guidanc", "query", "queri", "request"}
 
 
 def _is_behavioural(fr: str) -> bool:
@@ -46,8 +49,23 @@ def _is_behavioural(fr: str) -> bool:
     return any(k in low for k in _BEHAVIOUR_MARKERS)
 
 
+def _diverse_hits(ctx: FactoryContext, requirement: str, k: int = 4, extra: int = 3):
+    """Global top-k plus the best passage of each document missing from it. Without this, a column name
+    in a CSV (e.g. 'supplier_id') can crowd out the document that actually covers the topic."""
+    hits = ctx.probe_search(requirement, k=k)
+    seen = {h.chunk.doc_name for h in hits}
+    for doc in ctx.doc_names:
+        if doc in seen or extra <= 0:
+            continue
+        more = ctx.probe_search(requirement, k=1, doc_filter={doc})
+        if more and more[0].score > 0:
+            hits.append(more[0])
+            extra -= 1
+    return hits
+
+
 def check_requirement(ctx: FactoryContext, requirement: str, kind: str = "topic") -> RequirementCheck:
-    hits = ctx.probe_search(requirement, k=4)
+    hits = _diverse_hits(ctx, requirement)
     max_score = max((h.score for h in hits), default=0.0)
     excerpts = "\n\n".join(f"[{i + 1}] ({h.chunk.doc_name}) {h.chunk.text[:900]}" for i, h in enumerate(hits)) or "(no matching text found)"
     system, user = pair("groundability", requirement=requirement, excerpts=excerpts)

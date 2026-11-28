@@ -77,14 +77,19 @@ with tab_results:
         st.plotly_chart(ui.style_fig(fig.update_layout(title="Dev vs holdout pass rate")), use_container_width=True)
     show = st.radio("Show", ["All", "Failed only", "Passed only"], horizontal=True)
     results = [r for r in card["results"] if show == "All" or (show == "Failed only") != r["passed"]]
-    table = pd.DataFrame([{"ID": r["test_id"], "Result": "✓ Pass" if r["passed"] else "✕ Fail", "Category": r["category"], "Question": r["question"][:90],
+    def _res(r):
+        return "– Not evaluated" if r.get("infra_error") else ("✓ Pass" if r["passed"] else "✕ Fail")
+
+    if m.get("infra_errors"):
+        st.warning(f"{m['infra_errors']} case(s) could not be evaluated because the LLM provider failed (rate limit/quota). They are excluded from these scores.")
+    table = pd.DataFrame([{"ID": r["test_id"], "Result": _res(r), "Category": r["category"], "Question": r["question"][:90],
                            "Correct": r["correctness_score"], "Ground": r["grounding_score"], "Cite": r["citation_score"], "Refusal": r["refusal_score"],
                            "Halluc.": "yes" if r["hallucination"] else "no"} for r in results])
     st.dataframe(table, hide_index=True, use_container_width=True,
                  column_config={k: st.column_config.ProgressColumn(k, min_value=0, max_value=1, format="%.2f") for k in ("Correct", "Ground", "Cite")})
     st.markdown("##### Case details")
     for r in results:
-        with st.expander(f"{'✓' if r['passed'] else '✕'} {r['test_id']} · {r['category']} · {r['question'][:100]}"):
+        with st.expander(f"{'–' if r.get('infra_error') else ('✓' if r['passed'] else '✕')} {r['test_id']} · {r['category']} · {r['question'][:100]}"):
             st.markdown(ui.pass_badge(r["passed"]) + f" &nbsp; <span class='fg-muted'>{r['explanation']}</span>", unsafe_allow_html=True)
             a, b = st.columns(2)
             a.markdown("**Agent answer**")

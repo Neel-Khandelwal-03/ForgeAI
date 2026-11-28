@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 import time
 
 import httpx
@@ -105,6 +107,14 @@ class OpenAICompatProvider(LLMProvider):
                 elif exc.details.get("status") == 400 and "reasoning_effort" in payload and "reasoning" in body:
                     self._reasoning_supported = False
                     payload.pop("reasoning_effort")
+                elif exc.details.get("status") == 400 and ("tool_use_failed" in body or "tool choice is none" in body):
+                    # gpt-oss on Groq sometimes emits a *native* tool call although no tools were sent.
+                    # Its attempted output is in error.failed_generation: translate it into the text
+                    # protocol the runner understands ({"tool": ..., "args": ...}) instead of failing.
+                    recovered = recover_failed_generation(str(exc.details.get("body", "")))
+                    if recovered is None:
+                        raise
+                    return LLMResult(text=recovered, model=payload["model"], latency_s=time.perf_counter() - started)
                 else:
                     raise
         else:  # pragma: no cover - defensive
@@ -122,6 +132,46 @@ class OpenAICompatProvider(LLMProvider):
             completion_tokens=int(usage.get("completion_tokens") or 0),
             latency_s=time.perf_counter() - started,
         )
+
+
+_FN_TAG = re.compile(r"<function=([\w\-.]+)>?\s*(\{.*\})", re.DOTALL)
+_FN_BARE = re.compile(r"^\s*([\w\-.]+)\s*(\{.*\})", re.DOTALL)
+
+
+def recover_failed_generation(body: str) -> str | None:
+    """Turn Groq's ``failed_generation`` (a rejected native tool call, or plain text) into usable output."""
+    try:
+        err = json.loads(body).get("error", {})
+    except (ValueError, AttributeError):
+        return None
+    gen = err.get("failed_generation") if isinstance(err, dict) else None
+    if not isinstance(gen, str) or not gen.strip():
+        return None
+    gen = gen.strip().replace("</function>", "")
+    name, args = None, None
+    try:
+        obj = json.loads(gen)
+        if isinstance(obj, dict) and "name" in obj:
+            name, args = obj.get("name"), obj.get("arguments") or obj.get("parameters") or {}
+        elif isinstance(obj, dict):
+            return gen  # already a JSON answer object
+    except ValueError:
+        m = _FN_TAG.search(gen) or _FN_BARE.match(gen)
+        if m:
+            name = m.group(1)
+            try:
+                args = json.loads(m.group(2))
+            except ValueError:
+                args = {}
+    if name:
+        if isinstance(args, str):
+            try:
+                args = json.loads(args)
+            except ValueError:
+                args = {}
+        name = str(name).split(".")[-1]  # e.g. "functions.csv_lookup"
+        return json.dumps({"tool": name, "args": args if isinstance(args, dict) else {}})
+    return gen  # plain text the model produced; the caller parses or re-prompts
 
 
 def build_provider(settings: Settings | None = None) -> LLMProvider:

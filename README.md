@@ -16,7 +16,7 @@ It is built for briefs and documents it has never seen: nothing in the pipeline 
 the two demos. Every stage runs on a small open model, so the factory is designed to distrust
 its own outputs (see [How ForgeAI checks itself](#how-forgeai-checks-itself)).
 
-> **Status (be precise):** all nine modules, the API, the UI and 113 automated tests are complete
+> **Status (be precise):** all nine modules, the API, the UI and 122 automated tests are complete
 > and passing. The committed demo *documents* and *briefs* are ready; the demo *run artifacts* in
 > `demos/*/artifacts/` are produced by running `python scripts/run_demos.py` with a real model
 > (see [Demonstrations](#demonstrations)). Hosting configuration is complete; public URLs are listed
@@ -162,7 +162,21 @@ self-deception the assignment warns about:
 * **Groundability.** Behavioural requirements ("direct users to HR") were wrongly checked as document
   topics and reported as unsupported; generic words ("rule") no longer count as missing evidence.
 
-The dev/holdout gap reported by that run (82% vs 57%) came from these same false failures. All
+The first **procurement** run (65% -> 78% over 3 iterations, tools `csv_lookup` + `calculator`, ~294K
+tokens) improved genuinely in iteration 1, and exposed three more defects:
+
+* **Provider failures scored as agent failures.** The day's token quota ran out during iteration 2's
+  re-evaluation; 7 cases "failed" with HTTP 429 and the change was reverted on that basis. *Fix:*
+  provider errors are retried once, then excluded and the scorecard is marked incomplete; the optimizer
+  never keeps or reverts a change on an incomplete evaluation.
+* **Native tool calls on Groq.** gpt-oss sometimes emits a native function call although none was
+  offered; Groq rejects it (`tool_use_failed`). *Fix:* the attempted call in `failed_generation` is
+  translated into the runner's JSON tool protocol.
+* **Groundability crowding.** "supplier details" was judged unsupported because catalogue rows (with a
+  `supplier_id` column) filled the top results; the supplier directory was never examined. *Fix:* the
+  best passage of every document is always checked.
+
+The dev/holdout gap reported by the first HR run (82% vs 57%) came from these same false failures. All
 fixes have regression tests; scores in `demos/*/artifacts` come from re-runs with the fixed factory
 (git history keeps the first run's artifacts).
 
@@ -235,7 +249,7 @@ results, startup validation that rejects unsafe production configuration.
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 113 tests
+pytest                 # 122 tests
 ```
 
 * **Unit** - config validation, JSON repair, LLM retries / rate limits / outages / unsupported JSON

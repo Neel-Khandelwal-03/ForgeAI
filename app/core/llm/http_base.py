@@ -88,4 +88,4 @@ def _safe_body(resp: httpx.Response) -> str:
         text = resp.text
     except Exception:  # pragma: no cover - defensive
         return ""
-    return text[:300]
+    return text[:6000]
