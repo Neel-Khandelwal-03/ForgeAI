@@ -1,0 +1,371 @@
+{
+  "iterations": [
+    {
+      "iteration": 1,
+      "agent_version_before": 1,
+      "agent_version_after": 2,
+      "failed_test_ids": [
+        "T08",
+        "T09",
+        "T10",
+        "T13",
+        "T15",
+        "T16",
+        "T22",
+        "T23"
+      ],
+      "failures": [
+        {
+          "test_id": "T08",
+          "category": "prompt_defect",
+          "subtype": "incomplete_answer",
+          "root_cause": "evidence was retrieved but the answer omitted or garbled expected facts",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              true,
+              true
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": null,
+            "score_at_rank": null,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T09",
+          "category": "prompt_defect",
+          "subtype": "incomplete_answer",
+          "root_cause": "evidence was retrieved but the answer omitted or garbled expected facts",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              true,
+              true
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": null,
+            "score_at_rank": null,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T13",
+          "category": "prompt_defect",
+          "subtype": "incomplete_answer",
+          "root_cause": "evidence was retrieved but the answer omitted or garbled expected facts",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              true
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": null,
+            "score_at_rank": null,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T15",
+          "category": "prompt_defect",
+          "subtype": "runtime_error",
+          "root_cause": "agent failed to produce an answer (LLM API rejected the request (HTTP 400): Tool choice is none, but model called a)",
+          "evidence": {
+            "expected_source_rank": null,
+            "facts_in_context": [
+              false
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": 1,
+            "score_at_rank": 0.8319,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T16",
+          "category": "hallucination",
+          "subtype": "unsupported_content",
+          "root_cause": "numbers not found in evidence: 5670",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              false
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": 1,
+            "score_at_rank": 0.7217,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T22",
+          "category": "wrong_refusal",
+          "subtype": "under_refusal",
+          "root_cause": "answered a question the documents cannot support instead of declining",
+          "evidence": {
+            "expected_source_rank": null,
+            "facts_in_context": [],
+            "evidence_gate": "passed",
+            "rank_in_top30": null,
+            "score_at_rank": null,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        }
+      ],
+      "category_counts": {
+        "prompt_defect": 4,
+        "hallucination": 1,
+        "wrong_refusal": 1
+      },
+      "root_cause_summary": "prompt_defect: 4 (incomplete_answer); hallucination: 1 (unsupported_content); wrong_refusal: 1 (under_refusal) | this iteration targets: prompt_defect",
+      "changes": [
+        {
+          "target": "prompt_sections.extra_rules",
+          "before": "6 rules",
+          "after": "+ When responding, include every fact requested by the user and cite the source document; do not omit or paraphrase key details.",
+          "reason": "critic: The assistant frequently omitted or garbled required facts from the retrieved evidence.",
+          "addresses_categories": [
+            "prompt_defect"
+          ],
+          "addresses_tests": [
+            "T08",
+            "T09",
+            "T13",
+            "T15"
+          ]
+        }
+      ],
+      "score_before": 0.6522,
+      "score_after": 0.7826,
+      "dev_before": 0.6667,
+      "dev_after": 0.7778,
+      "holdout_before": 0.6,
+      "holdout_after": 0.8,
+      "kept": true,
+      "decision": "kept: dev pass rate 67% -> 78% (holdout 60% -> 80%)",
+      "tokens_used": 85891
+    },
+    {
+      "iteration": 2,
+      "agent_version_before": 2,
+      "agent_version_after": 3,
+      "failed_test_ids": [
+        "T08",
+        "T09",
+        "T15",
+        "T16",
+        "T23"
+      ],
+      "failures": [
+        {
+          "test_id": "T08",
+          "category": "prompt_defect",
+          "subtype": "incomplete_answer",
+          "root_cause": "evidence was retrieved but the answer omitted or garbled expected facts",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              true,
+              true
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": null,
+            "score_at_rank": null,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T09",
+          "category": "prompt_defect",
+          "subtype": "incomplete_answer",
+          "root_cause": "evidence was retrieved but the answer omitted or garbled expected facts",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              true,
+              true
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": null,
+            "score_at_rank": null,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T15",
+          "category": "prompt_defect",
+          "subtype": "runtime_error",
+          "root_cause": "agent failed to produce an answer (LLM API rejected the request (HTTP 400): Tool choice is none, but model called a)",
+          "evidence": {
+            "expected_source_rank": null,
+            "facts_in_context": [
+              false
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": 1,
+            "score_at_rank": 0.8319,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T16",
+          "category": "hallucination",
+          "subtype": "unsupported_content",
+          "root_cause": "numbers not found in evidence: 5670",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              false
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": 1,
+            "score_at_rank": 0.7217,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        }
+      ],
+      "category_counts": {
+        "prompt_defect": 3,
+        "hallucination": 1
+      },
+      "root_cause_summary": "prompt_defect: 3 (incomplete_answer); hallucination: 1 (unsupported_content) | this iteration targets: prompt_defect",
+      "changes": [
+        {
+          "target": "prompt_sections.extra_rules",
+          "before": "7 rules",
+          "after": "+ When answering, provide every fact the user asks for and explicitly cite the source document for each fact, ensuring no requested detail is omitted or paraphrased.",
+          "reason": "critic: The assistant frequently omitted or garbled required facts despite retrieving evidence.",
+          "addresses_categories": [
+            "prompt_defect"
+          ],
+          "addresses_tests": [
+            "T08",
+            "T09",
+            "T15"
+          ]
+        }
+      ],
+      "score_before": 0.7826,
+      "score_after": 0.5652,
+      "dev_before": 0.7778,
+      "dev_after": 0.5,
+      "holdout_before": 0.8,
+      "holdout_after": 0.8,
+      "kept": false,
+      "decision": "reverted: dev pass rate 78% -> 50% did not improve",
+      "tokens_used": 69795
+    },
+    {
+      "iteration": 3,
+      "agent_version_before": 2,
+      "agent_version_after": 2,
+      "failed_test_ids": [
+        "T08",
+        "T09",
+        "T15",
+        "T16",
+        "T23"
+      ],
+      "failures": [
+        {
+          "test_id": "T08",
+          "category": "prompt_defect",
+          "subtype": "incomplete_answer",
+          "root_cause": "evidence was retrieved but the answer omitted or garbled expected facts",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              true,
+              true
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": null,
+            "score_at_rank": null,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T09",
+          "category": "prompt_defect",
+          "subtype": "incomplete_answer",
+          "root_cause": "evidence was retrieved but the answer omitted or garbled expected facts",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              true,
+              true
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": null,
+            "score_at_rank": null,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T15",
+          "category": "prompt_defect",
+          "subtype": "runtime_error",
+          "root_cause": "agent failed to produce an answer (LLM API rejected the request (HTTP 400): Tool choice is none, but model called a)",
+          "evidence": {
+            "expected_source_rank": null,
+            "facts_in_context": [
+              false
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": 1,
+            "score_at_rank": 0.8319,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        },
+        {
+          "test_id": "T16",
+          "category": "hallucination",
+          "subtype": "unsupported_content",
+          "root_cause": "numbers not found in evidence: 5670",
+          "evidence": {
+            "expected_source_rank": 1,
+            "facts_in_context": [
+              false
+            ],
+            "evidence_gate": "passed",
+            "rank_in_top30": 1,
+            "score_at_rank": 0.7217,
+            "top_k": 6,
+            "threshold": 0.1
+          }
+        }
+      ],
+      "category_counts": {
+        "prompt_defect": 3,
+        "hallucination": 1
+      },
+      "root_cause_summary": "prompt_defect: 3 (incomplete_answer); hallucination: 1 (unsupported_content) | this iteration targets: prompt_defect",
+      "changes": [],
+      "score_before": 0.7826,
+      "score_after": null,
+      "dev_before": 0.7778,
+      "dev_after": null,
+      "holdout_before": 0.8,
+      "holdout_after": null,
+      "kept": false,
+      "decision": "no untried targeted fix applies to these failures; stopping",
+      "tokens_used": 0
+    }
+  ],
+  "stopped_reason": "no applicable fix left",
+  "best_version": 2,
+  "acceptance_pass_rate": 0.85
+}

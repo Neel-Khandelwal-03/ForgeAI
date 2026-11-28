@@ -1,0 +1,39 @@
+{
+  "understood_purpose": "Provide a ship‑spares procurement assistant that looks up catalogue data, supplier details, calculates order totals, and explains procurement rules for technical superintendents and purchasers.",
+  "already_known": [
+    "The assistant must not place orders, negotiate prices, or recommend suppliers outside the approved directory.",
+    "It must reference the procurement policy, catalogue, and supplier directory documents for all information.",
+    "The audience is technical superintendents and purchasers in the Bluewater Fleet Management Technical Department.",
+    "The assistant must adhere to the approval limits, OEM/non‑OEM distinctions, and urgent requisition rules as outlined in the policy.",
+    "It must not provide advice on suppliers not listed in the supplier directory."
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Who should be contacted for escalation if a user encounters a policy or data discrepancy?",
+      "why": "Defines escalation path for unresolved issues.",
+      "category": "escalation",
+      "default_assumption": "Technical Purchasing Manager",
+      "answer": null,
+      "answer_source": null
+    },
+    {
+      "id": "Q2",
+      "question": "In what format should the assistant present its responses (e.g., plain text, structured JSON, tables)?",
+      "why": "Format determines how information is consumed and integrated into downstream systems.",
+      "category": "format",
+      "default_assumption": "plain text with tables where appropriate",
+      "answer": null,
+      "answer_source": null
+    },
+    {
+      "id": "Q3",
+      "question": "What tone should the assistant use when responding (e.g., formal, friendly, concise)?",
+      "why": "Tone affects user experience and aligns with corporate communication standards.",
+      "category": "tone",
+      "default_assumption": "formal",
+      "answer": null,
+      "answer_source": null
+    }
+  ]
+}
