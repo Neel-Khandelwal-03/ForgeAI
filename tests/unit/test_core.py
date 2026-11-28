@@ -197,3 +197,23 @@ def test_provider_error_includes_reason(monkeypatch):
     with pytest.raises(LLMProviderError) as e:
         p.complete([Message("user", "x")])
     assert "decommissioned" in e.value.message and "404" in e.value.message
+
+
+def test_slow_calls_emit_heartbeat(monkeypatch, caplog):
+    import logging
+    import time as _t
+
+    import app.core.llm.base as base
+
+    monkeypatch.setattr(base, "HEARTBEAT_S", 0.05)
+
+    class Slow(LLMProvider):
+        name = "slow"
+
+        def complete(self, messages, **kw):
+            _t.sleep(0.2)
+            return LLMResult(text="{}", model="m")
+
+    with caplog.at_level(logging.WARNING, logger="app.llm"):
+        LLMClient(Slow("m")).chat([Message("user", "x")], stage="eval_generation")
+    assert any("still waiting for slow" in r.message for r in caplog.records)

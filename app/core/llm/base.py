@@ -8,6 +8,7 @@ global concurrency limit on top of a raw :class:`LLMProvider`.
 
 from __future__ import annotations
 
+import logging
 import threading
 import time
 from abc import ABC, abstractmethod
@@ -15,6 +16,9 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from app.core.errors import BudgetExceeded
+
+_log = logging.getLogger("app.llm")
+HEARTBEAT_S = 30.0
 
 Role = Literal["system", "user", "assistant"]
 
@@ -144,9 +148,20 @@ class LLMClient:
         model = self.judge_model if role == "judge" else self.provider.model
         with self._sem:
             started = time.perf_counter()
-            result = self.provider.complete(
-                messages, temperature=temperature, max_tokens=max_tokens, json_mode=json_mode, model=model
-            )
+            done = threading.Event()
+
+            def heartbeat():  # make slow providers visible instead of looking like a hang
+                while not done.wait(HEARTBEAT_S):
+                    _log.warning("still waiting for %s (%s, stage %s): %.0fs so far", self.provider.name, model,
+                                 stage or self.stage, time.perf_counter() - started)
+
+            threading.Thread(target=heartbeat, daemon=True).start()
+            try:
+                result = self.provider.complete(
+                    messages, temperature=temperature, max_tokens=max_tokens, json_mode=json_mode, model=model
+                )
+            finally:
+                done.set()
             if not result.latency_s:
                 result.latency_s = time.perf_counter() - started
         self.meter.record(result, stage or self.stage)

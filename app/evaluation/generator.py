@@ -214,8 +214,12 @@ class EvalGenerator:
     def gen_single(self, category: str, n: int, section: str, min_facts: int, behavior: str = "answer", min_sentences: int = 1) -> None:
         chunks = self._pick_chunks(n + 2, min_sentences=min_sentences, category=category)
 
+        finished = [0]
+
         def one(chunk: Chunk):
             res = self._llm(section, GeneratedQAList, n=1, doc_name=chunk.doc_name, passage=chunk.text[:1800])
+            finished[0] += 1
+            self.ctx.progress(f"Eval generator: {category} {finished[0]}/{len(chunks)} passages done")
             return [(item, chunk) for item in res.items[:1]]
 
         made = 0
