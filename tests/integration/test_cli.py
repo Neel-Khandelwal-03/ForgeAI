@@ -17,12 +17,19 @@ def test_cli_factory_export_chat_and_import(env, monkeypatch, capsys):
     monkeypatch.setattr(factory_mod, "build_client", lambda settings=None: LLMClient(HeuristicLLM()))
     monkeypatch.setattr(providers, "build_client", lambda settings=None: LLMClient(HeuristicLLM()))
     out = env / "export"
+    out.mkdir()
+    (out / "scorecard_iter2.json").write_text("{}")  # stale file from an older run
+    (out / "notes_by_user.txt").write_text("keep me")
     rc = cli.main(["factory", "--brief-file", str(ROOT / "demos/hr_assistant/brief.txt"), "--docs", str(ROOT / "demos/hr_assistant/documents"), "--out", str(out)])
     assert rc == 0
     for name in ["requirements.json", "requirements.md", "groundability.json", "agent_v1.json", "agent_final.json", "eval_dataset.json",
                  "scorecard_iter0.json", "optimization_log.json", "report.json", "report.md", "run_meta.json", "brief.txt"]:
         assert (out / name).exists(), name
     assert "Pass rate" in capsys.readouterr().out
+    assert (out / "notes_by_user.txt").exists()
+    import json as _j
+    if not (out / "scorecard_iter2.md").exists():  # the stale file was removed, not merged with this run
+        assert not (out / "scorecard_iter2.json").exists() or _j.loads((out / "scorecard_iter2.json").read_text()) != {}
 
     rc = cli.main(["chat", "--agent-file", str(out / "agent_final.json"), "--question", "How many days of paid sick leave do employees receive?"])
     assert rc == 0

@@ -61,8 +61,17 @@ def upload_folder(repo, workspace_id: str, paths: list[Path]) -> list[str]:
     return ids
 
 
+def _is_managed_artifact(name: str) -> bool:
+    return (name in ARTIFACTS or name in ("run_meta.json", "brief.txt")
+            or (name.startswith(("scorecard_iter", "agent_v")) and name.endswith((".json", ".md"))))
+
+
 def export_run(repo, run_id: str, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
+    # Remove a previous export first so files from an older run (e.g. scorecard_iter2.json) never mix in.
+    for old in out.iterdir():
+        if old.is_file() and _is_managed_artifact(old.name):
+            old.unlink()
     names = set(ARTIFACTS) | set(repo.list_artifacts(run_id))
     for name in sorted(names):
         if not repo.has_artifact(run_id, name):
