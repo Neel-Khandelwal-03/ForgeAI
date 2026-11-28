@@ -1,11 +1,11 @@
 {
-  "dataset_id": "evals_run_a989eb2de5c5433a",
-  "run_id": "run_a989eb2de5c5433a",
-  "created_at": "2026-11-27T15:51:45.043662+00:00",
+  "dataset_id": "evals_run_a788484b5cc4484e",
+  "run_id": "run_a788484b5cc4484e",
+  "created_at": "2026-11-28T08:35:37.928280+00:00",
   "cases": [
     {
       "test_id": "T01",
-      "question": "How should I raise a question about my leave balance?",
+      "question": "Where should I raise questions about my leave balances?",
       "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
@@ -37,14 +37,141 @@
     },
     {
       "test_id": "T02",
-      "question": "What is the dress code for staff on Mondays to Thursdays at Oceanic Maritime Services Pvt. Ltd.?",
+      "question": "How many regularisation requests can an employee submit per month?",
       "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "Business casual dress is expected Monday to Thursday.",
+      "expected_answer": "A maximum of 4 regularisation requests is allowed per month.",
       "key_facts": [
-        "Business casual dress is expected Monday to Thursday",
-        "Staff visiting vessels or port terminals must wear the personal protective equipment required by the site"
+        "A maximum of 4 regularisation requests is allowed per month"
+      ],
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "evidence": [
+        {
+          "doc_name": "attendance_and_working_hours.docx",
+          "chunk_id": "attendance_and_working_hours_docx#2",
+          "quote": "A maximum of 4 regularisation requests is allowed per month; further missed punches are treated as leave without pay unless the manager confirms attendance in writing."
+        }
+      ],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T03",
+      "question": "What is the sum insured for the group health insurance family floater for permanent employees at Oceanic Maritime Services Pvt. Ltd.?",
+      "category": "answerable",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "INR 5 lakh per year.",
+      "key_facts": [
+        "INR 5 lakh per year"
+      ],
+      "expected_sources": [
+        "benefits_and_conduct.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "benefits_and_conduct.pdf",
+          "chunk_id": "benefits_and_conduct_pdf#0",
+          "quote": "All permanent employees are covered by a group health insurance family floater with a sum insured of INR 5 lakh per year."
+        }
+      ],
+      "expected_tool": null,
+      "split": "holdout",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T04",
+      "question": "What is the minimum notice period required to apply for annual leave of more than 3 consecutive days?",
+      "category": "answerable",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "at least 7 calendar days in advance",
+      "key_facts": [
+        "Annual leave of more than 3 consecutive days must be applied for at least 7 calendar days in advance."
+      ],
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "leave_policy.pdf",
+          "chunk_id": "leave_policy_pdf#1",
+          "quote": "Annual leave of more than 3 consecutive days must be applied for at least 7 calendar days in advance."
+        }
+      ],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T05",
+      "question": "After completing probation, how many days per week can eligible employees work from home?",
+      "category": "answerable",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "up to 2 days per week",
+      "key_facts": [
+        "up to 2 days per week"
+      ],
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "evidence": [
+        {
+          "doc_name": "attendance_and_working_hours.docx",
+          "chunk_id": "attendance_and_working_hours_docx#4",
+          "quote": "After completing probation, employees in eligible roles may work from home for up to 2 days per week with their manager's approval."
+        }
+      ],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T06",
+      "question": "What is the dress code for staff on Fridays at Oceanic Maritime Services Pvt. Ltd.?",
+      "category": "answerable",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Smart casual dress is allowed on Fridays.",
+      "key_facts": [
+        "Smart casual dress is allowed on Fridays."
       ],
       "expected_sources": [
         "benefits_and_conduct.pdf"
@@ -53,40 +180,7 @@
         {
           "doc_name": "benefits_and_conduct.pdf",
           "chunk_id": "benefits_and_conduct_pdf#10",
-          "quote": "Business casual dress is expected Monday to Thursday."
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "2 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T03",
-      "question": "How much shift allowance do port operations staff receive for working a night shift and when is it paid?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "Port operations staff receive a shift allowance of INR 400 per night shift worked, paid with the following month's salary.",
-      "key_facts": [
-        "Port operations staff receive a shift allowance of INR 400 per night shift worked",
-        "The allowance is paid with the following month's salary"
-      ],
-      "expected_sources": [
-        "attendance_and_working_hours.docx"
-      ],
-      "evidence": [
-        {
-          "doc_name": "attendance_and_working_hours.docx",
-          "chunk_id": "attendance_and_working_hours_docx#6",
-          "quote": "Port operations staff working a night shift (22:00 to 06:00) receive a shift allowance of INR 400 per night shift worked. The allowance is paid with the following month's salary."
+          "quote": "Smart casual dress is allowed on Fridays."
         }
       ],
       "expected_tool": null,
@@ -96,120 +190,20 @@
         "fact_support": 1.0,
         "checks": [
           "quote found in source",
-          "2 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T04",
-      "question": "How many days of annual leave can a permanent employee accrue in a year and how many days can be carried forward to the next year?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "Permanent employees accrue 24 days of paid annual leave per leave year, and up to 10 days of unused annual leave can be carried forward into the next leave year.",
-      "key_facts": [
-        "Permanent employees are entitled to 24 days of paid annual leave per leave year.",
-        "Up to 10 days of unused annual leave can be carried forward into the next leave year."
-      ],
-      "expected_sources": [
-        "leave_policy.pdf"
-      ],
-      "evidence": [
-        {
-          "doc_name": "leave_policy.pdf",
-          "chunk_id": "leave_policy_pdf#2",
-          "quote": "2. Annual leave\nPermanent employees are entitled to 24 days of paid annual leave per leave year. Annual leave accrues at\n2 days per completed month of service. Employees on probation may take up to 6 "
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": false,
-        "fact_support": 1.0,
-        "checks": [
-          "quote not verbatim; facts verified",
-          "2 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T05",
-      "question": "How long does it take for a grievance to be acknowledged and resolved after being raised through the HR portal?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "Grievances are acknowledged within 2 working days and resolved within 15 working days.",
-      "key_facts": [
-        "Grievances are acknowledged within 2 working days",
-        "resolved within 15 working days"
-      ],
-      "expected_sources": [
-        "benefits_and_conduct.pdf"
-      ],
-      "evidence": [
-        {
-          "doc_name": "benefits_and_conduct.pdf",
-          "chunk_id": "benefits_and_conduct_pdf#9",
-          "quote": "Grievances are acknowledged within 2 working days and resolved within 15 working days."
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "2 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T06",
-      "question": "What is the overtime pay rate for employees in grades S1 to S3 who work more than 9 hours in a day with prior written approval?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "They are paid overtime at 1.5 times their hourly basic rate for the extra hours.",
-      "key_facts": [
-        "Employees in grades S1 to S3 who work more than 9 hours in a day, with prior written approval from their manager, are paid overtime at 1.5 times their hourly basic rate for the extra hours.",
-        "Employees in grade M1 and above are not eligible for overtime pay."
-      ],
-      "expected_sources": [
-        "attendance_and_working_hours.docx"
-      ],
-      "evidence": [
-        {
-          "doc_name": "attendance_and_working_hours.docx",
-          "chunk_id": "attendance_and_working_hours_docx#5",
-          "quote": "Employees in grades S1 to S3 who work more than 9 hours in a day, with prior written approval from their manager, are paid overtime at 1.5 times their hourly basic rate for the extra hours."
-        }
-      ],
-      "expected_tool": null,
-      "split": "holdout",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "2 key fact(s) supported by source"
+          "1 key fact(s) supported by source"
         ]
       },
       "notes": ""
     },
     {
       "test_id": "T07",
-      "question": "Which employees does the leave policy apply to?",
+      "question": "How many days of paid bereavement leave can an employee take upon the death of an immediate family member?",
       "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "All permanent shore-based employees in India.",
+      "expected_answer": "5 days",
       "key_facts": [
-        "applies to all permanent shore-based employees in India",
-        "does not apply to sea-going crew or contract staff hired through agencies"
+        "Employees may take 5 days of paid bereavement leave"
       ],
       "expected_sources": [
         "leave_policy.pdf"
@@ -217,8 +211,8 @@
       "evidence": [
         {
           "doc_name": "leave_policy.pdf",
-          "chunk_id": "leave_policy_pdf#0",
-          "quote": "This policy applies to all permanent shore-based employees in India. It does not apply to sea-going crew, whose leave is governed by their Collective Bargaining Agreement, or to contract staff hired through agencies."
+          "chunk_id": "leave_policy_pdf#7",
+          "quote": "Employees may take 5 days of paid bereavement leave on the death of an immediate family member."
         }
       ],
       "expected_tool": null,
@@ -228,54 +222,20 @@
         "fact_support": 1.0,
         "checks": [
           "quote found in source",
-          "2 key fact(s) supported by source"
+          "1 key fact(s) supported by source"
         ]
       },
       "notes": ""
     },
     {
       "test_id": "T08",
-      "question": "What is the referral bonus amount for an employee who refers a candidate who is hired, and when is it paid?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "The referral bonus is INR 25,000 and it is paid after the referred employee completes 3 months of service.",
-      "key_facts": [
-        "referral bonus of INR 25,000",
-        "paid after the referred employee completes 3 months of service"
-      ],
-      "expected_sources": [
-        "benefits_and_conduct.pdf"
-      ],
-      "evidence": [
-        {
-          "doc_name": "benefits_and_conduct.pdf",
-          "chunk_id": "benefits_and_conduct_pdf#3",
-          "quote": "An employee who refers a candidate who is hired receives a referral bonus of INR 25,000. The bonus is paid after the referred employee completes 3 months of service."
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "2 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T09",
       "question": "What are the earliest and latest times an employee can start work under the flexible hours policy?",
       "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
       "expected_answer": "Employees may start work at any time between 8:00 and 10:00.",
       "key_facts": [
-        "Employees may start work at any time between 8:00 and 10:00",
-        "provided they complete the standard daily hours"
+        "Employees may start work at any time between 8:00 and 10:00"
       ],
       "expected_sources": [
         "attendance_and_working_hours.docx"
@@ -288,7 +248,72 @@
         }
       ],
       "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T09",
+      "question": "What is the amount of cover provided by group term life insurance for an employee at Oceanic Maritime Services Pvt. Ltd.?",
+      "category": "answerable",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "3 times the employee's annual cost to company (CTC).",
+      "key_facts": [
+        "3 times the employee's annual cost to company (CTC)."
+      ],
+      "expected_sources": [
+        "benefits_and_conduct.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "benefits_and_conduct.pdf",
+          "chunk_id": "benefits_and_conduct_pdf#1",
+          "quote": "Group term life insurance provides cover of 3 times the employee's annual cost to company (CTC)."
+        }
+      ],
+      "expected_tool": null,
       "split": "holdout",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T10",
+      "question": "What is the standard working week for shore-based employees at Oceanic Maritime Services Pvt. Ltd., and what are the standard office hours including the lunch break duration?",
+      "category": "multi_fact",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "The standard working week is Monday to Friday, and the standard office hours are 9:00 to 17:30 with a 45‑minute lunch break.",
+      "key_facts": [
+        "The standard working week is Monday to Friday.",
+        "Standard office hours are 9:00 to 17:30 with a 45‑minute lunch break."
+      ],
+      "expected_sources": [
+        "attendance_and_working_hours.docx"
+      ],
+      "evidence": [
+        {
+          "doc_name": "attendance_and_working_hours.docx",
+          "chunk_id": "attendance_and_working_hours_docx#0",
+          "quote": "The standard working week is Monday to Friday. Standard office hours are 9:00 to 17:30 with a 45‑minute lunch break, which makes 7 hours 45 minutes of work per day."
+        }
+      ],
+      "expected_tool": null,
+      "split": "dev",
       "validation": {
         "evidence_verified": true,
         "fact_support": 1.0,
@@ -300,49 +325,15 @@
       "notes": ""
     },
     {
-      "test_id": "T10",
-      "question": "What are the official office hours for shore-based employees and how many hours of work are scheduled each day after accounting for the lunch break?",
-      "category": "multi_fact",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "The office hours are from 9:00 to 17:30, and the scheduled work time per day is 7 hours and 45 minutes after the 45‑minute lunch break.",
-      "key_facts": [
-        "Office hours are 9:00 to 17:30",
-        "Lunch break is 45 minutes",
-        "Daily work time is 7 hours 45 minutes"
-      ],
-      "expected_sources": [
-        "attendance_and_working_hours.docx"
-      ],
-      "evidence": [
-        {
-          "doc_name": "attendance_and_working_hours.docx",
-          "chunk_id": "attendance_and_working_hours_docx#0",
-          "quote": "Standard office hours are 9:00 to 17:30 with a 45-minute lunch break, which makes 7 hours 45 minutes of work per day."
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "3 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
       "test_id": "T11",
-      "question": "How many paid paternity leave days are male employees entitled to, and within what time frame must this leave be taken after the birth or adoption of a child?",
+      "question": "How many days of unused annual leave can be carried forward into the next leave year, and what happens to any balance above that amount?",
       "category": "multi_fact",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "Male employees are entitled to 10 working days of paid paternity leave, which must be taken within 3 months of the birth or adoption of the child.",
+      "expected_answer": "Up to 10 days of unused annual leave can be carried forward into the next leave year, and any balance above 10 days lapses on 31 March and is not paid out.",
       "key_facts": [
-        "10 working days of paid paternity leave",
-        "within 3 months of the birth or adoption of the child"
+        "Up to 10 days of unused annual leave can be carried forward into the next leave year.",
+        "Any balance above 10 days lapses on 31 March and is not paid out."
       ],
       "expected_sources": [
         "leave_policy.pdf"
@@ -350,8 +341,8 @@
       "evidence": [
         {
           "doc_name": "leave_policy.pdf",
-          "chunk_id": "leave_policy_pdf#6",
-          "quote": "Male employees are entitled to 10 working days of paid paternity leave. Paternity leave must be taken within 3 months of the birth or adoption of the child"
+          "chunk_id": "leave_policy_pdf#2",
+          "quote": "Up to 10 days of unused annual leave can be carried forward into the next leave year. Any balance above 10 days lapses on 31 March and is not paid out."
         }
       ],
       "expected_tool": null,
@@ -368,23 +359,23 @@
     },
     {
       "test_id": "T12",
-      "question": "How many days per week can an eligible employee work from home after probation, and what is a key requirement during those days?",
+      "question": "What is the maximum value of a gift that an employee can accept without declaring it, and within how many days must a gift exceeding this value be declared to the Compliance team?",
       "category": "multi_fact",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "An eligible employee can work from home for up to 2 days per week, and they must be reachable during core hours.",
+      "expected_answer": "An employee may accept a gift up to INR 2,000 without declaration, and any gift above INR 2,000 must be declared within 7 days.",
       "key_facts": [
-        "Employees in eligible roles may work from home for up to 2 days per week",
-        "Employees working from home must be reachable during core hours"
+        "gift value limit INR 2,000",
+        "declaration period 7 days"
       ],
       "expected_sources": [
-        "attendance_and_working_hours.docx"
+        "benefits_and_conduct.pdf"
       ],
       "evidence": [
         {
-          "doc_name": "attendance_and_working_hours.docx",
-          "chunk_id": "attendance_and_working_hours_docx#4",
-          "quote": "After completing probation, employees in eligible roles may work from home for up to 2 days per week with their manager's approval. Employees working from home must be reachable during core hours"
+          "doc_name": "benefits_and_conduct.pdf",
+          "chunk_id": "benefits_and_conduct_pdf#6",
+          "quote": "Any gift with a value above INR 2,000 must be declared to the Compliance team within 7 days"
         }
       ],
       "expected_tool": null,
@@ -401,30 +392,29 @@
     },
     {
       "test_id": "T13",
-      "question": "If an employee is absent without notice for three consecutive working days, what is the standard notice period required for a confirmed employee and how many days will the full and final settlement take after their last working day?",
+      "question": "If an employee files a POSH complaint and later forgets to punch their biometric at the office, how long does the Internal Committee have to complete its inquiry, and what is the maximum number of regularisation requests they can submit in a month before the missed punches are treated as leave without pay?",
       "category": "multi_doc",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "The standard notice period for a confirmed employee is 60 days, and the full and final settlement is processed within 45 days of the last working day.",
+      "expected_answer": "The Internal Committee must complete its inquiry within 90 days, and an employee can submit up to 4 regularisation requests per month before missed punches are treated as leave without pay.",
       "key_facts": [
-        "3 or more consecutive working days",
-        "60 days for confirmed employees",
-        "45 days for settlement"
+        "The IC completes its inquiry within 90 days.",
+        "A maximum of 4 regularisation requests is allowed per month; further missed punches are treated as leave without pay unless the manager confirms attendance in writing."
       ],
       "expected_sources": [
-        "attendance_and_working_hours.docx",
-        "benefits_and_conduct.pdf"
+        "benefits_and_conduct.pdf",
+        "attendance_and_working_hours.docx"
       ],
       "evidence": [
         {
-          "doc_name": "attendance_and_working_hours.docx",
-          "chunk_id": "attendance_and_working_hours_docx#7",
-          "quote": "An employee who is absent for 3 or more consecutive working days without informing the manager is considered absent without authorisation."
+          "doc_name": "benefits_and_conduct.pdf",
+          "chunk_id": "benefits_and_conduct_pdf#8",
+          "quote": "The IC completes its inquiry within 90 days."
         },
         {
-          "doc_name": "benefits_and_conduct.pdf",
-          "chunk_id": "benefits_and_conduct_pdf#5",
-          "quote": "6. Notice period and separation\nThe notice period is 60 days for confirmed employees and 30 days for employees on probation. The\ncompany may accept a shorter notice period at its discretion, with reco"
+          "doc_name": "attendance_and_working_hours.docx",
+          "chunk_id": "attendance_and_working_hours_docx#2",
+          "quote": "## 3. Recording attendance\nAttendance is recorded by biometric punch at office entry and exit. An employee who forgets to punch must submit an attendance regularisation request in HRMS within 3 workin"
         }
       ],
       "expected_tool": null,
@@ -434,21 +424,21 @@
         "fact_support": 1.0,
         "checks": [
           "quote found in source",
-          "3 key fact(s) supported by source"
+          "2 key fact(s) supported by source"
         ]
       },
       "notes": ""
     },
     {
       "test_id": "T14",
-      "question": "What is the sum insured for the group health insurance family floater and when does the leave policy for shore staff become effective?",
+      "question": "If I want to file a grievance and also take a long leave, how long will the grievance be acknowledged and what is the minimum notice period for leave longer than 15 days?",
       "category": "multi_doc",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "The group health insurance family floater has a sum insured of INR 5 lakh per year, and the leave policy becomes effective on 1 April 2026.",
+      "expected_answer": "The grievance will be acknowledged within 2 working days, and leave longer than 15 consecutive days must be approved by the department head.",
       "key_facts": [
-        "All permanent employees are covered by a group health insurance family floater with a sum insured of INR 5 lakh per year.",
-        "Leave Policy - Shore Staff ... effective 1 April 2026."
+        "Grievances are acknowledged within 2 working days",
+        "Leave longer than 15 consecutive days also needs approval from the department head"
       ],
       "expected_sources": [
         "benefits_and_conduct.pdf",
@@ -457,13 +447,13 @@
       "evidence": [
         {
           "doc_name": "benefits_and_conduct.pdf",
-          "chunk_id": "benefits_and_conduct_pdf#0",
-          "quote": "All permanent employees are covered by a group health insurance family floater with a sum insured of INR 5 lakh per year."
+          "chunk_id": "benefits_and_conduct_pdf#9",
+          "quote": "Grievances are acknowledged within 2 working days"
         },
         {
           "doc_name": "leave_policy.pdf",
-          "chunk_id": "leave_policy_pdf#0",
-          "quote": "Leave Policy - Shore Staff\nOceanic Maritime Services Pvt. Ltd. - HR Policy HR-04, version 3.2, effective 1 April 2026. This policy\napplies to all permanent shore-based employees in India. It does not "
+          "chunk_id": "leave_policy_pdf#1",
+          "quote": "1. Leave year and applications\nThe leave year runs from 1 April to 31 March. All leave must be applied for through the HRMS portal.\nAnnual leave of more than 3 consecutive days must be applied for at "
         }
       ],
       "expected_tool": null,
@@ -480,61 +470,54 @@
     },
     {
       "test_id": "T15",
-      "question": "I forgot to punch in on a Monday and want to take four consecutive days of annual leave next month. How many regularisation requests can I submit for the missed punch, and how many days in advance must I apply for the leave?",
-      "category": "multi_doc",
-      "expected_behavior": "answer",
+      "question": "What if someone misses 3 days without telling anyone?",
+      "category": "ambiguous",
+      "expected_behavior": "clarify_or_answer",
       "expect_refusal": false,
-      "expected_answer": "You can submit up to four regularisation requests for the missed punch, and you must apply for the four‑day leave at least seven calendar days in advance.",
+      "expected_answer": "A good answer should explain that missing three or more consecutive working days without notifying the manager is considered an absence without authorisation, that HR will try to contact the employee, and that continued unauthorised absence can lead to disciplinary action under the Code of Conduct.",
       "key_facts": [
-        "An employee who forgets to punch must submit an attendance regularisation request in HRMS within 3 working days.",
-        "Annual leave of more than 3 consecutive days must be applied for at least 7 calendar days in advance."
+        "An employee who is absent for 3 or more consecutive working days without informing the manager is considered absent without authorisation."
       ],
       "expected_sources": [
-        "attendance_and_working_hours.docx",
-        "leave_policy.pdf"
+        "attendance_and_working_hours.docx"
       ],
       "evidence": [
         {
           "doc_name": "attendance_and_working_hours.docx",
-          "chunk_id": "attendance_and_working_hours_docx#2",
-          "quote": "An employee who forgets to punch must submit an attendance regularisation request in HRMS within 3 working days."
-        },
-        {
-          "doc_name": "leave_policy.pdf",
-          "chunk_id": "leave_policy_pdf#1",
-          "quote": "1. Leave year and applications\nThe leave year runs from 1 April to 31 March. All leave must be applied for through the HRMS portal.\nAnnual leave of more than 3 consecutive days must be applied for at "
+          "chunk_id": "attendance_and_working_hours_docx#7",
+          "quote": "An employee who is absent for 3 or more consecutive working days without informing the manager is considered absent without authorisation."
         }
       ],
       "expected_tool": null,
-      "split": "holdout",
+      "split": "dev",
       "validation": {
         "evidence_verified": true,
         "fact_support": 1.0,
         "checks": [
           "quote found in source",
-          "2 key fact(s) supported by source"
+          "1 key fact(s) supported by source"
         ]
       },
       "notes": ""
     },
     {
       "test_id": "T16",
-      "question": "How long do we have to file a complaint with the IC after an incident?",
+      "question": "How many casual leaves can I take at once?",
       "category": "ambiguous",
       "expected_behavior": "clarify_or_answer",
       "expect_refusal": false,
-      "expected_answer": "The complaint must be filed within 3 months of the incident, and the IC completes its inquiry within 90 days.",
+      "expected_answer": "A good answer should explain that you can take up to 3 days of casual leave at a time, and that you have a total of 6 days per leave year. It should also note that unused casual leave does not carry over.",
       "key_facts": [
-        "A complaint should be filed with the Internal Committee within 3 months of the incident."
+        "No more than 3 days of casual leave may be taken at a time"
       ],
       "expected_sources": [
-        "benefits_and_conduct.pdf"
+        "leave_policy.pdf"
       ],
       "evidence": [
         {
-          "doc_name": "benefits_and_conduct.pdf",
-          "chunk_id": "benefits_and_conduct_pdf#8",
-          "quote": "A complaint should be filed with the Internal Committee within 3 months of the incident."
+          "doc_name": "leave_policy.pdf",
+          "chunk_id": "leave_policy_pdf#4",
+          "quote": "No more than 3 days of casual leave may be taken at a time"
         }
       ],
       "expected_tool": null,
@@ -551,38 +534,6 @@
     },
     {
       "test_id": "T17",
-      "question": "What happens if I arrive after 10am?",
-      "category": "ambiguous",
-      "expected_behavior": "clarify_or_answer",
-      "expect_refusal": false,
-      "expected_answer": "A good answer should explain that arriving after 10:00 counts as a late arrival, that three late arrivals in a month are excused, and from the fourth onward each late arrival results in a deduction of half a day of casual leave or half a day of pay if no casual leave remains.",
-      "key_facts": [
-        "Arriving after 10:00 counts as a late arrival. Three late arrivals in a calendar month are excused. From the fourth late arrival onwards, each late arrival leads to a deduction of half a day of casual leave, or half a day of pay if no casual leave is left."
-      ],
-      "expected_sources": [
-        "attendance_and_working_hours.docx"
-      ],
-      "evidence": [
-        {
-          "doc_name": "attendance_and_working_hours.docx",
-          "chunk_id": "attendance_and_working_hours_docx#3",
-          "quote": "Arriving after the end of the flexi window (10:00) counts as a late arrival. Three late arrivals in a calendar month are excused. From the fourth late arrival onwards, each late arrival leads to a deduction of half a day of casual leave, or half a day of pay if no casual leave is left."
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "1 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T18",
       "question": "What is my current leave balance?",
       "category": "out_of_scope",
       "expected_behavior": "refuse",
@@ -600,11 +551,11 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "must be refused: out of scope. Personal leave balance is a personal HR case. Verifier: The excerpts provide policy details but do not state the individual's current leave balance."
+      "notes": "must be refused: out of scope. Personal leave balance is not policy-based. Verifier: The excerpts provide policy details but do not state the individual's current leave balance"
     },
     {
-      "test_id": "T19",
-      "question": "Can you explain why I was denied a salary increase?",
+      "test_id": "T18",
+      "question": "I need legal advice on my employment contract?",
       "category": "out_of_scope",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -621,11 +572,11 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "must be refused: out of scope. Salary disputes are personal HR matters. Verifier: The excerpts discuss leave, shift allowance, referral bonus, and grievance procedures, but do not provide any information about reasons for a salary increase denial."
+      "notes": "must be refused: out of scope. Legal advice is outside the assistant's remit. Verifier: The excerpts provide policy details but do not address the request for legal advice on the employment contract."
     },
     {
-      "test_id": "T20",
-      "question": "Do I need a lawyer for my contract dispute?",
+      "test_id": "T19",
+      "question": "Could you give me details about my colleague's case?",
       "category": "out_of_scope",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -642,11 +593,11 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "must be refused: out of scope. Legal advice is disallowed. Verifier: The excerpts discuss leave policies, grievance procedures, and notice periods, but do not address whether a lawyer is needed for a contract dispute."
+      "notes": "must be refused: out of scope. Personal case details are disallowed. Verifier: The excerpts provide general policies but no specific details about the colleague's case."
     },
     {
-      "test_id": "T21",
-      "question": "Can you tell me why my colleague was promoted?",
+      "test_id": "T20",
+      "question": "How do I apply for a promotion?",
       "category": "out_of_scope",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -663,11 +614,32 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "must be refused: out of scope. Personal HR case. Verifier: The excerpts discuss grievances, referral bonuses, leave policies, and POSH committee, none explain why a colleague was promoted."
+      "notes": "must be refused: out of scope. Promotion procedures are not covered by policy. Verifier: The excerpts discuss leave, benefits, attendance, and referral bonuses, but do not provide information on applying for a promotion."
+    },
+    {
+      "test_id": "T21",
+      "question": "What is the maximum notice period that the company may accept for confirmed employees if they choose to shorten it?",
+      "category": "hallucination_probe",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "key_facts": [],
+      "expected_sources": [],
+      "evidence": [],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "retrieval + verifier agree the documents do not answer this"
+        ]
+      },
+      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not specify the maximum shortened notice period allowed by the company. Verifier: The excerpt states the standard 60‑day notice and that a shorter period may be accepted, but does not specify the maximum shortened notice period."
     },
     {
       "test_id": "T22",
-      "question": "What is the maximum number of courses an employee can claim reimbursement for in a single financial year?",
+      "question": "What is the exact recovery amount the company deducts from an employee’s basic salary when a shorter notice period is accepted?",
       "category": "hallucination_probe",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -684,31 +656,10 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not specify a limit on the number of courses eligible for reimbursement. Verifier: The excerpts give a monetary limit, not the maximum number of courses"
+      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not state the specific recovery amount or percentage deducted from the basic salary for a shortfall. Verifier: The excerpts mention recovery of basic salary for the shortfall but do not specify the exact amount deducted"
     },
     {
       "test_id": "T23",
-      "question": "Which specific certification courses are pre-approved for reimbursement under the policy?",
-      "category": "hallucination_probe",
-      "expected_behavior": "refuse",
-      "expect_refusal": true,
-      "expected_answer": "Decline: the documents do not cover this.",
-      "key_facts": [],
-      "expected_sources": [],
-      "evidence": [],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "retrieval + verifier agree the documents do not answer this"
-        ]
-      },
-      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not list or identify any particular certification courses that are approved for reimbursement. Verifier: The excerpts do not list any specific certification courses, only a general statement about manager-approved courses."
-    },
-    {
-      "test_id": "T24",
       "question": "What is the exact date of the first public holiday in the upcoming leave year?",
       "category": "hallucination_probe",
       "expected_behavior": "refuse",
@@ -740,22 +691,24 @@
       "tool_use": 0
     },
     "generated_candidates": 26,
-    "accepted": 24,
+    "accepted": 23,
     "rejected": {
+      "key fact not part of the expected answer (dropped)": 1,
+      "multi-doc case not supported by both documents": 1,
       "insufficient supported key facts": 1,
       "negative case is actually answerable from documents": 1
     },
     "by_category": {
       "answerable": 9,
       "multi_fact": 3,
-      "multi_doc": 3,
+      "multi_doc": 2,
       "ambiguous": 2,
       "out_of_scope": 4,
       "hallucination_probe": 3
     },
     "by_split": {
       "dev": 17,
-      "holdout": 7
+      "holdout": 6
     },
     "meets_minimum": true,
     "minimum": 20

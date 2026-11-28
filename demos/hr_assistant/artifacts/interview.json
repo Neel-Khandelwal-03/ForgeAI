@@ -1,27 +1,27 @@
 {
-  "understood_purpose": "Provide quick, policy‑based answers to shore staff in India on leave, attendance, benefits, and conduct.",
+  "understood_purpose": "Provide quick, accurate answers to shore staff in India on HR policies such as leave, attendance, benefits, and conduct, while indicating policy limits and directing personal queries to HR.",
   "already_known": [
     "Audience is shore staff in India",
-    "Assistant must only answer from supplied HR policies",
-    "Must indicate when a question is outside policy scope",
-    "Must refer to HR for personal cases such as leave balance, salary disputes, or legal advice"
+    "Assistant must answer only from supplied HR policies",
+    "Must clearly state when a question is outside policy scope",
+    "Must refer personal cases to HR"
   ],
   "questions": [
     {
       "id": "Q1",
-      "question": "Should the assistant provide answers in plain text only, or include structured formats like bullet points or tables?",
-      "why": "Defines answer format for consistency",
+      "question": "What format should the assistant use for responses (e.g., plain text, bullet points, structured JSON)?",
+      "why": "Determines how information is presented and consumed",
       "category": "format",
-      "default_assumption": "Plain text with optional bullet points",
+      "default_assumption": "plain text with bullet points",
       "answer": null,
       "answer_source": null
     },
     {
       "id": "Q2",
-      "question": "What tone should the assistant adopt when responding (e.g., formal, friendly, neutral)?",
-      "why": "Affects user experience and alignment with company culture",
+      "question": "What tone should the assistant adopt when responding (e.g., formal, friendly, concise)?",
+      "why": "Tone influences user experience and aligns with company culture",
       "category": "tone",
-      "default_assumption": "Neutral, professional",
+      "default_assumption": "formal and concise",
       "answer": null,
       "answer_source": null
     }

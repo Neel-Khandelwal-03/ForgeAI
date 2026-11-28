@@ -1,223 +1,230 @@
 {
-  "run_id": "run_a989eb2de5c5433a",
+  "run_id": "run_a788484b5cc4484e",
   "status": "completed",
-  "final_score": 0.75,
-  "created_at": "2026-11-27T15:49:34.407136",
-  "updated_at": "2026-11-27T16:05:07.569958",
+  "final_score": 1.0,
+  "created_at": "2026-11-28T08:34:06.971785",
+  "updated_at": "2026-11-28T08:39:37.357380",
   "llm_provider": "openai_compat",
   "llm_model": "openai/gpt-oss-20b",
   "judge_model": "openai/gpt-oss-120b",
   "embedding_provider": "fastembed",
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "usage": {
-    "calls": 248,
-    "prompt_tokens": 206088,
-    "completion_tokens": 30704,
-    "total_tokens": 236792,
-    "latency_s": 860.42,
+    "calls": 118,
+    "prompt_tokens": 82329,
+    "completion_tokens": 14188,
+    "total_tokens": 96517,
+    "latency_s": 311.59,
     "by_stage": {
       "interview": {
         "calls": 2,
-        "tokens": 2681,
-        "latency_s": 4.17
+        "tokens": 2690,
+        "latency_s": 2.019
       },
       "requirements": {
         "calls": 1,
-        "tokens": 2029,
-        "latency_s": 1.029
+        "tokens": 1956,
+        "latency_s": 0.91
       },
       "groundability": {
-        "calls": 7,
-        "tokens": 5054,
-        "latency_s": 4.527
+        "calls": 5,
+        "tokens": 3666,
+        "latency_s": 3.191
       },
       "generate": {
         "calls": 1,
-        "tokens": 1086,
-        "latency_s": 0.703
+        "tokens": 1053,
+        "latency_s": 0.815
       },
       "eval_generation": {
         "calls": 35,
-        "tokens": 19277,
-        "latency_s": 51.64
+        "tokens": 19781,
+        "latency_s": 71.255
       },
       "agent": {
-        "calls": 72,
-        "tokens": 115506,
-        "latency_s": 697.629
+        "calls": 23,
+        "tokens": 35352,
+        "latency_s": 200.233
       },
       "judge": {
-        "calls": 124,
-        "tokens": 88554,
-        "latency_s": 92.516
-      },
-      "optimize": {
-        "calls": 6,
-        "tokens": 2605,
-        "latency_s": 8.198
+        "calls": 51,
+        "tokens": 32019,
+        "latency_s": 33.169
       }
     }
   },
   "events": [
     {
-      "at": "2026-11-27T15:49:36.164476+00:00",
+      "at": "2026-11-28T08:34:07.663306+00:00",
       "message": "Interviewer: reading brief and documents"
     },
     {
-      "at": "2026-11-27T15:50:33.300715+00:00",
+      "at": "2026-11-28T08:34:13.606765+00:00",
       "message": "Interviewer asked 2 question(s)"
     },
     {
-      "at": "2026-11-27T15:50:33.359768+00:00",
+      "at": "2026-11-28T08:34:13.687792+00:00",
       "message": "Interviewer: writing requirements document"
     },
     {
-      "at": "2026-11-27T15:50:34.411188+00:00",
+      "at": "2026-11-28T08:34:14.613189+00:00",
       "message": "Groundability: checking requirements against the documents"
     },
     {
-      "at": "2026-11-27T15:50:40.596732+00:00",
+      "at": "2026-11-28T08:34:19.493831+00:00",
       "message": "Requirements and groundability report ready"
     },
     {
-      "at": "2026-11-27T15:50:41.037817+00:00",
+      "at": "2026-11-28T08:34:19.624549+00:00",
       "message": "Generator: drafting agent persona and rules"
     },
     {
-      "at": "2026-11-27T15:50:41.783647+00:00",
+      "at": "2026-11-28T08:34:20.475414+00:00",
       "message": "Generator: selecting tools"
     },
     {
-      "at": "2026-11-27T15:50:41.818544+00:00",
+      "at": "2026-11-28T08:34:20.499693+00:00",
       "message": "Generator: building knowledge base index"
     },
     {
-      "at": "2026-11-27T15:50:46.340211+00:00",
+      "at": "2026-11-28T08:34:22.254086+00:00",
       "message": "Agent 'HR Policy Assistant' generated with tools none"
     },
     {
-      "at": "2026-11-27T15:50:51.286534+00:00",
+      "at": "2026-11-28T08:34:25.133666+00:00",
       "message": "Eval generator: plan {'answerable': 9, 'multi_fact': 3, 'multi_doc': 3, 'ambiguous': 2, 'out_of_scope': 4, 'hallucination_probe': 3, 'tool_use': 0}"
     },
     {
-      "at": "2026-11-27T15:50:57.726643+00:00",
+      "at": "2026-11-28T08:34:25.868059+00:00",
+      "message": "Eval generator: answerable 1/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:26.439225+00:00",
+      "message": "Eval generator: answerable 2/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:26.826747+00:00",
+      "message": "Eval generator: answerable 3/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:27.411362+00:00",
+      "message": "Eval generator: answerable 4/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:28.027533+00:00",
+      "message": "Eval generator: answerable 5/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:28.445129+00:00",
+      "message": "Eval generator: answerable 6/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:29.042259+00:00",
+      "message": "Eval generator: answerable 7/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:29.656898+00:00",
+      "message": "Eval generator: answerable 8/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:30.224751+00:00",
+      "message": "Eval generator: answerable 9/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:30.893836+00:00",
+      "message": "Eval generator: answerable 10/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:31.610043+00:00",
+      "message": "Eval generator: answerable 11/11 passages done"
+    },
+    {
+      "at": "2026-11-28T08:34:31.644970+00:00",
       "message": "Eval generator: 9 cases so far (answerable)"
     },
     {
-      "at": "2026-11-27T15:51:30.365784+00:00",
-      "message": "Eval generator: 17 cases so far (multi-fact, multi-doc, ambiguous)"
+      "at": "2026-11-28T08:34:32.348941+00:00",
+      "message": "Eval generator: multi_fact 1/5 passages done"
     },
     {
-      "at": "2026-11-27T15:51:45.030988+00:00",
-      "message": "Eval generator: 24 cases so far (refusal and tool cases)"
+      "at": "2026-11-28T08:34:37.114600+00:00",
+      "message": "Eval generator: multi_fact 2/5 passages done"
     },
     {
-      "at": "2026-11-27T15:51:45.070608+00:00",
-      "message": "24 evaluation cases generated"
+      "at": "2026-11-28T08:34:40.834143+00:00",
+      "message": "Eval generator: multi_fact 3/5 passages done"
     },
     {
-      "at": "2026-11-27T15:52:31.936172+00:00",
-      "message": "Evaluation initial: 4/24 cases judged"
+      "at": "2026-11-28T08:34:45.853220+00:00",
+      "message": "Eval generator: multi_fact 4/5 passages done"
     },
     {
-      "at": "2026-11-27T15:53:19.423725+00:00",
-      "message": "Evaluation initial: 8/24 cases judged"
+      "at": "2026-11-28T08:34:50.673014+00:00",
+      "message": "Eval generator: multi_fact 5/5 passages done"
     },
     {
-      "at": "2026-11-27T15:54:07.526257+00:00",
-      "message": "Evaluation initial: 12/24 cases judged"
+      "at": "2026-11-28T08:35:08.988995+00:00",
+      "message": "Eval generator: ambiguous 1/4 passages done"
     },
     {
-      "at": "2026-11-27T15:54:55.206678+00:00",
-      "message": "Evaluation initial: 16/24 cases judged"
+      "at": "2026-11-28T08:35:13.713009+00:00",
+      "message": "Eval generator: ambiguous 2/4 passages done"
     },
     {
-      "at": "2026-11-27T15:55:39.175225+00:00",
-      "message": "Evaluation initial: 20/24 cases judged"
+      "at": "2026-11-28T08:35:17.385229+00:00",
+      "message": "Eval generator: ambiguous 3/4 passages done"
     },
     {
-      "at": "2026-11-27T15:56:27.679981+00:00",
-      "message": "Evaluation initial: 24/24 cases judged"
+      "at": "2026-11-28T08:35:20.186638+00:00",
+      "message": "Eval generator: ambiguous 4/4 passages done"
     },
     {
-      "at": "2026-11-27T15:56:27.705296+00:00",
+      "at": "2026-11-28T08:35:20.196310+00:00",
+      "message": "Eval generator: 16 cases so far (multi-fact, multi-doc, ambiguous)"
+    },
+    {
+      "at": "2026-11-28T08:35:37.804053+00:00",
+      "message": "Eval generator: 23 cases so far (refusal and tool cases)"
+    },
+    {
+      "at": "2026-11-28T08:35:38.086429+00:00",
+      "message": "23 evaluation cases generated"
+    },
+    {
+      "at": "2026-11-28T08:36:24.000843+00:00",
+      "message": "Evaluation initial: 4/23 cases judged"
+    },
+    {
+      "at": "2026-11-28T08:37:03.384804+00:00",
+      "message": "Evaluation initial: 8/23 cases judged"
+    },
+    {
+      "at": "2026-11-28T08:37:45.459628+00:00",
+      "message": "Evaluation initial: 12/23 cases judged"
+    },
+    {
+      "at": "2026-11-28T08:38:24.161928+00:00",
+      "message": "Evaluation initial: 16/23 cases judged"
+    },
+    {
+      "at": "2026-11-28T08:38:55.880962+00:00",
+      "message": "Evaluation initial: 20/23 cases judged"
+    },
+    {
+      "at": "2026-11-28T08:39:26.004251+00:00",
+      "message": "Evaluation initial: 23/23 cases judged"
+    },
+    {
+      "at": "2026-11-28T08:39:26.009377+00:00",
       "message": "Judge calibration: running sanity probes"
     },
     {
-      "at": "2026-11-27T15:56:40.503266+00:00",
-      "message": "Initial evaluation: pass rate 75%"
+      "at": "2026-11-28T08:39:37.195279+00:00",
+      "message": "Initial evaluation: pass rate 100%"
     },
     {
-      "at": "2026-11-27T15:56:40.768429+00:00",
-      "message": "Optimizer iteration 1: 3 dev failures {'prompt_defect': 2, 'wrong_refusal': 1}"
-    },
-    {
-      "at": "2026-11-27T15:57:18.285222+00:00",
-      "message": "Evaluation iteration 1: 4/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T15:58:06.824631+00:00",
-      "message": "Evaluation iteration 1: 8/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T15:58:50.769636+00:00",
-      "message": "Evaluation iteration 1: 12/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T15:59:37.391832+00:00",
-      "message": "Evaluation iteration 1: 16/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:00:22.474780+00:00",
-      "message": "Evaluation iteration 1: 20/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:01:07.623290+00:00",
-      "message": "Evaluation iteration 1: 24/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:01:07.734129+00:00",
-      "message": "Iteration 1: reverted: dev pass rate 82% -> 82% did not improve"
-    },
-    {
-      "at": "2026-11-27T16:01:07.772637+00:00",
-      "message": "Optimizer iteration 2: 3 dev failures {'prompt_defect': 2, 'wrong_refusal': 1}"
-    },
-    {
-      "at": "2026-11-27T16:02:02.231505+00:00",
-      "message": "Evaluation iteration 2: 4/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:02:40.352901+00:00",
-      "message": "Evaluation iteration 2: 8/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:03:08.846300+00:00",
-      "message": "Evaluation iteration 2: 12/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:03:49.018993+00:00",
-      "message": "Evaluation iteration 2: 16/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:04:21.942492+00:00",
-      "message": "Evaluation iteration 2: 20/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:05:06.232588+00:00",
-      "message": "Evaluation iteration 2: 24/24 cases judged"
-    },
-    {
-      "at": "2026-11-27T16:05:06.313312+00:00",
-      "message": "Iteration 2: reverted: dev pass rate 82% -> 76% did not improve"
-    },
-    {
-      "at": "2026-11-27T16:05:06.332336+00:00",
-      "message": "Optimizer iteration 3: 3 dev failures {'prompt_defect': 2, 'wrong_refusal': 1}"
-    },
-    {
-      "at": "2026-11-27T16:05:07.569879+00:00",
-      "message": "Completed: final pass rate 75%"
+      "at": "2026-11-28T08:39:37.357350+00:00",
+      "message": "Completed: final pass rate 100%"
     }
   ]
 }
