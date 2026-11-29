@@ -51,9 +51,20 @@ _ENUM = re.compile(r"(?m)^\s*(?:\d{1,2}[.)]|[-*\u2022])\s+")
 
 
 def unsupported_numbers(answer: str, evidence: str, question: str) -> set[str]:
-    """Numbers stated in the answer that appear nowhere in the evidence or the question."""
+    """Numbers stated in the answer that appear nowhere in the evidence or the question, and are not the
+    exact result of one arithmetic step combining a number the USER gave in the question with a number
+    from the evidence (3 units x USD 145 = 435 is correct arithmetic, not an invented figure).
+    Requiring a user-supplied operand keeps invented small numbers from matching by coincidence."""
     body = _ENUM.sub(" ", _strip_citations(answer))
-    return numbers_in(body) - numbers_in(evidence) - numbers_in(question)
+    ev_nums, q_nums = numbers_in(evidence), numbers_in(question)
+    unknown = numbers_in(body) - ev_nums - q_nums
+    if not unknown or not q_nums:
+        return unknown
+    derived: set[float] = set()
+    for q in (float(x) for x in q_nums):
+        for e in (float(x) for x in list(ev_nums)[:200]):
+            derived.update((q * e, q + e, abs(q - e)))
+    return {n for n in unknown if not any(abs(float(n) - d) <= max(0.01, abs(d) * 1e-6) for d in derived)}
 
 
 def sentence_support(answer: str, evidence: str) -> float:

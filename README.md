@@ -16,7 +16,7 @@ It is built for briefs and documents it has never seen: nothing in the pipeline 
 the two demos. Every stage runs on a small open model, so the factory is designed to distrust
 its own outputs (see [How ForgeAI checks itself](#how-forgeai-checks-itself)).
 
-> **Status (be precise):** all nine modules, the API, the UI and 122 automated tests are complete
+> **Status (be precise):** all nine modules, the API, the UI and 128 automated tests are complete
 > and passing. The committed demo *documents* and *briefs* are ready; the demo *run artifacts* in
 > `demos/*/artifacts/` are produced by running `python scripts/run_demos.py` with a real model
 > (see [Demonstrations](#demonstrations)). Hosting configuration is complete; public URLs are listed
@@ -176,6 +176,15 @@ tokens) improved genuinely in iteration 1, and exposed three more defects:
   `supplier_id` column) filled the top results; the supplier directory was never examined. *Fix:* the
   best passage of every document is always checked.
 
+A second procurement run (83% initial) showed the provider-error safeguard working (iteration 1's
+re-evaluation was declared inconclusive instead of being scored) and exposed two more factory defects:
+the calculator was not attached because the requirements writer phrased "calculate total cost" as a
+*functional* requirement rather than a *tool* requirement, and a correct `3 x 145 = 435` was flagged as
+an invented number. *Fixes:* every requirement is mapped to the tool registry by capability, however it
+is phrased; the judge accepts a number that is exactly one arithmetic step from a user-given quantity and
+an evidence value; test cases are now written by the judge model so the model under test never writes
+its own exam (this also spreads token use across two quotas).
+
 The dev/holdout gap reported by the first HR run (82% vs 57%) came from these same false failures. All
 fixes have regression tests; scores in `demos/*/artifacts` come from re-runs with the fixed factory
 (git history keeps the first run's artifacts).
@@ -249,7 +258,7 @@ results, startup validation that rejects unsafe production configuration.
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                 # 122 tests
+pytest                 # 128 tests
 ```
 
 * **Unit** - config validation, JSON repair, LLM retries / rate limits / outages / unsupported JSON

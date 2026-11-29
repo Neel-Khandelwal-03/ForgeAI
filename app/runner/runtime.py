@@ -37,8 +37,8 @@ REFUSAL_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 GAP_PATTERNS = re.compile(
-    r"(do(?:es)?n['\u2019]?t (?:set|specify|state|mention|provide|include|cover|say|define|list|give)|"
-    r"do(?:es)? not (?:set|specify|state|mention|provide|include|cover|say|define|list|give)|"
+    r"(do(?:es)?n['\u2019]?t (?:set|specify|state|mention|provide|include|cover|say|define|list|give|impose|place|establish|contain|name|identify|require)|"
+    r"do(?:es)? not (?:set|specify|state|mention|provide|include|cover|say|define|list|give|impose|place|establish|contain|name|identify|require)|"
     r"(?:is|are)n['\u2019]?t (?:specified|stated|mentioned|covered|defined|listed)|(?:is|are) not (?:specified|stated|mentioned|covered|defined|listed)|"
     r"no (?:specific|explicit|stated|fixed) (?:limit|number|rule|figure|amount|date|information|provision)|not (?:specified|stated|mentioned|covered) in)",
     re.IGNORECASE,

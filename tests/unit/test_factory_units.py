@@ -581,3 +581,79 @@ def test_groundability_checks_every_document(env):
     ctx = _ctx(env, "procurement_assistant")
     docs = {h.chunk.doc_name for h in _diverse_hits(ctx, "supplier details")}
     assert "supplier_directory.pdf" in docs
+
+
+# ---- regressions found in the second procurement run -----------------------------------------------
+def test_calculation_requirement_maps_to_calculator_however_phrased(env):
+    from app.groundability.guard import run_groundability
+    from app.schemas.requirements import RequirementsDocument
+    from app.tools.registry import REGISTRY
+
+    calc, lookup = REGISTRY["calculator"], REGISTRY["csv_lookup"]
+    assert calc.capability_matches("The assistant must calculate total cost for a specified quantity, respecting minimum order quantity.")
+    assert calc.capability_matches("order total calculation")
+    assert not calc.capability_matches("stock quantity") and not calc.capability_matches("annual leave entitlement")
+    assert lookup.capability_matches("part catalogue lookup")
+    ctx = _ctx(env, "procurement_assistant")
+    req = RequirementsDocument(brief="b", agent_name="a", objective="procurement answers", scope="s", target_audience="buyers", tone="t",
+                               must_answer_topics=["unit price"], functional_requirements=["The assistant must calculate total cost for a specified quantity."])
+    ground, _ = run_groundability(ctx, req)
+    calc_check = next(c for c in ground.checks if "calculate" in c.requirement)
+    assert calc_check.supported_by_tool == "calculator" and calc_check.status == "supported"
+
+
+def test_tool_kept_on_deterministic_requirement_match_even_if_verifier_says_no(env):
+    from app.generator.generator import select_tools
+    from app.schemas.groundability import GroundabilityReport, RequirementCheck
+    from app.schemas.requirements import RequirementsDocument
+
+    ctx = _ctx(env, "procurement_assistant", fn=lambda *a: {"required": False, "reason": "passages suffice"})
+    req = RequirementsDocument(brief="b", agent_name="a", objective="Answer procurement questions and work out order totals", scope="s",
+                               target_audience="buyers", tone="t", must_answer_topics=["order total calculation"])
+    ground = GroundabilityReport(checks=[RequirementCheck(requirement="order total calculation", status="supported", supported_by_tool="calculator")])
+    tools, decisions = select_tools(ctx, req, ground, [])
+    assert "calculator" in [t.name for t in tools]
+    assert "weather" not in [t.name for t in tools]
+
+
+def test_judge_accepts_correct_arithmetic_but_not_invented_numbers():
+    from app.evaluation.judge import unsupported_numbers
+
+    ev = "Row 29: part_no=DK-6004; unit_price_usd=145.00; stock_qty=25"
+    assert unsupported_numbers("3 units cost USD 435.00 (3 x 145).", ev, "Total cost for 3 units of DK-6004?") == set()
+    assert unsupported_numbers("3 units cost USD 450.", ev, "Total cost for 3 units of DK-6004?") == {"450"}
+    assert unsupported_numbers("Employees get 14 days.", "12 days of sick leave; 2 consecutive days", "How many sick days?") == {"14"}
+
+
+def test_gap_detection_covers_more_phrasings():
+    from app.runner.runtime import acknowledges_gap
+
+    assert acknowledges_gap("The policy does not impose a numerical limit on urgent requisitions.")
+    assert acknowledges_gap("The directory doesn't name a specific supplier for that.")
+    assert not acknowledges_gap("Urgent requisitions are approved by phone.")
+
+
+def test_eval_cases_are_written_by_the_judge_model(env):
+    from app.evaluation.generator import EvalGenerator
+    from app.schemas.requirements import RequirementsDocument
+
+    ctx = _ctx(env)
+    roles = []
+    real_chat = ctx.llm.chat
+
+    def spy(messages, **kw):
+        roles.append(kw.get("role"))
+        return real_chat(messages, **kw)
+
+    ctx.llm.chat = spy
+    gen = EvalGenerator(ctx, RequirementsDocument(brief="b", agent_name="a", objective="o", scope="s", target_audience="staff", tone="t"))
+    gen.gen_single("answerable", 1, "answerable_user", min_facts=1)
+    assert roles and set(roles) == {"judge"}
+
+
+def test_groundability_gives_each_document_several_passages(env):
+    from app.groundability.guard import _diverse_hits
+
+    ctx = _ctx(env, "procurement_assistant")
+    hits = _diverse_hits(ctx, "supplier details")
+    assert sum(h.chunk.doc_name == "supplier_directory.pdf" for h in hits) >= 2

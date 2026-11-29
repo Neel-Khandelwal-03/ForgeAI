@@ -49,25 +49,27 @@ def _is_behavioural(fr: str) -> bool:
     return any(k in low for k in _BEHAVIOUR_MARKERS)
 
 
-def _diverse_hits(ctx: FactoryContext, requirement: str, k: int = 4, extra: int = 3):
-    """Global top-k plus the best passage of each document missing from it. Without this, a column name
+def _diverse_hits(ctx: FactoryContext, requirement: str, k: int = 4, per_doc: int = 2, extra: int = 5):
+    """Global top-k plus the best passages of each document missing from it. Without this, a column name
     in a CSV (e.g. 'supplier_id') can crowd out the document that actually covers the topic."""
     hits = ctx.probe_search(requirement, k=k)
     seen = {h.chunk.doc_name for h in hits}
+    have = {h.chunk.chunk_id for h in hits}
     for doc in ctx.doc_names:
-        if doc in seen or extra <= 0:
+        if doc in seen:
             continue
-        more = ctx.probe_search(requirement, k=1, doc_filter={doc})
-        if more and more[0].score > 0:
-            hits.append(more[0])
-            extra -= 1
+        for h in ctx.probe_search(requirement, k=per_doc, doc_filter={doc}):
+            if extra > 0 and h.score > 0 and h.chunk.chunk_id not in have:
+                hits.append(h)
+                have.add(h.chunk.chunk_id)
+                extra -= 1
     return hits
 
 
 def check_requirement(ctx: FactoryContext, requirement: str, kind: str = "topic") -> RequirementCheck:
     hits = _diverse_hits(ctx, requirement)
     max_score = max((h.score for h in hits), default=0.0)
-    excerpts = "\n\n".join(f"[{i + 1}] ({h.chunk.doc_name}) {h.chunk.text[:900]}" for i, h in enumerate(hits)) or "(no matching text found)"
+    excerpts = "\n\n".join(f"[{i + 1}] ({h.chunk.doc_name}) {h.chunk.text[:800]}" for i, h in enumerate(hits)) or "(no matching text found)"
     system, user = pair("groundability", requirement=requirement, excerpts=excerpts)
     try:
         verdict = generate_structured(ctx.llm, system=system, user=user, schema=LLMGroundVerdict, stage="groundability", role="judge", max_tokens=400)
@@ -139,6 +141,23 @@ def run_groundability(ctx: FactoryContext, req: RequirementsDocument) -> tuple[G
     with ThreadPoolExecutor(max_workers=workers) as pool:
         checks = list(pool.map(lambda it: check_requirement(ctx, it[0], it[1]), items))
         checks += list(pool.map(lambda it: check_tool_requirement(ctx, it[0]), tool_items))
+    # Requirements that need a capability (arithmetic, live data, row lookup) are covered by a tool
+    # however they were phrased - as a topic, a functional requirement or a tool requirement.
+    csv_docs = {d.filename for d in ctx.docs if d.table is not None}
+    for c in checks:
+        if c.supported_by_tool:
+            continue
+        for tool in REGISTRY.values():
+            ok_pre, _ = tool.preconditions(ctx.doc_types)
+            if not ok_pre or not tool.capability_matches(c.requirement):
+                continue
+            if tool.name == "csv_lookup" and not any(e.doc_name in csv_docs for e in c.evidence):
+                continue
+            c.supported_by_tool = tool.name
+            if c.status != "supported":
+                c.status, c.action = "supported", "answer"
+                c.rationale += f" [Covered by the '{tool.name}' tool using values from the documents.]"
+            break
 
     report = GroundabilityReport(checks=checks)
     for c in checks:

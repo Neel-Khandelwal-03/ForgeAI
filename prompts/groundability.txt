@@ -11,7 +11,7 @@ Do not use outside knowledge. Reply with JSON only.
 === user ===
 REQUIREMENT: {{requirement}}
 
-EXCERPTS FROM THE DOCUMENTS (best matches found by search):
+EXCERPTS FROM THE DOCUMENTS (best matches found by search, from several documents - consider every excerpt):
 {{excerpts}}
 
 Return JSON: {"status": "supported|partially_supported|unsupported", "quote": "exact words from an excerpt, or empty", "rationale": "one sentence"}

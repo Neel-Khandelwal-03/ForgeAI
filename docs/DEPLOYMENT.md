@@ -17,9 +17,11 @@ name below differs, look for the equivalent setting.
 3. gpt-oss models are reasoning models: keep `LLM_REASONING_EFFORT=low` and
    `LLM_MIN_COMPLETION_TOKENS=1024` so hidden reasoning cannot truncate the JSON answer.
 4. Free-tier limits are per model (late 2026: ~30 requests and 8K tokens per minute, 200K tokens per
-   day). A full factory run makes a few hundred calls, so with `LLM_MAX_CONCURRENCY=1` it takes tens
-   of minutes, and two full demo runs can exceed one day's token quota - run them on separate days,
-   use the paid Developer tier, or run the demos locally with Ollama. The client retries 429s with
+   day). One evaluation round of ~24 cases costs the agent model ~55-60K tokens, so a run with the
+   initial evaluation plus 3 optimisation iterations (~230K on the agent model) does not fit in one
+   day's free quota: the factory then stops with an "incomplete evaluation" instead of mis-scoring.
+   For complete demo runs use the Developer tier (adding a card raises limits ~10x; a run costs cents),
+   or run the demos locally with Ollama. The client retries 429s with
    backoff and honours `Retry-After`; a run stopped by a quota can be resumed stage by stage.
 
 Any OpenAI-compatible endpoint works (OpenRouter, Together, Hugging Face router, vLLM): set

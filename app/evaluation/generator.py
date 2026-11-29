@@ -84,10 +84,11 @@ class EvalGenerator:
         self.audience = req.target_audience or "the users"
 
     # ---- helpers -------------------------------------------------------------------------
-    def _llm(self, section: str, schema, system_section: str = "system", role: str = "worker", **vars):
+    def _llm(self, section: str, schema, system_section: str = "system", role: str = "judge", **vars):
         merged = {"audience": self.audience, **vars}
         system = render("eval_generator", system_section, **merged)
         user = render("eval_generator", section, **merged)
+        # role defaults to "judge": tests are written by the judge model, not by the model under test
         return generate_structured(self.ctx.llm, system=system, user=user, schema=schema, stage="eval_generation", role=role, temperature=0.4, max_tokens=1500)
 
     def _pick_chunks(self, n: int, min_sentences: int = 1, category: str = "") -> list[Chunk]:

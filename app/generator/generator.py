@@ -151,9 +151,9 @@ def select_tools(ctx: FactoryContext, req: RequirementsDocument, ground: Grounda
         except ForgeError:
             v = ToolVerdict(required=needed_by_check or grounded_in_csv, reason="verifier unavailable; used deterministic signal")
         d["verifier"] = {"required": v.required, "topic": v.topic, "reason": v.reason}
-        keep = v.required or (needed_by_check and bool(req.tool_requirements))
+        keep = v.required or needed_by_check
         d["final"] = keep
-        d["reason"] = (v.reason if v.required else "Kept: the requester stated a matching tool requirement." if keep else f"Rejected by verifier: {v.reason}")
+        d["reason"] = (v.reason if v.required else "Kept: a requirement explicitly needs this capability (deterministic match)." if keep else f"Rejected by verifier: {v.reason}")
         if keep:
             topics = list(proposed.get(tool.name, {}).get("serves_topics") or ([v.topic] if v.topic else []))
             config = {"tables": sorted(csv_docs)} if tool.name == "csv_lookup" else {}

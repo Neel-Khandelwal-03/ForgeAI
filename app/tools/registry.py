@@ -43,6 +43,12 @@ class Tool(ABC):
     when_needed: str
     args_schema: dict
     relevance_keywords: tuple[str, ...] = ()
+    # Narrow pattern: a requirement matching it NEEDS this tool (stricter than relevance_keywords,
+    # which only veto). Used to map requirements to tools however they are phrased.
+    capability_pattern: str = ""
+
+    def capability_matches(self, requirement: str) -> bool:
+        return bool(self.capability_pattern) and bool(re.search(self.capability_pattern, normalize(requirement)))
 
     def preconditions(self, doc_types: list[str]) -> tuple[bool, str]:
         return True, ""
@@ -65,6 +71,7 @@ class Tool(ABC):
 class CSVLookupTool(Tool):
     name = "csv_lookup"
     description = "Look up rows in the agent's CSV tables by column filters and/or free-text search."
+    capability_pattern = r"\b(look ?ups?|catalog(ue)?|inventory|stock (level|quantit)|part (number|no)s?|price list|records? for)\b"
     when_needed = "The agent must answer questions about records in a CSV/tabular document (catalogue, inventory, price list, roster)."
     args_schema = {
         "file": "optional CSV file name; defaults to the only/first table",
@@ -173,6 +180,7 @@ def format_number(v: float) -> str:
 class CalculatorTool(Tool):
     name = "calculator"
     description = "Evaluate an arithmetic expression exactly (+ - * / % ** round min max abs sqrt)."
+    capability_pattern = r"\b(calculat\w*|comput\w*|work(ing)? out|totals? (cost|price|value|amount)s?|order totals?|cost for (a|the) (given|specified) quantit\w*|sum(s|ming)? up|multipl\w*|arithmetic|pro[- ]?rat\w*)\b"
     when_needed = "Answers require arithmetic on figures from the documents (totals, costs x quantity, pro-rata entitlements, percentages)."
     args_schema = {"expression": "arithmetic expression using numbers only, e.g. '4 * 120.5'"}
     relevance_keywords = ("total", "cost", "price", "calculat", "sum", "multipl", "percent", "%", "quantit", "pro-rata",
@@ -193,6 +201,7 @@ class CalculatorTool(Tool):
 class WeatherTool(Tool):
     name = "weather"
     description = "Current weather and short forecast for a named place or coordinates (Open-Meteo, keyless)."
+    capability_pattern = r"\b(weather|forecasts?|wind speed|sea state)\b"
     when_needed = "The agent must report live weather, forecasts or sea/wind conditions for locations."
     args_schema = {"location": "place name, e.g. 'Rotterdam'", "latitude": "optional", "longitude": "optional", "days": "forecast days 1-7"}
     relevance_keywords = ("weather", "forecast", "temperature", "wind speed", "windy", "gale", "rain", "storm", "precipitation", "climate", "sea state", "sea condition", "wave")
@@ -234,6 +243,7 @@ class WeatherTool(Tool):
 class DateTimeTool(Tool):
     name = "current_datetime"
     description = "Return the current date, time and weekday, optionally in an IANA time zone."
+    capability_pattern = r"\b(today'?s date|current (date|time)|days (until|left|remaining)|what day (is|it))\b"
     when_needed = "Answers depend on today's date or time (deadlines, 'how many days until', expiry, current day of week)."
     args_schema = {"timezone": "optional IANA zone, e.g. 'Asia/Kolkata' (default UTC)"}
     relevance_keywords = ("today", "date", "current time", "time zone", "timezone", "deadline", "days until", "days left",
