@@ -3,22 +3,22 @@
     {
       "requirement": "part catalogue lookup",
       "kind": "topic",
-      "status": "partially_supported",
+      "status": "supported",
       "llm_status": "supported",
       "evidence": [
         {
           "doc_name": "spares_catalogue.csv",
           "chunk_id": "spares_catalogue_csv#1",
-          "quote": "part_no: ME-1004; description: Cylinder liner O-ring kit; category: Main Engine; compatible_equipment: MAN B&W 6S50MC-C; supplier_id: S-01; oem: Yes; unit_price_usd: 315.50; stock_qty: 40; warehouse: Singapore; lead_time_days: 14; min_order_qty: 5",
+          "quote": "Table spares_catalogue.csv (columns: part_no, description, category, compatible_equipment, supplier_id, oem, unit_price_usd, stock_qty, warehouse, lead_time_days, min_order_qty)",
           "score": 0.4989,
           "quote_verified": true
         }
       ],
       "supported_by_tool": null,
       "max_retrieval_score": 0.499,
-      "rationale": "The excerpts provide detailed catalogue entries enabling part lookup. [Downgraded: key term(s) lookup do not occur in any document.]",
-      "action": "answer_with_caveat",
-      "downgraded": true
+      "rationale": "The excerpts provide a detailed parts catalogue with part numbers and attributes, enabling lookup of parts.",
+      "action": "answer",
+      "downgraded": false
     },
     {
       "requirement": "supplier details",
@@ -63,7 +63,7 @@
       ],
       "supported_by_tool": null,
       "max_retrieval_score": 0.817,
-      "rationale": "The excerpts list a 'unit_price_usd' column with specific price values, directly providing the unit price information.",
+      "rationale": "The excerpts list unit_price_usd values for parts, providing the required unit price information.",
       "action": "answer",
       "downgraded": false
     },
@@ -83,7 +83,7 @@
       ],
       "supported_by_tool": null,
       "max_retrieval_score": 0.864,
-      "rationale": "The CSV excerpt provides explicit stock quantity information for parts.",
+      "rationale": "The CSV excerpt provides the actual stock quantity for parts, directly answering the stock quantity requirement.",
       "action": "answer",
       "downgraded": false
     },
@@ -123,7 +123,7 @@
       ],
       "supported_by_tool": null,
       "max_retrieval_score": 0.655,
-      "rationale": "The excerpt explicitly lists the warehouse locations, fulfilling the requirement.",
+      "rationale": "The excerpt explicitly lists warehouse locations, fulfilling the requirement.",
       "action": "answer",
       "downgraded": false
     },
@@ -143,7 +143,7 @@
       ],
       "supported_by_tool": null,
       "max_retrieval_score": 0.575,
-      "rationale": "The excerpts provide approval thresholds and unit prices, allowing total calculation, but no explicit method or formula for computing order totals.",
+      "rationale": "Excerpts provide unit prices and approval thresholds, indicating total value matters, but do not give a concrete method for calculating an order total.",
       "action": "answer_with_caveat",
       "downgraded": false
     },
@@ -183,7 +183,7 @@
       ],
       "supported_by_tool": null,
       "max_retrieval_score": 0.92,
-      "rationale": "The excerpts define when OEM and non‑OEM parts may be used, providing the needed distinction.",
+      "rationale": "The excerpts define when OEM and non‑OEM parts may be used and show OEM flags in the parts catalogue.",
       "action": "answer",
       "downgraded": false
     },
@@ -208,27 +208,7 @@
       "downgraded": false
     },
     {
-      "requirement": "supplier performance review",
-      "kind": "topic",
-      "status": "supported",
-      "llm_status": "supported",
-      "evidence": [
-        {
-          "doc_name": "supplier_directory.pdf",
-          "chunk_id": "supplier_directory_pdf#7",
-          "quote": "Supplier performance is reviewed every 6 months on on-time delivery, quality rejections and documentation accuracy.",
-          "score": 0.9303,
-          "quote_verified": true
-        }
-      ],
-      "supported_by_tool": null,
-      "max_retrieval_score": 0.93,
-      "rationale": "The excerpt provides the needed details about how and when supplier performance is reviewed.",
-      "action": "answer",
-      "downgraded": false
-    },
-    {
-      "requirement": "The assistant must identify the supplier from the supplier directory and provide payment and delivery terms.",
+      "requirement": "The assistant must identify the supplier from the directory and provide payment and delivery terms.",
       "kind": "functional",
       "status": "supported",
       "llm_status": "supported",
@@ -237,38 +217,45 @@
           "doc_name": "supplier_directory.pdf",
           "chunk_id": "supplier_directory_pdf#2",
           "quote": "Payment terms: Net 30 days. Delivery terms: FCA Rotterdam.",
-          "score": 0.449,
+          "score": 0.4449,
           "quote_verified": true
         }
       ],
       "supported_by_tool": null,
-      "max_retrieval_score": 0.449,
-      "rationale": "The excerpt provides both the supplier identification and its payment and delivery terms.",
+      "max_retrieval_score": 0.445,
+      "rationale": "The excerpt lists both payment and delivery terms for a supplier, enabling the assistant to identify and provide them.",
       "action": "answer",
       "downgraded": false
     },
     {
-      "requirement": "The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery.",
+      "requirement": "The assistant must calculate total cost for a specified quantity, respecting minimum order quantity.",
       "kind": "functional",
-      "status": "partially_supported",
-      "llm_status": "partially_supported",
+      "status": "unsupported",
+      "llm_status": "supported",
       "evidence": [
         {
           "doc_name": "procurement_policy.pdf",
-          "chunk_id": "procurement_policy_pdf#4",
-          "quote": "Urgent delivery surcharges must be shown separately on the purchase order.",
-          "score": 0.4277,
-          "quote_verified": true
+          "chunk_id": "procurement_policy_pdf#7",
+          "quote": "8. Stock and reorder levels\nEach vessel keeps an on-board minimum stock for critical spares as defined in its spares list. When\nwarehouse stock of a catalogue i",
+          "score": 0.4087,
+          "quote_verified": false
+        },
+        {
+          "doc_name": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy_pdf#1",
+          "quote": "2. Approval limits\nPurchase orders are approved according to their total value in US dollars:\n• Up to USD 5,000: Technical Superintendent.\n• USD 5,001 to USD 25",
+          "score": 0.3888,
+          "quote_verified": false
         }
       ],
       "supported_by_tool": null,
-      "max_retrieval_score": 0.428,
-      "rationale": "The excerpts mention urgent delivery surcharges but do not provide details on unit price or quantity calculations needed for total order totals.",
-      "action": "answer_with_caveat",
-      "downgraded": false
+      "max_retrieval_score": 0.409,
+      "rationale": "The catalogue provides unit price and minimum order quantity, enabling cost calculation while respecting MOQ. [Downgraded: no verifiable quote and only 33% of the topic's terms occur in the best passages.]",
+      "action": "refuse",
+      "downgraded": true
     },
     {
-      "requirement": "The assistant must explain approval limits based on total order value.",
+      "requirement": "The assistant must explain approval limits based on total value.",
       "kind": "functional",
       "status": "supported",
       "llm_status": "supported",
@@ -276,39 +263,40 @@
         {
           "doc_name": "procurement_policy.pdf",
           "chunk_id": "procurement_policy_pdf#1",
-          "quote": "Purchase orders are approved according to their total value in US dollars: • Up to USD 5,000: Technical Superintendent. • USD 5,001 to USD 25,000: Technical Manager. • USD 25,001 to USD 50,000: Fleet Director…",
-          "score": 0.604,
+          "quote": "Purchase orders are approved according to their total value in US dollars: • Up to USD 5,000: Technical Superintendent. • USD 5,001 to USD 25,000: Technical Manager. • USD 25,001 to USD 50,000: Fleet Director, with at least two competitive quotations. • Above USD 50,000: Fleet Director and Chief Fin",
+          "score": 0.5918,
           "quote_verified": true
         }
       ],
       "supported_by_tool": null,
-      "max_retrieval_score": 0.604,
-      "rationale": "The excerpt lists the approval limits for each order value range, directly fulfilling the requirement.",
+      "max_retrieval_score": 0.592,
+      "rationale": "The excerpt directly lists the approval limits by total value, enabling explanation of the limits.",
       "action": "answer",
       "downgraded": false
     },
     {
-      "requirement": "The assistant must outline urgent requisition procedures and associated costs.",
+      "requirement": "The assistant must outline urgent requisition procedures and associated surcharges.",
       "kind": "functional",
-      "status": "partially_supported",
-      "llm_status": "partially_supported",
+      "status": "supported",
+      "llm_status": "supported",
       "evidence": [
         {
           "doc_name": "procurement_policy.pdf",
           "chunk_id": "procurement_policy_pdf#4",
           "quote": "Urgent requisitions may be approved by phone or email ... and the written approval must be completed within 2 working days. Urgent delivery surcharges must be shown separately on the purchase order.",
-          "score": 0.4834,
+          "score": 0.5441,
           "quote_verified": true
         }
       ],
       "supported_by_tool": null,
-      "max_retrieval_score": 0.483,
-      "rationale": "The excerpt describes the urgent requisition approval steps and mentions surcharges, but does not provide detailed cost amounts.",
-      "action": "answer_with_caveat",
+      "max_retrieval_score": 0.544,
+      "rationale": "The excerpt details how urgent requisitions are approved and notes that surcharges must be listed, fulfilling the requirement.",
+      "action": "answer",
       "downgraded": false
     }
   ],
   "supported": [
+    "part catalogue lookup",
     "unit price",
     "stock quantity",
     "lead time",
@@ -316,27 +304,23 @@
     "approval limits",
     "OEM vs non‑OEM parts",
     "urgent requisition rules",
-    "supplier performance review",
-    "The assistant must identify the supplier from the supplier directory and provide payment and delivery terms.",
-    "The assistant must explain approval limits based on total order value."
+    "The assistant must identify the supplier from the directory and provide payment and delivery terms.",
+    "The assistant must explain approval limits based on total value.",
+    "The assistant must outline urgent requisition procedures and associated surcharges."
   ],
   "partially_supported": [
-    "part catalogue lookup",
-    "order total calculation",
-    "The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery.",
-    "The assistant must outline urgent requisition procedures and associated costs."
+    "order total calculation"
   ],
   "unsupported": [
-    "supplier details"
+    "supplier details",
+    "The assistant must calculate total cost for a specified quantity, respecting minimum order quantity."
   ],
   "warnings": [
-    "PARTIAL: 'part catalogue lookup' - answers will be limited to what the documents state.",
-    "Model verdict for 'part catalogue lookup' was overridden by a deterministic check.",
     "UNSUPPORTED: 'supplier details' - the agent will refuse this instead of guessing. The excerpts only list supplier IDs without any detailed supplier information such as names or contacts.",
     "PARTIAL: 'order total calculation' - answers will be limited to what the documents state.",
-    "PARTIAL: 'The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery.' - answers will be limited to what the documents state.",
-    "PARTIAL: 'The assistant must outline urgent requisition procedures and associated costs.' - answers will be limited to what the documents state."
+    "UNSUPPORTED: 'The assistant must calculate total cost for a specified quantity, respecting minimum order quantity.' - the agent will refuse this instead of guessing. The catalogue provides unit price and minimum order quantity, enabling cost calculation while respecting MOQ. [Downgraded: no verifiable quote and only 33% of the topic's terms occur in the best passages.]",
+    "Model verdict for 'The assistant must calculate total cost for a specified quantity, respecting minimum order quantity.' was overridden by a deterministic check."
   ],
   "blocking": false,
-  "coverage": 0.8
+  "coverage": 0.821
 }

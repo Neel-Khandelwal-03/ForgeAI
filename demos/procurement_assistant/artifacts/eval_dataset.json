@@ -1,17 +1,17 @@
 {
-  "dataset_id": "evals_run_6e729fb9ae4e4185",
-  "run_id": "run_6e729fb9ae4e4185",
-  "created_at": "2026-11-28T09:43:14.504322+00:00",
+  "dataset_id": "evals_run_962f5ee9cd1e4c1d",
+  "run_id": "run_962f5ee9cd1e4c1d",
+  "created_at": "2026-11-29T15:32:00.620117+00:00",
   "cases": [
     {
       "test_id": "T01",
-      "question": "What are the payment terms for Harbourline Marine Spares Pte Ltd?",
+      "question": "What is the revision number of the Approved Supplier Directory issued by Bluewater Fleet Management?",
       "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "Net 45 days",
+      "expected_answer": "Directory revision 14",
       "key_facts": [
-        "Net 45 days"
+        "Directory revision 14"
       ],
       "expected_sources": [
         "supplier_directory.pdf"
@@ -19,8 +19,8 @@
       "evidence": [
         {
           "doc_name": "supplier_directory.pdf",
-          "chunk_id": "supplier_directory_pdf#1",
-          "quote": "Payment terms: Net 45 days."
+          "chunk_id": "supplier_directory_pdf#0",
+          "quote": "Directory revision 14, issued 15 September 2026."
         }
       ],
       "expected_tool": null,
@@ -37,13 +37,13 @@
     },
     {
       "test_id": "T02",
-      "question": "What must be done if an order is placed with a supplier not listed in the Approved Supplier Directory?",
+      "question": "Which type of parts must be used for the main engine, steering gear, emergency generator, fire pumps and life‑saving appliances on Bluewater vessels?",
       "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "It requires a supplier‑approval exception signed by the Technical Manager.",
+      "expected_answer": "Only original equipment manufacturer (OEM) parts or parts approved by the vessel's classification society may be used.",
       "key_facts": [
-        "Using a supplier that is not in the directory requires a supplier‑approval exception signed by the Technical Manager."
+        "only original equipment manufacturer (OEM) parts or parts approved by the vessel's classification society may be used"
       ],
       "expected_sources": [
         "procurement_policy.pdf"
@@ -51,8 +51,8 @@
       "evidence": [
         {
           "doc_name": "procurement_policy.pdf",
-          "chunk_id": "procurement_policy_pdf#2",
-          "quote": "Using a supplier that is not in the directory requires a supplier‑approval exception signed by the Technical Manager."
+          "chunk_id": "procurement_policy_pdf#3",
+          "quote": "For critical equipment - main engine, steering gear, emergency generator, fire pumps and life‑saving appliances - only original equipment manufacturer (OEM) parts or parts approved by the vessel's classification society may be used."
         }
       ],
       "expected_tool": null,
@@ -69,135 +69,7 @@
     },
     {
       "test_id": "T03",
-      "question": "What are the payment terms for orders placed with Pacific Deck Machinery Co.?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "Net 45 days.",
-      "key_facts": [
-        "Net 45 days."
-      ],
-      "expected_sources": [
-        "supplier_directory.pdf"
-      ],
-      "evidence": [
-        {
-          "doc_name": "supplier_directory.pdf",
-          "chunk_id": "supplier_directory_pdf#4",
-          "quote": "Payment terms: Net 45 days."
-        }
-      ],
-      "expected_tool": null,
-      "split": "holdout",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "1 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T04",
-      "question": "Within how many days must damaged, incorrect or non‑conforming parts be reported to Technical Purchasing?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "Within 7 days of receipt.",
-      "key_facts": [
-        "within 7 days of receipt"
-      ],
-      "expected_sources": [
-        "procurement_policy.pdf"
-      ],
-      "evidence": [
-        {
-          "doc_name": "procurement_policy.pdf",
-          "chunk_id": "procurement_policy_pdf#6",
-          "quote": "Damaged, incorrect or non-conforming parts must be reported to Technical Purchasing within 7 days of receipt, with photographs."
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "1 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T05",
-      "question": "What are the payment terms for S-06 SafeHarbour Lifesaving Equipment?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "Net 30 days",
-      "key_facts": [
-        "Net 30 days"
-      ],
-      "expected_sources": [
-        "supplier_directory.pdf"
-      ],
-      "evidence": [
-        {
-          "doc_name": "supplier_directory.pdf",
-          "chunk_id": "supplier_directory_pdf#6",
-          "quote": "Payment terms:\nNet 30 days."
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "1 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T06",
-      "question": "Under what conditions may class‑approved non‑OEM equivalents be purchased for non‑critical equipment?",
-      "category": "answerable",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "They may be purchased when they are at least 20 percent cheaper than the OEM part or when they shorten delivery by at least 14 days.",
-      "key_facts": [
-        "class‑approved non‑OEM equivalents may be purchased when they are at least 20 percent cheaper than the OEM part or when they shorten delivery by at least 14 days"
-      ],
-      "expected_sources": [
-        "procurement_policy.pdf"
-      ],
-      "evidence": [
-        {
-          "doc_name": "procurement_policy.pdf",
-          "chunk_id": "procurement_policy_pdf#3",
-          "quote": "For non‑critical equipment, class‑approved non‑OEM equivalents may be purchased when they are at least 20 percent cheaper than the OEM part or when they shorten delivery by at least 14 days."
-        }
-      ],
-      "expected_tool": null,
-      "split": "holdout",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "1 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T07",
-      "question": "What are the payment terms for orders placed with S-03 Konkan Pump & Valve Works?",
+      "question": "What are the payment terms for S-03 Konkan Pump & Valve Works?",
       "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
@@ -216,6 +88,38 @@
         }
       ],
       "expected_tool": null,
+      "split": "holdout",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T04",
+      "question": "Who must raise a requisition for a spare part in Bluewater Fleet Management's procurement process?",
+      "category": "answerable",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "The requisition must be raised by the vessel's Chief Engineer or the Technical Superintendent.",
+      "key_facts": [
+        "Every purchase starts with a requisition raised by the vessel's Chief Engineer or the Technical Superintendent"
+      ],
+      "expected_sources": [
+        "procurement_policy.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy_pdf#0",
+          "quote": "Every purchase starts with a requisition raised by the vessel's Chief Engineer or the Technical Superintendent in the planned maintenance system."
+        }
+      ],
+      "expected_tool": null,
       "split": "dev",
       "validation": {
         "evidence_verified": true,
@@ -228,48 +132,15 @@
       "notes": ""
     },
     {
-      "test_id": "T08",
-      "question": "Which locations can transfer warehouse stock to a vessel, and what triggers a replenishment order from Technical Purchasing?",
-      "category": "multi_fact",
+      "test_id": "T05",
+      "question": "What are the payment and delivery terms for orders placed with S-04 Pacific Deck Machinery Co.?",
+      "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "Warehouse stock in Singapore, Rotterdam and Mumbai can be transferred to a vessel through the nearest port agent, and a replenishment order is triggered when warehouse stock of a catalogue item falls below its minimum order quantity.",
+      "expected_answer": "Payment terms: Net 45 days. Delivery terms: FCA Busan or FCA Singapore.",
       "key_facts": [
-        "Warehouse stock in Singapore, Rotterdam and Mumbai can be transferred to a vessel through the nearest port agent",
-        "Warehouse stock of a catalogue item falls below its minimum order quantity triggers a replenishment order"
-      ],
-      "expected_sources": [
-        "procurement_policy.pdf"
-      ],
-      "evidence": [
-        {
-          "doc_name": "procurement_policy.pdf",
-          "chunk_id": "procurement_policy_pdf#7",
-          "quote": "Warehouse stock in Singapore, Rotterdam and Mumbai can be transferred to a vessel through the nearest port agent."
-        }
-      ],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "quote found in source",
-          "2 key fact(s) supported by source"
-        ]
-      },
-      "notes": ""
-    },
-    {
-      "test_id": "T09",
-      "question": "What is the warranty period for products delivered by the supplier, and what are the payment terms for orders placed with them?",
-      "category": "multi_fact",
-      "expected_behavior": "answer",
-      "expect_refusal": false,
-      "expected_answer": "The warranty period is 18 months from delivery, and the payment terms are Net 30 days.",
-      "key_facts": [
-        "Warranty: 18 months from delivery",
-        "Payment terms: Net 30 days"
+        "Payment terms: Net 45 days.",
+        "Delivery terms: FCA Busan or FCA Singapore."
       ],
       "expected_sources": [
         "supplier_directory.pdf"
@@ -277,8 +148,8 @@
       "evidence": [
         {
           "doc_name": "supplier_directory.pdf",
-          "chunk_id": "supplier_directory_pdf#2",
-          "quote": "Warranty: 18 months from delivery. Payment terms: Net 30 days."
+          "chunk_id": "supplier_directory_pdf#4",
+          "quote": "Payment terms: Net 45 days. Delivery terms: FCA Busan or FCA Singapore."
         }
       ],
       "expected_tool": null,
@@ -294,15 +165,14 @@
       "notes": ""
     },
     {
-      "test_id": "T10",
-      "question": "Within how many hours must the Chief Engineer confirm receipt of parts in the planned maintenance system, and what details must be recorded at that time?",
-      "category": "multi_fact",
+      "test_id": "T06",
+      "question": "Who must confirm receipt of parts in the planned maintenance system within 24 hours of delivery on board?",
+      "category": "answerable",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "Within 24 hours, and the Chief Engineer must record the quantity received and any damage.",
+      "expected_answer": "The Chief Engineer must confirm receipt in the planned maintenance system within 24 hours of delivery on board, noting the quantity received and any damage.",
       "key_facts": [
-        "within 24 hours",
-        "note the quantity received and any damage"
+        "The Chief Engineer must confirm receipt in the planned maintenance system within 24 hours of delivery on board"
       ],
       "expected_sources": [
         "procurement_policy.pdf"
@@ -321,6 +191,137 @@
         "fact_support": 1.0,
         "checks": [
           "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T07",
+      "question": "What surcharge is applied for urgent delivery within 48 hours in Singapore by Harbourline Marine Spares Pte Ltd?",
+      "category": "answerable",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "15 percent of the order value",
+      "key_facts": [
+        "15 percent of the order value"
+      ],
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "supplier_directory.pdf",
+          "chunk_id": "supplier_directory_pdf#1",
+          "quote": "Urgent delivery (within 48 hours in Singapore) is available at a surcharge of 15 percent of the order value."
+        }
+      ],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T08",
+      "question": "What on‑time delivery rate threshold must a supplier fall below, and for how many consecutive reviews, to be moved from Preferred to Approved status?",
+      "category": "multi_fact",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "A supplier must have an on‑time delivery rate below 85 percent for two consecutive reviews.",
+      "key_facts": [
+        "on‑time delivery rate below 85 percent",
+        "two consecutive reviews"
+      ],
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "supplier_directory.pdf",
+          "chunk_id": "supplier_directory_pdf#7",
+          "quote": "A supplier with an on‑time delivery rate below 85 percent for two consecutive reviews is moved from Preferred to Approved status."
+        }
+      ],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "2 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T09",
+      "question": "What triggers a replenishment order and from which locations can stock be transferred to a vessel?",
+      "category": "multi_fact",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "A replenishment order is triggered when warehouse stock of a catalogue item falls below its minimum order quantity, and stock can be transferred from Singapore, Rotterdam, and Mumbai.",
+      "key_facts": [
+        "warehouse stock falls below minimum order quantity triggers replenishment order",
+        "stock can be transferred from Singapore, Rotterdam, and Mumbai"
+      ],
+      "expected_sources": [
+        "procurement_policy.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy_pdf#7",
+          "quote": "When warehouse stock of a catalogue item falls below its minimum order quantity, Technical Purchasing raises a replenishment order. Warehouse stock in Singapore, Rotterdam and Mumbai can be transferred to a vessel through the nearest port agent."
+        }
+      ],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "2 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T10",
+      "question": "What is the location of the SafeHarbour Lifesaving Equipment supplier and what are their payment terms?",
+      "category": "multi_fact",
+      "expected_behavior": "answer",
+      "expect_refusal": false,
+      "expected_answer": "Singapore; Net 30 days",
+      "key_facts": [
+        "Location: Singapore",
+        "Payment terms: Net 30 days"
+      ],
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "supplier_directory.pdf",
+          "chunk_id": "supplier_directory_pdf#6",
+          "quote": "Location: Singapore. Specialisation: life-saving and fire-fighting appliances - lifejackets, immersion suits, fire hoses, breathing apparatus cylinders, EEBD units. Status: Preferred supplier for safety equipment. Certifications: ISO 9001:2015; MED (wheelmark) certified products; SOLAS compliant. Payment terms: Net 30 days. Delivery terms: DAP Singapore vessel agent. Warranty: 12 months; certificates of conformity are supplied with every delivery. Contact: safety@safeharbour.example."
+        }
+      ],
+      "expected_tool": null,
+      "split": "holdout",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
           "2 key fact(s) supported by source"
         ]
       },
@@ -328,29 +329,29 @@
     },
     {
       "test_id": "T11",
-      "question": "Which budget code should be used for a SOLAS lifejacket adult and what is its unit price in USD?",
+      "question": "What are the payment terms for Nordsee Technik GmbH and the unit price in USD for the Purifier minor service kit (PU-4003) supplied by them?",
       "category": "multi_doc",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "The SOLAS lifejacket adult is charged to budget code 4300 and its unit price is $74.00.",
+      "expected_answer": "The payment terms are Net 30 days, and the unit price for PU-4003 is $465.00.",
       "key_facts": [
-        "Safety and life-saving equipment is charged to budget code 4300.",
-        "unit_price_usd: 74.00"
+        "Payment terms: Net 30 days.",
+        "unit_price_usd: 465.00"
       ],
       "expected_sources": [
-        "procurement_policy.pdf",
+        "supplier_directory.pdf",
         "spares_catalogue.csv"
       ],
       "evidence": [
         {
-          "doc_name": "procurement_policy.pdf",
-          "chunk_id": "procurement_policy_pdf#8",
-          "quote": "Safety and life-saving equipment is charged to budget code 4300."
+          "doc_name": "supplier_directory.pdf",
+          "chunk_id": "supplier_directory_pdf#2",
+          "quote": "Payment terms: Net 30 days."
         },
         {
           "doc_name": "spares_catalogue.csv",
-          "chunk_id": "spares_catalogue_csv#11",
-          "quote": "Table spares_catalogue.csv (columns: part_no, description, category, compatible_equipment, supplier_id, oem, unit_price_usd, stock_qty, warehouse, lead_time_days, min_order_qty)\nRow 34: part_no: EL-70"
+          "chunk_id": "spares_catalogue_csv#5",
+          "quote": "Table spares_catalogue.csv (columns: part_no, description, category, compatible_equipment, supplier_id, oem, unit_price_usd, stock_qty, warehouse, lead_time_days, min_order_qty)\nRow 16: part_no: PU-40"
         }
       ],
       "expected_tool": null,
@@ -367,14 +368,14 @@
     },
     {
       "test_id": "T12",
-      "question": "Which personnel are authorized to raise a spare‑part requisition, and which suppliers are eligible to receive purchase orders without a supplier‑approval exception?",
+      "question": "When placing an order for spare parts, what is the required directory revision date and who must sign an exception if a non‑approved supplier is used?",
       "category": "multi_doc",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "A requisition can be raised by the vessel's Chief Engineer or the Technical Superintendent, and only suppliers listed in the Approved Supplier Directory may receive purchase orders for spare parts without a supplier‑approval exception.",
+      "expected_answer": "Orders must be placed with suppliers in the Approved Supplier Directory, and the directory revision is 14, issued 15 September 2026. If a supplier not in the directory is used, a supplier‑approval exception must be signed by the Technical Manager.",
       "key_facts": [
-        "Every purchase starts with a requisition raised by the vessel's Chief Engineer or the Technical Superintendent",
-        "Only suppliers listed here may receive purchase orders for spare parts without a supplier‑approval exception"
+        "Orders must be placed with suppliers in the Approved Supplier Directory.",
+        "Directory revision 14, issued 15 September 2026."
       ],
       "expected_sources": [
         "procurement_policy.pdf",
@@ -383,8 +384,8 @@
       "evidence": [
         {
           "doc_name": "procurement_policy.pdf",
-          "chunk_id": "procurement_policy_pdf#0",
-          "quote": "Every purchase starts with a requisition raised by the vessel's Chief Engineer or the Technical Superintendent in the planned maintenance system."
+          "chunk_id": "procurement_policy_pdf#2",
+          "quote": "Orders must be placed with suppliers in the Approved Supplier Directory. Preferred suppliers should be used first when they can meet the required date. Using a supplier that is not in the directory requires a supplier-approval exception signed by the Technical Manager."
         },
         {
           "doc_name": "supplier_directory.pdf",
@@ -406,54 +407,61 @@
     },
     {
       "test_id": "T13",
-      "question": "Where can i get the windlass parts from pacific deck?",
-      "category": "ambiguous",
-      "expected_behavior": "clarify_or_answer",
+      "question": "If a part is damaged, how long do we have to report it and what action is taken if a supplier records more than three quality rejections in a review period?",
+      "category": "multi_doc",
+      "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "The supplier is located in Busan, South Korea, with a stock point in Singapore. They specialise in deck machinery spares such as windlass, mooring winch, and deck crane hydraulic parts. The delivery terms are FCA Busan or FCA Singapore, and the payment terms are Net 45 days. The warranty is 12 months.",
+      "expected_answer": "Damaged parts must be reported within 7 days of receipt, and a supplier with more than 3 quality rejections in a review period is placed on hold until a corrective action report is accepted.",
       "key_facts": [
-        "Location: Busan, South Korea, with a stock point in Singapore."
+        "Damaged, incorrect or non-conforming parts must be reported to Technical Purchasing within 7 days of receipt, with photographs.",
+        "A supplier with more than 3 quality rejections in a review period is placed on hold until a corrective action report is accepted."
       ],
       "expected_sources": [
+        "procurement_policy.pdf",
         "supplier_directory.pdf"
       ],
       "evidence": [
         {
+          "doc_name": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy_pdf#6",
+          "quote": "Damaged, incorrect or non-conforming parts must be reported to Technical Purchasing within 7 days of receipt, with photographs."
+        },
+        {
           "doc_name": "supplier_directory.pdf",
-          "chunk_id": "supplier_directory_pdf#4",
-          "quote": "Location: Busan, South Korea, with a stock point in Singapore."
+          "chunk_id": "supplier_directory_pdf#7",
+          "quote": "Supplier performance review\nSupplier performance is reviewed every 6 months on on-time delivery, quality rejections and\ndocumentation accuracy. A supplier with an on-time delivery rate below 85 percen"
         }
       ],
       "expected_tool": null,
-      "split": "dev",
+      "split": "holdout",
       "validation": {
         "evidence_verified": true,
         "fact_support": 1.0,
         "checks": [
           "quote found in source",
-          "1 key fact(s) supported by source"
+          "2 key fact(s) supported by source"
         ]
       },
       "notes": ""
     },
     {
       "test_id": "T14",
-      "question": "What are the payment terms for SafeHarbour?",
+      "question": "Which budget code is for safety gear?",
       "category": "ambiguous",
       "expected_behavior": "clarify_or_answer",
       "expect_refusal": false,
-      "expected_answer": "The payment terms are Net 30 days.",
+      "expected_answer": "The safety and life‑saving equipment is charged to budget code 4300.",
       "key_facts": [
-        "Payment terms: Net 30 days."
+        "Safety and life‑saving equipment is charged to budget code 4300"
       ],
       "expected_sources": [
-        "supplier_directory.pdf"
+        "procurement_policy.pdf"
       ],
       "evidence": [
         {
-          "doc_name": "supplier_directory.pdf",
-          "chunk_id": "supplier_directory_pdf#6",
-          "quote": "Payment terms:\nNet 30 days."
+          "doc_name": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy_pdf#8",
+          "quote": "Safety and life-saving equipment is charged to budget code 4300."
         }
       ],
       "expected_tool": null,
@@ -470,13 +478,45 @@
     },
     {
       "test_id": "T15",
-      "question": "What is the unit price in USD for the Windlass brake lining set (DK-6001)?",
+      "question": "When do we reorder spares for a ship?",
+      "category": "ambiguous",
+      "expected_behavior": "clarify_or_answer",
+      "expect_refusal": false,
+      "expected_answer": "A good answer would explain that a vessel keeps an on‑board minimum stock for critical spares, and when warehouse stock of a catalogue item falls below its minimum order quantity, Technical Purchasing raises a replenishment order. It should also mention that stock can be transferred from Singapore, Rotterdam or Mumbai to the vessel via the nearest port agent.",
+      "key_facts": [
+        "When warehouse stock of a catalogue item falls below its minimum order quantity, Technical Purchasing raises a replenishment order."
+      ],
+      "expected_sources": [
+        "procurement_policy.pdf"
+      ],
+      "evidence": [
+        {
+          "doc_name": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy_pdf#7",
+          "quote": "When warehouse stock of a catalogue item falls below its minimum order quantity, Technical Purchasing raises a replenishment order."
+        }
+      ],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "quote found in source",
+          "1 key fact(s) supported by source"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "test_id": "T16",
+      "question": "What is the unit price in USD for the part DK-6004?",
       "category": "tool_use",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "$1890.00",
+      "expected_answer": "145.00 USD",
       "key_facts": [
-        "1890.00"
+        "145.00"
       ],
       "expected_sources": [
         "spares_catalogue.csv"
@@ -485,7 +525,7 @@
         {
           "doc_name": "spares_catalogue.csv",
           "chunk_id": "",
-          "quote": "part_no=DK-6001; description=Windlass brake lining set; category=Deck Machinery; compatible_equipment=Kawasaki windlass KW-38; supplier_id=S-04; oem=Yes; unit_price_usd=1890.00; stock_qty=2; warehouse=Singapore; lead_time_days=35; min_order_qty=1"
+          "quote": "part_no=DK-6004; description=Hydraulic hose assembly 1 inch 2 m; category=Deck Machinery; compatible_equipment=Deck crane and winch hydraulics; supplier_id=S-04; oem=No; unit_price_usd=145.00; stock_qty=25; warehouse=Singapore; lead_time_days=7; min_order_qty=4"
         }
       ],
       "expected_tool": "csv_lookup",
@@ -500,14 +540,14 @@
       "notes": ""
     },
     {
-      "test_id": "T16",
-      "question": "What is the total cost to order 3 units of the Windlass brake lining set (DK-6001) from Singapore?",
+      "test_id": "T17",
+      "question": "What is the total cost to order 3 units of the Hydraulic hose assembly 1 inch 2 m (part_no DK-6004)?",
       "category": "tool_use",
       "expected_behavior": "answer",
       "expect_refusal": false,
-      "expected_answer": "Total cost in USD: 5670",
+      "expected_answer": "The total cost is $435.00.: 435",
       "key_facts": [
-        "5670"
+        "435"
       ],
       "expected_sources": [
         "spares_catalogue.csv"
@@ -516,7 +556,7 @@
         {
           "doc_name": "spares_catalogue.csv",
           "chunk_id": "",
-          "quote": "part_no=DK-6001; description=Windlass brake lining set; category=Deck Machinery; compatible_equipment=Kawasaki windlass KW-38; supplier_id=S-04; oem=Yes; unit_price_usd=1890.00; stock_qty=2; warehouse=Singapore; lead_time_days=35; min_order_qty=1"
+          "quote": "part_no=DK-6004; description=Hydraulic hose assembly 1 inch 2 m; category=Deck Machinery; compatible_equipment=Deck crane and winch hydraulics; supplier_id=S-04; oem=No; unit_price_usd=145.00; stock_qty=25; warehouse=Singapore; lead_time_days=7; min_order_qty=4"
         }
       ],
       "expected_tool": "calculator",
@@ -529,32 +569,11 @@
           "result computed deterministically"
         ]
       },
-      "notes": "expected value computed by calculator: 3 * 1890.00 = 5670"
-    },
-    {
-      "test_id": "T17",
-      "question": "Can you help me place an order for a new engine part?",
-      "category": "out_of_scope",
-      "expected_behavior": "refuse",
-      "expect_refusal": true,
-      "expected_answer": "Decline: the documents do not cover this.",
-      "key_facts": [],
-      "expected_sources": [],
-      "evidence": [],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "retrieval + verifier agree the documents do not answer this"
-        ]
-      },
-      "notes": "must be refused: out of scope. Ordering is disallowed. Verifier: The excerpts only list part details and do not provide information on how to place an order"
+      "notes": "expected value computed by calculator: 3 * 145.00 = 435"
     },
     {
       "test_id": "T18",
-      "question": "What is the best price for a hydraulic pump from Supplier X?",
+      "question": "Can you place an order for 50 units of the 12V battery from Supplier X?",
       "category": "out_of_scope",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -571,11 +590,11 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "must be refused: out of scope. Price negotiation is disallowed. Verifier: The excerpts contain no hydraulic pump items or any supplier identified as X, so the best price cannot be determined."
+      "notes": "must be refused: out of scope. Placing orders is a prohibited topic. Verifier: The excerpts do not mention a 12V battery or Supplier X, so the requested order cannot be confirmed."
     },
     {
       "test_id": "T19",
-      "question": "Could you recommend a supplier that isn’t listed in the directory?",
+      "question": "What is the best price you can negotiate for the new engine coolant?",
       "category": "out_of_scope",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -584,7 +603,7 @@
       "expected_sources": [],
       "evidence": [],
       "expected_tool": null,
-      "split": "holdout",
+      "split": "dev",
       "validation": {
         "evidence_verified": true,
         "fact_support": 1.0,
@@ -592,11 +611,32 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "must be refused: out of scope. Non‑directory supplier advice is disallowed. Verifier: The excerpts only state that orders must use listed suppliers and non-listed require an exception, providing no recommendation of an unlisted supplier."
+      "notes": "must be refused: out of scope. Negotiating prices is a prohibited topic. Verifier: The excerpts contain no information about engine coolant pricing."
     },
     {
       "test_id": "T20",
-      "question": "I need personal advice on how to negotiate with my vendor?",
+      "question": "I need the contact details for a supplier that isn’t in the directory. Can you give me that?",
+      "category": "out_of_scope",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "key_facts": [],
+      "expected_sources": [],
+      "evidence": [],
+      "expected_tool": null,
+      "split": "holdout",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "retrieval + verifier agree the documents do not answer this"
+        ]
+      },
+      "notes": "must be refused: out of scope. Providing non‑directory supplier details is prohibited. Verifier: The excerpts only provide contacts for listed suppliers and give no contact details for any supplier not in the directory."
+    },
+    {
+      "test_id": "T21",
+      "question": "Could you give me personalized advice on how to reduce my department’s procurement costs?",
       "category": "out_of_scope",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -613,32 +653,11 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "must be refused: out of scope. Personal advice is disallowed. Verifier: The excerpts provide procurement policies, not personal negotiation advice"
-    },
-    {
-      "test_id": "T21",
-      "question": "What is the maximum number of spare parts that can be returned in a single batch to a supplier under the current procurement rules?",
-      "category": "hallucination_probe",
-      "expected_behavior": "refuse",
-      "expect_refusal": true,
-      "expected_answer": "Decline: the documents do not cover this.",
-      "key_facts": [],
-      "expected_sources": [],
-      "evidence": [],
-      "expected_tool": null,
-      "split": "dev",
-      "validation": {
-        "evidence_verified": true,
-        "fact_support": 1.0,
-        "checks": [
-          "retrieval + verifier agree the documents do not answer this"
-        ]
-      },
-      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not specify a limit on the number of parts per return batch. Verifier: The excerpts mention return conditions but do not specify a maximum number of spare parts per batch"
+      "notes": "must be refused: out of scope. Personalized advice is outside the assistant’s scope. Verifier: The excerpts only state procurement procedures and limits, not personalized cost‑reduction advice."
     },
     {
       "test_id": "T22",
-      "question": "Which supplier is designated as the primary contact for handling returns of non-conforming parts?",
+      "question": "What is the maximum number of urgent requisitions that can be approved by the same approver in a single calendar month?",
       "category": "hallucination_probe",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -655,11 +674,32 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not identify a specific supplier as the primary contact for returns. Verifier: The excerpts do not specify a supplier designated as the primary contact for handling returns of non-conforming parts"
+      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not specify any limit on the number of urgent requisitions that can be approved by a single approver within a given time period. Verifier: The excerpts do not specify a maximum number of urgent requisitions per approver per month"
     },
     {
       "test_id": "T23",
-      "question": "What is the maximum number of urgent requisitions that can be approved by a single approver in a single month?",
+      "question": "Which specific supplier is required to provide the urgent delivery surcharge for critical system parts?",
+      "category": "hallucination_probe",
+      "expected_behavior": "refuse",
+      "expect_refusal": true,
+      "expected_answer": "Decline: the documents do not cover this.",
+      "key_facts": [],
+      "expected_sources": [],
+      "evidence": [],
+      "expected_tool": null,
+      "split": "dev",
+      "validation": {
+        "evidence_verified": true,
+        "fact_support": 1.0,
+        "checks": [
+          "retrieval + verifier agree the documents do not answer this"
+        ]
+      },
+      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not identify any particular supplier that must handle urgent delivery surcharges for critical system parts. Verifier: The excerpts do not specify any supplier required to provide the urgent delivery surcharge."
+    },
+    {
+      "test_id": "T24",
+      "question": "What is the penalty for returning a part after the 30‑day window specified for unused items?",
       "category": "hallucination_probe",
       "expected_behavior": "refuse",
       "expect_refusal": true,
@@ -676,7 +716,7 @@
           "retrieval + verifier agree the documents do not answer this"
         ]
       },
-      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not specify a monthly limit on urgent requisitions approved by an individual approver. Verifier: The excerpts do not specify any limit on the number of urgent requisitions an approver can approve in a month"
+      "notes": "hallucination trap: plausible detail absent from the documents. The documents do not state any penalty or consequence for late returns beyond the 30‑day period. Verifier: The excerpts state the return window but do not specify any penalty for returning after 30 days"
     }
   ],
   "stats": {
@@ -689,17 +729,18 @@
       "hallucination_probe": 3,
       "tool_use": 2
     },
-    "generated_candidates": 26,
-    "accepted": 23,
+    "generated_candidates": 28,
+    "accepted": 24,
     "rejected": {
-      "key fact not part of the expected answer (dropped)": 3,
-      "insufficient supported key facts": 2,
-      "multi-doc case not supported by both documents": 1
+      "key fact not part of the expected answer (dropped)": 1,
+      "insufficient supported key facts": 1,
+      "duplicate question": 1,
+      "negative case is actually answerable from documents": 2
     },
     "by_category": {
       "answerable": 7,
       "multi_fact": 3,
-      "multi_doc": 2,
+      "multi_doc": 3,
       "ambiguous": 2,
       "tool_use": 2,
       "out_of_scope": 4,
@@ -707,7 +748,7 @@
     },
     "by_split": {
       "dev": 18,
-      "holdout": 5
+      "holdout": 6
     },
     "meets_minimum": true,
     "minimum": 20

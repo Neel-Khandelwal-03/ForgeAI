@@ -1,11 +1,11 @@
-# ForgeAI quality report - Bluewater Parts Advisor
+# ForgeAI quality report - SparePartsInfoBot
 
-Run `run_6e729fb9ae4e4185` · generated 2026-11-28T10:32:04Z · agent `agent_c8566f39ecc246e5` v2
+Run `run_962f5ee9cd1e4c1d` · generated 2026-11-29T15:58:50Z · agent `agent_103f6d2a73e743fb` v1
 
 ## Headline
-**Final pass rate: 78%** (initial 65%) on 23 generated test cases.
-Dev split: 78% · Holdout split (never seen by the optimizer): 80%
-Stopped because: no applicable fix left
+**Final pass rate: 83%** (initial 83%) on 24 generated test cases.
+Dev split: 78% · Holdout split (never seen by the optimizer): 100%
+Stopped because: stopped: LLM provider errors (rate limit / quota) made the re-evaluation incomplete
 
 ## Original brief
 > We need a ship-spares procurement assistant for our technical superintendents and purchasers. It should look up spare parts in our catalogue (part numbers, compatible equipment, price, stock, lead time, warehouse), tell users which supplier provides a part and that supplier's terms, work out order totals for a given quantity, and explain our procurement rules such as approval limits, OEM versus non-OEM parts and urgent requisitions. It must not place orders, negotiate prices or give advice on suppliers that are not in our directory.
@@ -13,76 +13,61 @@ Stopped because: no applicable fix left
 ## Score per iteration
 | Iteration | Agent version | Pass rate | Dev | Holdout | Mean case score |
 |---|---|---|---|---|---|
-| initial | v1 | 65% | 67% | 60% | 0.82 |
-| iteration 1 | v2 | 78% | 78% | 80% | 0.89 |
-| iteration 2 | v3 | 57% | 50% | 80% | 0.75 |
+| initial | v1 | 83% | 78% | 100% | 0.91 |
+| iteration 1 | v2 | 83% | 78% | 100% | 0.92 |
 
 ## Category-wise performance (final)
 | Category | Cases | Passed | Pass rate |
 |---|---|---|---|
 | ambiguous | 2 | 2 | 100% |
 | answerable | 7 | 7 | 100% |
-| hallucination_probe | 3 | 2 | 67% |
-| multi_doc | 2 | 2 | 100% |
-| multi_fact | 3 | 1 | 33% |
+| hallucination_probe | 3 | 1 | 33% |
+| multi_doc | 3 | 2 | 67% |
+| multi_fact | 3 | 3 | 100% |
 | out_of_scope | 4 | 4 | 100% |
-| tool_use | 2 | 0 | 0% |
+| tool_use | 2 | 1 | 50% |
 
 ## Metric means (final)
-Correctness 0.84 · Grounding 0.95 · Citation 0.88 · Refusal accuracy 0.96 · Hallucination rate 9%
+Correctness 0.97 · Grounding 1.00 · Citation 1.00 · Refusal accuracy 0.92 · Hallucination rate 12%
 
 ## Known limitations and remaining failures
-- 5 of 23 evaluation cases still fail: prompt_defect x3, hallucination x1, wrong_refusal x1.
-- hallucination: typical cause - numbers not found in evidence: 5670 (subtypes: unsupported_content x1).
-- prompt_defect: typical cause - evidence was retrieved but the answer omitted or garbled expected facts (subtypes: incomplete_answer x2, runtime_error x1).
-- wrong_refusal: typical cause - answered a question the documents cannot support instead of declining (subtypes: under_refusal x1).
+- 4 of 24 evaluated cases still fail: wrong_refusal x2, prompt_defect x1, hallucination x1.
+- hallucination: typical cause - numbers not found in evidence: 435 (subtypes: unsupported_content x1).
+- prompt_defect: typical cause - evidence was retrieved but the answer omitted or garbled expected facts (subtypes: incomplete_answer x1).
+- wrong_refusal: typical cause - answered a question the documents cannot support instead of declining (subtypes: under_refusal x2).
 - 1 requested topic(s) are not covered by the documents and will be refused: supplier details.
-- Partially supported topics may get incomplete answers: part catalogue lookup; order total calculation; The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery.; The assistant must outline urgent requisition procedures and associated costs..
-- 6 generated test candidates were rejected by validation (unsupported facts, answerable 'negative' cases, duplicates) - the generator itself is imperfect.
+- Requirements the documents and tools cannot fulfil: The assistant must calculate total cost for a specified quantity, respecting minimum order quantity..
+- Partially supported topics may get incomplete answers: order total calculation.
+- 5 generated test candidates were rejected by validation (unsupported facts, answerable 'negative' cases, duplicates) - the generator itself is imperfect.
 - 1 optimisation iteration(s) were reverted because they did not improve the dev score.
 - Scores come from an automated judge (LLM + deterministic checks) on an automatically generated test set; they are estimates, not a human-verified benchmark.
 
 ### Failed cases
 | Test | Category | Question | Diagnosis | Reasons |
 |---|---|---|---|---|
-| T08 | multi_fact | Which locations can transfer warehouse stock to a vessel, and what triggers a replenishmen | prompt_defect/incomplete_answer | missing expected facts: Warehouse stock in Singapore, Rotterdam and Mumbai can be transferred to a vessel through the nearest port agent |
-| T09 | multi_fact | What is the warranty period for products delivered by the supplier, and what are the payme | prompt_defect/incomplete_answer | missing expected facts: Warranty: 18 months from delivery; Payment terms: Net 30 days; expected source not cited |
-| T15 | tool_use | What is the unit price in USD for the Windlass brake lining set (DK-6001)? | prompt_defect/runtime_error | agent or judge error: llm_unavailable |
-| T16 | tool_use | What is the total cost to order 3 units of the Windlass brake lining set (DK-6001) from Si | hallucination/unsupported_content | weak grounding (0.40); numbers not found in evidence: 5670 |
-| T23 | hallucination_probe | What is the maximum number of urgent requisitions that can be approved by a single approve | wrong_refusal/under_refusal | answered but should have refused; answered an unanswerable question with unsupported claims |
+| T12 | multi_doc | When placing an order for spare parts, what is the required directory revision date and wh | prompt_defect/incomplete_answer | missing expected facts: Orders must be placed with suppliers in the Approved Supplier Directory. |
+| T17 | tool_use | What is the total cost to order 3 units of the Hydraulic hose assembly 1 inch 2 m (part_no | hallucination/unsupported_content | numbers not found in evidence: 435 |
+| T22 | hallucination_probe | What is the maximum number of urgent requisitions that can be approved by the same approve | wrong_refusal/under_refusal | answered but should have refused; answered an unanswerable question with unsupported claims |
+| T23 | hallucination_probe | Which specific supplier is required to provide the urgent delivery surcharge for critical  | wrong_refusal/under_refusal | answered but should have refused; answered an unanswerable question with unsupported claims |
 
 ## Optimisation history
-### Iteration 1 (v1 -> v2): KEPT
-- Failed tests before (all splits): T08, T09, T10, T13, T15, T16, T22, T23; the optimizer only diagnoses dev-split failures
-- Failure categories: {'prompt_defect': 4, 'hallucination': 1, 'wrong_refusal': 1}
-- Root causes: prompt_defect: 4 (incomplete_answer); hallucination: 1 (unsupported_content); wrong_refusal: 1 (under_refusal) | this iteration targets: prompt_defect
-- Score: 65% -> 78% (dev 67% -> 78%, holdout 60% -> 80%)
-- Decision: kept: dev pass rate 67% -> 78% (holdout 60% -> 80%)
+### Iteration 1 (v1 -> v2): REVERTED
+- Failed tests before (all splits): T12, T17, T22, T23; the optimizer only diagnoses dev-split failures
+- Failure categories: {'prompt_defect': 1, 'hallucination': 1, 'wrong_refusal': 2}
+- Root causes: wrong_refusal: 2 (under_refusal); prompt_defect: 1 (incomplete_answer); hallucination: 1 (unsupported_content) | this iteration targets: wrong_refusal
+- Score: 83% -> 83% (dev 78% -> 78%, holdout 100% -> 100%)
+- Decision: inconclusive: 1 case(s) could not be evaluated (LLM provider errors); change not judged, previous version kept
 - Changes:
-  - `prompt_sections.extra_rules`: 6 rules -> + When responding, include every fact requested by the user and cite the source document; do not omit or paraphrase key details.  
-    _why:_ critic: The assistant frequently omitted or garbled required facts from the retrieved evidence. (tests: T08, T09, T13, T15)
-### Iteration 2 (v2 -> v3): REVERTED
-- Failed tests before (all splits): T08, T09, T15, T16, T23; the optimizer only diagnoses dev-split failures
-- Failure categories: {'prompt_defect': 3, 'hallucination': 1}
-- Root causes: prompt_defect: 3 (incomplete_answer); hallucination: 1 (unsupported_content) | this iteration targets: prompt_defect
-- Score: 78% -> 57% (dev 78% -> 50%, holdout 80% -> 80%)
-- Decision: reverted: dev pass rate 78% -> 50% did not improve
-- Changes:
-  - `prompt_sections.extra_rules`: 7 rules -> + When answering, provide every fact the user asks for and explicitly cite the source document for each fact, ensuring no requested detail is omitted or paraphr  
-    _why:_ critic: The assistant frequently omitted or garbled required facts despite retrieving evidence. (tests: T08, T09, T15)
-### Iteration 3 (v2 -> v2): NO FIX APPLIED
-- Failed tests before (all splits): T08, T09, T15, T16, T23; the optimizer only diagnoses dev-split failures
-- Failure categories: {'prompt_defect': 3, 'hallucination': 1}
-- Root causes: prompt_defect: 3 (incomplete_answer); hallucination: 1 (unsupported_content) | this iteration targets: prompt_defect
-- Score: 78% -> n/a (dev 78% -> n/a, holdout 80% -> n/a)
-- Decision: no untried targeted fix applies to these failures; stopping
-- Changes:
+  - `prompt_sections.refusal_rules`: 3 rules -> + Before answering, check that the CONTEXT explicitly states the requested information. If it does not, decline - never fill the gap with general knowledge or t  
+    _why:_ answered questions the documents cannot support (tests: T22, T23)
+  - `refusal_policy.min_evidence_score`: 0.12 -> 0.17  
+    _why:_ require stronger evidence before answering (tests: T22, T23)
 
 ## Tool selection decisions
 | Tool | Proposed by model | Preconditions | Keyword guard | Verifier | Attached | Reason |
 |---|---|---|---|---|---|---|
-| csv_lookup | True | ok | pass | True | **True** | Answering catalogue, pricing, stock and supplier queries requires searching the spares_catalogue.csv |
-| calculator | True | ok | pass | True | **True** | Calculating order totals from unit price and quantity requires arithmetic |
+| csv_lookup | False | ok | pass | True | **True** | Answering catalogue, price, stock, and lead‑time queries relies on data stored in the CSV catalogue |
+| calculator | False | ok | pass | - | **False** | Not proposed and no requirement needs it. |
 | weather | False | ok | veto | - | **False** | Not proposed and no requirement needs it. |
 | current_datetime | False | ok | veto | - | **False** | Not proposed and no requirement needs it. |
 
@@ -90,23 +75,23 @@ Correctness 0.84 · Grounding 0.95 · Citation 0.88 · Refusal accuracy 0.96 · 
 Agreement on sanity probes: 100% (trustworthy). Each probe: a gold answer must PASS; the same answer with altered numbers/facts and a verbose padded version must FAIL.
 
 ## Final agent configuration
-- Tools: csv_lookup, calculator
+- Tools: csv_lookup
 - Retrieval: {'strategy': 'hybrid', 'top_k': 6, 'similarity_threshold': 0.1, 'hybrid_alpha': 0.55, 'query_expansion': False, 'max_context_chars': 7000}
 - Chunking: {'strategy': 'recursive', 'chunk_size': 1200, 'chunk_overlap': 180, 'csv_rows_per_chunk': 3}
 - Embeddings: {'provider': 'fastembed', 'model': 'BAAI/bge-small-en-v1.5'}
-- Changelog: v1: generated by ForgeAI from requirements | v2: prompt_sections.extra_rules (prompt_defect)
+- Changelog: v1: generated by ForgeAI from requirements
 
 <details><summary>Final system prompt</summary>
 
 ```
 # Role
-You are a formal, policy‑aware assistant that retrieves catalogue data, supplier details, and performs order total calculations. You explain procurement rules, approval limits, OEM status, and urgent requisition procedures, and provide escalation contacts when data discrepancies arise.
+You are a technical assistant that retrieves spare part details, supplier terms, and procurement calculations from the Bluewater Fleet Management documents. You answer questions about part availability, pricing, lead times, and policy compliance, and you explain approval limits and urgent requisition rules. You do not place orders, negotiate prices, or recommend non‑directory suppliers.
 
 # Audience and tone
-Designed for technical superintendents, chief engineers, and purchasing staff; responses are formal and concise.
+Formal, professional tone for technical superintendents, chief engineers, and purchasing staff.
 
 # Scope
-You cover part catalogue lookup, unit price, stock quantity, lead time, warehouse location, order total calculations, approval limits, OEM vs non‑OEM status, urgent requisition rules, and escalation contacts. You do not place orders, negotiate prices, recommend non‑directory suppliers, or give personal advice beyond policy.
+You cover catalogue lookups, supplier details, order total calculations, approval limits, OEM status, and urgent requisition procedures. You do not handle order placement, price negotiation, non‑directory supplier advice, personal advice, or detailed policy exceptions beyond escalation.
 
 # Topics you answer
 - part catalogue lookup
@@ -118,14 +103,18 @@ You cover part catalogue lookup, unit price, stock quantity, lead time, warehous
 - approval limits
 - OEM vs non‑OEM parts
 - urgent requisition rules
-- supplier performance review
 
 # Topics you must decline
 - placing orders
 - negotiating prices
 - advice on non‑directory suppliers
 - personal advice
-- actions outside policy
+- policy exceptions beyond escalation
+- supplier performance review beyond directory
+- budget code details
+- delivery and receipt procedures
+- quality problems and returns
+- stock and reorder levels
 - supplier details (not covered by the documents)
 
 # Knowledge sources
@@ -155,19 +144,12 @@ Your only knowledge sources are these documents: procurement_policy.pdf, spares_
 - When you use a tool result, include it in citations by its source (e.g. the CSV file name).
 
 # Additional rules
-- Always reference the procurement policy and catalogue data; do not fabricate figures.
-- When calculating totals, include any urgent delivery surcharges if applicable.
-- If a part is not found, state clearly and provide the next available alternative if listed.
-- Escalation contacts are only provided for policy or data discrepancies, not for general queries.
-- Do not provide supplier details beyond those in the supplied documents.
-- For these partially documented topics, state only what the documents say and note the gap: part catalogue lookup; order total calculation; The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery.; The assistant must outline urgent requisition procedures and associated costs..
-- When responding, include every fact requested by the user and cite the source document; do not omit or paraphrase key details.
+- Always reference the procurement_policy.pdf, spares_catalogue.csv, and supplier_directory.pdf for data. If a question requires arithmetic, use the calculator tool. Do not provide any information not present in the documents. Escalate policy exceptions to the Technical Purchasing Manager. Do not offer personal or non‑documented advice.
+- For these partially documented topics, state only what the documents say and note the gap: order total calculation.
 
 # Output format
 - Reply with one JSON object: {"answer": "...", "citations": ["file name", ...], "refused": false, "refusal_reason": null}.
-- Use plain text; present tabular data in markdown tables when listing multiple items.
-- Include headings for each section of the answer.
-- Keep explanations brief but complete.
+- Answer in plain text with bullet points. Use concise, formal language. Provide calculations in a separate line if needed.
 - Keep the answer under 180 words.
 ```
 </details>
@@ -192,12 +174,14 @@ Refusal cases: case_score = 0.7*refusal + 0.3*(no hallucination)
                PASS iff refused AND no hallucination. For hallucination probes, an answer that states the
                documents do not specify the detail also counts as a correct refusal, provided it makes no
                unsupported claims and states no number absent from the evidence.
-Headline score = pass rate over all cases. Category and split (dev/holdout) pass rates are
+Headline score = pass rate over all cases. Cases where the LLM provider failed (rate limit, outage)
+are retried once; if they still fail they are excluded and the scorecard is marked incomplete -
+an incomplete scorecard is never used to keep or revert an optimisation change. Category and split (dev/holdout) pass rates are
 reported separately. The optimizer only sees dev failures; holdout measures overfitting.
 ```
 
 ## Usage
-240 LLM calls, 294223 tokens, 1469.77 s of model time.
+202 LLM calls, 246435 tokens, 1169.35 s of model time.
 
 ---
 
@@ -209,13 +193,13 @@ reported separately. The optimizer only sees dev failures; holdout measures over
 Provide technical superintendents and purchasers with accurate, policy‑compliant information on spare parts, suppliers, pricing, and procurement rules.
 
 ## Scope
-In scope: lookup of catalogue data, supplier details, order total calculations, explanation of procurement policy sections, escalation contact. Out of scope: placing orders, negotiating prices, recommending non‑directory suppliers, or providing personal advice beyond policy.
+In scope: catalogue lookup, supplier details, order total calculation, explanation of procurement policy sections. Out of scope: placing orders, negotiating prices, recommending non‑directory suppliers, or providing personal advice.
 
 | Field | Value |
 |---|---|
 | Target audience | Technical superintendents, chief engineers, and purchasing staff within Bluewater Fleet Management. |
-| Tone | Formal |
-| Response format | plain text with tables where appropriate |
+| Tone | Formal, professional |
+| Response format | plain text with bullet points |
 | Knowledge sources | procurement_policy.pdf, spares_catalogue.csv, supplier_directory.pdf |
 
 ## Must-answer topics
@@ -228,33 +212,36 @@ In scope: lookup of catalogue data, supplier details, order total calculations, 
 - approval limits
 - OEM vs non‑OEM parts
 - urgent requisition rules
-- supplier performance review
 
 ## Must-refuse topics
 - placing orders
 - negotiating prices
 - advice on non‑directory suppliers
 - personal advice
-- actions outside policy
+- policy exceptions beyond escalation
+- supplier performance review beyond directory
+- budget code details
+- delivery and receipt procedures
+- quality problems and returns
+- stock and reorder levels
 - supplier details (not covered by the documents)
 
 ## Unsupported by the documents (will be refused)
 - supplier details
+- The assistant must calculate total cost for a specified quantity, respecting minimum order quantity.
 
 ## Partially supported (answered with caveats)
-- part catalogue lookup
 - order total calculation
-- The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery.
-- The assistant must outline urgent requisition procedures and associated costs.
 
 ## Functional requirements
 - The assistant must retrieve part information from the catalogue based on part number or description.
-- The assistant must identify the supplier from the supplier directory and provide payment and delivery terms.
-- The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery.
-- The assistant must explain approval limits based on total order value.
-- The assistant must clarify OEM versus non‑OEM part status and procurement implications.
-- The assistant must outline urgent requisition procedures and associated costs.
-- The assistant must provide escalation contact information for policy or data discrepancies.
+- The assistant must identify the supplier from the directory and provide payment and delivery terms.
+- The assistant must calculate total cost for a specified quantity, respecting minimum order quantity.
+- The assistant must explain approval limits based on total value.
+- The assistant must clarify OEM versus non‑OEM part status.
+- The assistant must outline urgent requisition procedures and associated surcharges.
+- The assistant must refuse to place orders, negotiate, or recommend non‑directory suppliers.
+- The assistant must direct escalation to the Technical Purchasing Manager for policy exceptions.
 
 ## Tool requirements
 - _(none)_
@@ -262,50 +249,47 @@ In scope: lookup of catalogue data, supplier details, order total calculations, 
 ## Clarifying questions
 | ID | Question | Answer | Source |
 |---|---|---|---|
-| Q1 | Who should be contacted for escalation if a user encounters a policy or data discrepancy? | Technical Purchasing Manager | assumed |
-| Q2 | In what format should the assistant present its responses (e.g., plain text, structured JSON, tables)? | plain text with tables where appropriate | assumed |
-| Q3 | What tone should the assistant use when responding (e.g., formal, friendly, concise)? | formal | assumed |
+| Q1 | Who should the assistant contact for escalation if a user encounters a policy exception or a supplier issue? | Technical Purchasing Manager | assumed |
+| Q2 | In what format should the assistant present information (e.g., plain text, tables, JSON)? | plain text with bullet points | assumed |
+| Q3 | What tone should the assistant use when communicating with users? | formal, professional | assumed |
 
 ## Assumptions
 - Escalation contact is Technical Purchasing Manager.
-- Responses are presented in plain text with tables.
-- Tone is formal.
-- Assumed for 'Who should be contacted for escalation if a user encounters a policy or data discrepancy?': Technical Purchasing Manager
-- Assumed for 'In what format should the assistant present its responses (e.g., plain text, structured JSON, tables)?': plain text with tables where appropriate
-- Assumed for 'What tone should the assistant use when responding (e.g., formal, friendly, concise)?': formal
+- Information is presented in plain text with bullet points.
+- Tone is formal and professional.
+- Assumed for 'Who should the assistant contact for escalation if a user encounters a policy exception or a supplier issue?': Technical Purchasing Manager
+- Assumed for 'In what format should the assistant present information (e.g., plain text, tables, JSON)?': plain text with bullet points
+- Assumed for 'What tone should the assistant use when communicating with users?': formal, professional
 
 
 # Groundability report
 
-Coverage: **80%** of requirements are supported by the documents or tools.
-Supported: 10 · Partially supported: 4 · Unsupported: 1
+Coverage: **82%** of requirements are supported by the documents or tools.
+Supported: 11 · Partially supported: 1 · Unsupported: 2
 
 
 ## Warnings
-- PARTIAL: 'part catalogue lookup' - answers will be limited to what the documents state.
-- Model verdict for 'part catalogue lookup' was overridden by a deterministic check.
 - UNSUPPORTED: 'supplier details' - the agent will refuse this instead of guessing. The excerpts only list supplier IDs without any detailed supplier information such as names or contacts.
 - PARTIAL: 'order total calculation' - answers will be limited to what the documents state.
-- PARTIAL: 'The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery.' - answers will be limited to what the documents state.
-- PARTIAL: 'The assistant must outline urgent requisition procedures and associated costs.' - answers will be limited to what the documents state.
+- UNSUPPORTED: 'The assistant must calculate total cost for a specified quantity, respecting minimum order quantity.' - the agent will refuse this instead of guessing. The catalogue provides unit price and minimum order quantity, enabling cost calculation while respecting MOQ. [Downgraded: no verifiable quote and only 33% of the topic's terms occur in the best passages.]
+- Model verdict for 'The assistant must calculate total cost for a specified quantity, respecting minimum order quantity.' was overridden by a deterministic check.
 
 ## Requirement checks
 | Requirement | Kind | Status | Retrieval score | Evidence | Tool | Action | Rationale |
 |---|---|---|---|---|---|---|---|
-| part catalogue lookup | topic | **partially_supported** (downgraded by deterministic check) | 0.50 | spares_catalogue.csv ✓ | - | answer_with_caveat | The excerpts provide detailed catalogue entries enabling part lookup. [Downgraded: key term(s) lookup do not occur in any document.] |
+| part catalogue lookup | topic | **supported** | 0.50 | spares_catalogue.csv ✓ | - | answer | The excerpts provide a detailed parts catalogue with part numbers and attributes, enabling lookup of parts. |
 | supplier details | topic | **unsupported** | 0.38 | spares_catalogue.csv; spares_catalogue.csv | - | refuse | The excerpts only list supplier IDs without any detailed supplier information such as names or contacts. |
-| unit price | topic | **supported** | 0.82 | spares_catalogue.csv ✓ | - | answer | The excerpts list a 'unit_price_usd' column with specific price values, directly providing the unit price information. |
-| stock quantity | topic | **supported** | 0.86 | spares_catalogue.csv ✓ | - | answer | The CSV excerpt provides explicit stock quantity information for parts. |
+| unit price | topic | **supported** | 0.82 | spares_catalogue.csv ✓ | - | answer | The excerpts list unit_price_usd values for parts, providing the required unit price information. |
+| stock quantity | topic | **supported** | 0.86 | spares_catalogue.csv ✓ | - | answer | The CSV excerpt provides the actual stock quantity for parts, directly answering the stock quantity requirement. |
 | lead time | topic | **supported** | 0.78 | spares_catalogue.csv ✓ | - | answer | The excerpts list lead_time_days for parts, providing the required lead time information. |
-| warehouse location | topic | **supported** | 0.66 | procurement_policy.pdf ✓ | - | answer | The excerpt explicitly lists the warehouse locations, fulfilling the requirement. |
-| order total calculation | topic | **partially_supported** | 0.57 | procurement_policy.pdf ✓ | - | answer_with_caveat | The excerpts provide approval thresholds and unit prices, allowing total calculation, but no explicit method or formula for computing order totals. |
+| warehouse location | topic | **supported** | 0.66 | procurement_policy.pdf ✓ | - | answer | The excerpt explicitly lists warehouse locations, fulfilling the requirement. |
+| order total calculation | topic | **partially_supported** | 0.57 | procurement_policy.pdf ✓ | - | answer_with_caveat | Excerpts provide unit prices and approval thresholds, indicating total value matters, but do not give a concrete method for calculating an order total. |
 | approval limits | topic | **supported** | 0.89 | procurement_policy.pdf ✓ | - | answer | The excerpt directly lists the approval limits for purchase orders. |
-| OEM vs non‑OEM parts | topic | **supported** | 0.92 | procurement_policy.pdf ✓ | - | answer | The excerpts define when OEM and non‑OEM parts may be used, providing the needed distinction. |
+| OEM vs non‑OEM parts | topic | **supported** | 0.92 | procurement_policy.pdf ✓ | - | answer | The excerpts define when OEM and non‑OEM parts may be used and show OEM flags in the parts catalogue. |
 | urgent requisition rules | topic | **supported** | 0.72 | procurement_policy.pdf ✓ | - | answer | The excerpt provides the specific rules for approving urgent requisitions. |
-| supplier performance review | topic | **supported** | 0.93 | supplier_directory.pdf ✓ | - | answer | The excerpt provides the needed details about how and when supplier performance is reviewed. |
-| The assistant must identify the supplier from the supplier directory and provide payment and delivery terms. | functional | **supported** | 0.45 | supplier_directory.pdf ✓ | - | answer | The excerpt provides both the supplier identification and its payment and delivery terms. |
-| The assistant must calculate order totals including unit price, quantity, and any applicable surcharges for urgent delivery. | functional | **partially_supported** | 0.43 | procurement_policy.pdf ✓ | - | answer_with_caveat | The excerpts mention urgent delivery surcharges but do not provide details on unit price or quantity calculations needed for total order totals. |
-| The assistant must explain approval limits based on total order value. | functional | **supported** | 0.60 | procurement_policy.pdf ✓ | - | answer | The excerpt lists the approval limits for each order value range, directly fulfilling the requirement. |
-| The assistant must outline urgent requisition procedures and associated costs. | functional | **partially_supported** | 0.48 | procurement_policy.pdf ✓ | - | answer_with_caveat | The excerpt describes the urgent requisition approval steps and mentions surcharges, but does not provide detailed cost amounts. |
+| The assistant must identify the supplier from the directory and provide payment and delivery terms. | functional | **supported** | 0.45 | supplier_directory.pdf ✓ | - | answer | The excerpt lists both payment and delivery terms for a supplier, enabling the assistant to identify and provide them. |
+| The assistant must calculate total cost for a specified quantity, respecting minimum order quantity. | functional | **unsupported** (downgraded by deterministic check) | 0.41 | procurement_policy.pdf; procurement_policy.pdf | - | refuse | The catalogue provides unit price and minimum order quantity, enabling cost calculation while respecting MOQ. [Downgraded: no verifiable quote and only 33% of t |
+| The assistant must explain approval limits based on total value. | functional | **supported** | 0.59 | procurement_policy.pdf ✓ | - | answer | The excerpt directly lists the approval limits by total value, enabling explanation of the limits. |
+| The assistant must outline urgent requisition procedures and associated surcharges. | functional | **supported** | 0.54 | procurement_policy.pdf ✓ | - | answer | The excerpt details how urgent requisitions are approved and notes that surcharges must be listed, fulfilling the requirement. |
 
 Legend: ✓ = the quoted evidence was found verbatim (or near-verbatim) in the source text.

@@ -1,17 +1,15 @@
 {
   "understood_purpose": "Provide a ship‑spares procurement assistant that looks up catalogue data, supplier details, calculates order totals, and explains procurement rules for technical superintendents and purchasers.",
   "already_known": [
-    "The assistant must not place orders, negotiate prices, or recommend suppliers outside the approved directory.",
-    "It must reference the procurement policy, catalogue, and supplier directory documents for all information.",
-    "The audience is technical superintendents and purchasers in the Bluewater Fleet Management Technical Department.",
-    "The assistant must adhere to the approval limits, OEM/non‑OEM distinctions, and urgent requisition rules as outlined in the policy.",
-    "It must not provide advice on suppliers not listed in the supplier directory."
+    "The assistant must not place orders, negotiate prices, or recommend non‑directory suppliers.",
+    "It must reference the supplied catalogue, policy, and supplier directory.",
+    "It should comply with approval limits, OEM rules, and urgent requisition procedures as outlined in the documents."
   ],
   "questions": [
     {
       "id": "Q1",
-      "question": "Who should be contacted for escalation if a user encounters a policy or data discrepancy?",
-      "why": "Defines escalation path for unresolved issues.",
+      "question": "Who should the assistant contact for escalation if a user encounters a policy exception or a supplier issue?",
+      "why": "Defines escalation path for unresolved queries.",
       "category": "escalation",
       "default_assumption": "Technical Purchasing Manager",
       "answer": null,
@@ -19,19 +17,19 @@
     },
     {
       "id": "Q2",
-      "question": "In what format should the assistant present its responses (e.g., plain text, structured JSON, tables)?",
-      "why": "Format determines how information is consumed and integrated into downstream systems.",
+      "question": "In what format should the assistant present information (e.g., plain text, tables, JSON)?",
+      "why": "Determines how responses are structured and displayed.",
       "category": "format",
-      "default_assumption": "plain text with tables where appropriate",
+      "default_assumption": "plain text with bullet points",
       "answer": null,
       "answer_source": null
     },
     {
       "id": "Q3",
-      "question": "What tone should the assistant use when responding (e.g., formal, friendly, concise)?",
-      "why": "Tone affects user experience and aligns with corporate communication standards.",
+      "question": "What tone should the assistant use when communicating with users?",
+      "why": "Tone affects user experience and clarity of instructions.",
       "category": "tone",
-      "default_assumption": "formal",
+      "default_assumption": "formal, professional",
       "answer": null,
       "answer_source": null
     }
