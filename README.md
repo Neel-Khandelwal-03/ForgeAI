@@ -16,21 +16,23 @@ It is built for briefs and documents it has never seen: nothing in the pipeline 
 the two demos. Every stage runs on a small open model, so the factory is designed to distrust
 its own outputs (see [How ForgeAI checks itself](#how-forgeai-checks-itself)).
 
-> **Status (be precise):** all nine modules, the API, the UI and 128 automated tests are complete
-> and passing. The committed demo *documents* and *briefs* are ready; the demo *run artifacts* in
-> `demos/*/artifacts/` are produced by running `python scripts/run_demos.py` with a real model
-> (see [Demonstrations](#demonstrations)). Hosting configuration is complete; public URLs are listed
-> below only once deployed and verified.
+> **Status:** all nine modules, the API, the UI and 128 automated tests are complete and passing.
+> Both demo factory runs were made with a real model (Groq gpt-oss) and their artifacts are committed
+> in `demos/*/artifacts/`; the deployed app imports them on start-up. Live URLs below are deployed and verified.
 
 | Deliverable | Where |
 |---|---|
-| Frontend URL | _not deployed yet - see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)_ |
-| Backend URL / health check | _not deployed yet_ (`/health` on the Render service) |
-| GitHub repository | _add after pushing_ |
+| **Live app** (Streamlit) | https://forgeai-neel.streamlit.app |
+| Backend API (FastAPI on Render) | https://forgeai-api-e2g1.onrender.com - health check: [/health](https://forgeai-api-e2g1.onrender.com/health) |
+| **Demo video** | [Watch on Google Drive](https://drive.google.com/file/d/1rgZDmLwdcNA-TDXvqe5lcpbwrYYviM8n/view?usp=sharing) |
+| GitHub repository | https://github.com/Neel-Khandelwal-03/ForgeAI |
 | Architecture diagram | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Demo artifacts | `demos/hr_assistant/`, `demos/procurement_assistant/` |
 | Prompts (incl. eval generation) | `prompts/` |
 | Screenshots | `docs/screenshots/` |
+
+> Free-tier hosting: the backend sleeps after ~15 idle minutes, so the first request can take about a minute
+> and the first chat about 25 s more while the embedding model loads. LLM calls use Groq's free tier, which has daily token limits.
 
 ---
 
