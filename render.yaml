@@ -17,7 +17,8 @@ services:
       - key: LLM_BASE_URL
         value: https://api.groq.com/openai/v1
       - key: LLM_MODEL
-        value: openai/gpt-oss-20b
+        # agent model; gpt-oss-120b has its own Groq daily quota (the 20b quota went to evaluation runs)
+        value: openai/gpt-oss-120b
       - key: JUDGE_MODEL
         value: openai/gpt-oss-120b
       - key: LLM_REASONING_EFFORT
