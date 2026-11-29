@@ -90,14 +90,15 @@ class SentenceTransformerEmbedder(Embedder):
 class FastEmbedEmbedder(Embedder):
     provider = "fastembed"
 
-    def __init__(self, model: str, batch_size: int = 32):
+    def __init__(self, model: str, batch_size: int = 32, threads: int | None = None):
         super().__init__(model, batch_size)
         from fastembed import TextEmbedding  # lazy
 
         name = model.replace("sentence-transformers/", "") if "MiniLM" in model else model
         if name == "all-MiniLM-L6-v2":
             name = "sentence-transformers/all-MiniLM-L6-v2"
-        self._model = TextEmbedding(model_name=name)
+        # threads=1 keeps onnxruntime's per-thread memory arenas small on 512 MB hosts
+        self._model = TextEmbedding(model_name=name, threads=threads) if threads else TextEmbedding(model_name=name)
 
     def _embed_batch(self, texts):
         return np.asarray(list(self._model.embed(texts, batch_size=self.batch_size)))
@@ -167,7 +168,7 @@ def _build(provider: str, model: str, s: Settings) -> Embedder:
     if provider == "sentence_transformers":
         return SentenceTransformerEmbedder(model, bs)
     if provider == "fastembed":
-        return FastEmbedEmbedder(model, bs)
+        return FastEmbedEmbedder(model, bs, s.EMBEDDING_THREADS or None)
     if provider == "ollama":
         return OllamaEmbedder(model, s.EMBEDDING_BASE_URL or s.OLLAMA_BASE_URL, bs)
     if provider == "openai_compat":

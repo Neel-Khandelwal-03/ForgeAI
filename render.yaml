@@ -48,6 +48,15 @@ services:
         sync: false          # e.g. https://your-app.streamlit.app
       - key: FRONTEND_URL
         sync: false
+      # 512 MB free instance: small ONNX batches + one thread keep embedding memory low
+      - key: EMBEDDING_BATCH_SIZE
+        value: "4"
+      - key: EMBEDDING_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
       - key: EVAL_CONCURRENCY
         value: "2"
       - key: LLM_MAX_CONCURRENCY

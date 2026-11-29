@@ -50,6 +50,7 @@ class Settings(BaseSettings):
     EMBEDDING_BASE_URL: str = ""
     EMBEDDING_API_KEY: str = ""
     EMBEDDING_BATCH_SIZE: int = 32
+    EMBEDDING_THREADS: int = 0  # 0 = library default; 1 on small hosts to cap memory
     VECTOR_BACKEND: Literal["memory", "chroma", "pgvector"] = "memory"
 
     # ---- persistence ---------------------------------------------------------
